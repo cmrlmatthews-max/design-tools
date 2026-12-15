@@ -22,6 +22,7 @@ This file is the one place that lists every tool in the suite, who builds it, an
 | `plate` | Plate Planner | `plate/` | Version 1 built; rework (auto core, advisor, editing tools) October 24, 2026, in review | Home |
 | — | Project file (`src/shared/project.js`), Workspace page, Site Model handoff | `index.html`, `src/shared/`, `site/` | Version 1 live | Home |
 | `midrise` | Mid-Rise Generator | `midrise/` | Version 1 live | Home |
+| `program` | Program Stack | `program/` | Version 1 built December 15, 2026, in review. Not in `app/` yet (a later step: add it to the unified shell once Cade has tested it). Not on the Workspace page: open it at its own link, `program/` (Cade, December 15, 2026). Plan: `docs/program-stack-plan.md` | Home |
 | `parking` | Parking Deck Generator | `parking/` | Version 1 live | Home |
 | `facade` | Facade Studio | `facade/` | Hidden, October 26, 2026: facades vary too much to model well with the current tools. The code, the tests, and the saved `facade` section stay. The Workspace page, the Send menus, and the Model Viewer do not show it. | Home |
 | `grading` | Grading Sketch | `grading/` | Version 1 live | Home |
@@ -47,7 +48,7 @@ Branch `site-base-style` (October 23, 2026): in progress, not merged. It adds th
 
 ## 4. Pipeline order
 
-Site → Massing (Tower or Mid-Rise) → Plates → Parking → Sun → Grading → Model Viewer (every section in one model). Later: Egress Sketch. Hidden: Facade Studio (October 26, 2026; facades vary too much to model well with the current tools).
+Site → Massing (Tower or Mid-Rise) → Program Stack (reads massing, optional, and runs before or after it) → Plates → Parking → Sun → Grading → Model Viewer (every section in one model). Later: Egress Sketch. Hidden: Facade Studio (October 26, 2026; facades vary too much to model well with the current tools).
 
 Each tool reads the sections before it and writes only its own section. The Workspace page (the menu page) shows the project and the tools in this order.
 
@@ -73,6 +74,7 @@ Caution: freeze from October 27, 2026 until the unified shell reaches parity (`d
 | `docs/ipad-drawing-ideas.md` | Ideas for direct drawing with the Apple Pencil |
 | `docs/plate-planner-notes.md`, `docs/plate-planner-technical-plan.md`, `docs/plate-planner-rework-plan.md` | Plate Planner |
 | `docs/mid-rise-generator-concept.md`, `docs/mid-rise-generator-technical-plan.md` | Mid-Rise Generator |
+| `docs/program-stack-plan.md` | Program Stack |
 | `docs/parking-deck-concept.md`, `docs/parking-deck-technical-plan.md` | Parking Deck Generator |
 | `docs/tower-generator-concept.md`, `docs/tower-generator-technical-plan.md`, `docs/v1.1-spec.md` | Tower Generator |
 | `docs/site-tool-spec.md`, `docs/site-tool-tampa-comparison.md` | Site Model |

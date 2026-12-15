@@ -26,7 +26,7 @@
 
 export const FORMAT = "cmrlm-design-tools/project";
 export const VERSION = 1;
-export const SECTIONS = ["site", "massing", "plates", "parking", "facade", "sun", "grading", "egress"];
+export const SECTIONS = ["site", "massing", "plates", "parking", "facade", "sun", "grading", "egress", "program"];
 export const SIZE_WARN = 3 * 1024 * 1024;
 export const SIZE_MAX = 4 * 1024 * 1024;
 

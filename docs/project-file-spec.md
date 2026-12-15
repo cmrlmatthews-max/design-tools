@@ -20,6 +20,7 @@ The tools run in this pipeline order. The Workspace page (section 9) shows them 
 | 2 | `tower` | Tower Generator | `massing` (and `sun`) | Exists |
 | 2 | `midrise` | Mid-Rise Generator | `massing` | Next build |
 | 3 | `plate` | Plate Planner | `plates` | Work Claude |
+| 3 | `program` | Program Stack | `program` | Built (reads `massing`, optional) |
 | 4 | `parking` | Parking Deck | `parking` | Planned |
 | 5 | `facade` | Facade Studio | `facade` | Hidden, October 26, 2026 (facades vary too much to model well with the current tools). The `facade` section stays valid, and readers keep it. |
 | 6 | `tower` | Sun Study (inside the Tower Generator) | `sun` | Work Claude |
@@ -310,6 +311,46 @@ Optional keys (added with the Facade Studio, October 22, 2026):
 
 Reserved. It is defined with the Egress Sketch, in its concept document, and added here as a new subsection. Until then a reader treats it as empty.
 
+### 6.9 `program.derived` (writer: Program Stack)
+
+The Program Stack is a floor-by-floor program sheet with the site limits. It reads `massing.derived` only to offer "Start from massing". It writes only its own section.
+
+```jsonc
+{
+  "site": { "area": 43560, "width": 220, "depth": 198,
+            "buildable": { "width": 200, "depth": 168, "area": 33600, "center": [0, 0] } },
+  "levels": [                       // above grade, ground first
+    { "index": 1, "name": "Level 1", "z": 0, "ftf": 15, "gross": 32000, "net": 26880,
+      "plate": { "width": 196, "depth": 163.3, "aspect": 1.2 },
+      "uses": [ { "use": "retail", "gross": 12800, "net": 11520, "countsFar": true } ],   // 1 to 3 entries
+      "flags": [] }                 // any of "height", "buildable", "coverage", "far"
+  ],
+  "uses": [ { "id": "residential", "name": "Residential", "color": "#4f7fd1", "countsFar": true,
+              "gross": 188000, "net": 154160, "farGross": 188000, "units": 181, "stalls": 181 } ],
+  "limits": {
+    "far":       { "used": 5.33, "limit": 6,   "state": "pass" | "flag" | "none" },
+    "height":    { "used": 138.5, "limit": 150, "state": "pass" | "flag" | "none" },
+    "coverage":  { "used": 73.5, "limit": 80,  "state": "pass" | "flag" | "none" },   // percent
+    "buildable": { "footprint": 32000, "area": 33600, "outside": 0, "state": "pass" | "flag" },
+    "parking":   { "required": 233, "provided": 274, "state": "pass" | "flag" | "info" }
+  },
+  "metrics": { "floors": 13, "height": 138.5, "gross": 328000, "net": 286640, "gfa": 232000,
+               "far": 5.33, "footprint": 32000, "coverage": 73.5,
+               "stalls": { "required": 233, "provided": 274 },
+               "units": { "residential": { "label": "units", "count": 181 } } },
+  "massingUpdatedAt": "2026-12-15T10:00:00.000Z"   // optional: the massing.updatedAt that "Start from massing" used
+}
+```
+
+- Frame: the site rectangle is centered on the local origin (x east, y north). The front setback is the south edge and the rear setback is the north edge. The placement copies the massing placement when the project has one, and is the identity otherwise.
+- `z` is the floor surface in ft above `baseZ`. Every level is above grade. Below-grade massing levels are skipped on import.
+- `plate` is the size of one centered rectangle: `width = sqrt(gross x aspect)`, `depth = gross / width`. The footprint is the union of the plates.
+- `gfa` counts only the uses whose "counts toward FAR" toggle is on. The toggle is the user's choice. It is not a code rule. Only Parking is off by default.
+- `limits.*.state` is `none` when the limit is 0 (no limit). Values are compared at display precision (FAR 2 decimals, height and coverage 1 decimal). Parking is `info` when the sheet has no parking floors.
+- `uses[].units` is the unit or key estimate for the use. For Parking it is the stalls provided (floor area divided by sf per stall). `uses[].stalls` is the stalls that use requires.
+- `state.massingStamp` holds the `massing.updatedAt` of the last import. The page reads it to show "Massing changed since you started from it".
+- Schema: `schema` is 1. Nothing else reads `state`.
+
 ## 7. Size
 
 localStorage, the browser's per-site store, holds about 5 MB per origin on Safari and iPad. The project list and every open project share it.
@@ -353,7 +394,7 @@ Pure ES module. No DOM except the download and the file read, both guarded, as i
 ```js
 export const FORMAT = "cmrlm-design-tools/project";
 export const VERSION = 1;
-export const SECTIONS = ["site", "massing", "plates", "parking", "facade", "sun", "grading", "egress"];
+export const SECTIONS = ["site", "massing", "plates", "parking", "facade", "sun", "grading", "egress", "program"];
 export const SIZE_WARN = 3 * 1024 * 1024, SIZE_MAX = 4 * 1024 * 1024;
 
 export function newProject({ name, frame })                  // → doc; frame { kind, lat, lon, size, zDatum } or omitted = local
