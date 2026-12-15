@@ -164,7 +164,7 @@ li.warn .stl{color:var(--red)}
 </section>
 <div class="lists"><section><div class="dt"><svg viewBox="0 0 44 44" class="bub" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#fff" stroke="#1D2733" stroke-width="1.4"/><line x1="4" y1="22" x2="40" y2="22" stroke="#1D2733" stroke-width="1"/><text x="22" y="18" text-anchor="middle" class="rc" font-size="13" fill="#1D2733">8</text><text x="22" y="35" text-anchor="middle" class="rc" font-size="9.5" fill="#1D2733">G-001</text></svg><div><h2 class="dtt" style="margin:0">Tools</h2><div class="dts" id="toolSub">No project open</div></div></div>
 <p id="open" class="hint">No project open. Each tool opens on its own.</p>
-<ol><li class="tool" id="appCard"><div class="tag"><svg class="tri" viewBox="0 0 26 23" aria-hidden="true"><path d="M13,1.5 L24.5,21.5 L1.5,21.5 Z"/><text x="13" y="18" text-anchor="middle" font-size="11">A</text></svg></div><div class="c"><h3 class="t">Design App</h3><p class="d">Site, tower, and grading in one 3D view.</p><p class="stl"></p><div class="stamps"><a class="stamp" id="appOpen" data-base="app/" href="app/" aria-label="Open Design App">Open</a></div></div></li><li class="tool" id="programCard" data-section="program"><div class="tag"><svg class="tri" viewBox="0 0 26 23" aria-hidden="true"><path d="M13,1.5 L24.5,21.5 L1.5,21.5 Z"/><text x="13" y="18" text-anchor="middle" font-size="11">P</text></svg></div><div class="c"><h3 class="t">Program Stack</h3><p class="d">Floor areas by use, with a live 3D stack.</p><p class="stl"></p><div class="stamps"><a class="stamp" id="programOpen" data-base="program/" href="program/" aria-label="Open Program Stack">Open</a></div></div></li></ol>
+<ol><li class="tool" id="appCard"><div class="tag"><svg class="tri" viewBox="0 0 26 23" aria-hidden="true"><path d="M13,1.5 L24.5,21.5 L1.5,21.5 Z"/><text x="13" y="18" text-anchor="middle" font-size="11">A</text></svg></div><div class="c"><h3 class="t">Design App</h3><p class="d">Site, tower, and grading in one 3D view.</p><p class="stl"></p><div class="stamps"><a class="stamp" id="appOpen" data-base="app/" href="app/" aria-label="Open Design App">Open</a></div></div></li></ol>
 </section>
 <section class="sched" id="testBox" hidden><div class="st">Self-test</div><pre id="testOut" hidden></pre></section>
 </div>
@@ -182,7 +182,7 @@ import * as Project from "./src/shared/project.js";
 
 const $ = (s) => document.querySelector(s);
 const LAST = "cmrlm.project.last";
-const KNOWN = { site: 1, massing: 1, plates: 1, parking: 1, sun: 1, grading: 1, egress: 1, program: 1 };   // the Facade Studio is hidden (October 26, 2026): it is not listed, so the counts and the Model Viewer status skip it
+const KNOWN = { site: 1, massing: 1, plates: 1, parking: 1, sun: 1, grading: 1, egress: 1 };   // the Facade Studio is hidden (October 26, 2026): it is not listed, so the counts and the Model Viewer status skip it
 // project.js reports storage trouble through onNotice, the last argument of its storage functions.
 const opts = { onNotice: (m) => { const n = $("#notice"); if (m) n.textContent = m; n.hidden = false; } };
 
@@ -498,9 +498,9 @@ async function selfTest() {
     ok(getLast(mem) === "", "open id was not cleared");
     ok(Project.loadProject(mem, B.id) === null, "loadProject should return null");
   });
-  await t("the menu shows the Design App and Program Stack (Cade, October 28, 2026)", () => {
+  await t("the menu shows only the Design App (Cade, October 28, 2026)", () => {
     const cards = [...document.querySelectorAll("li.tool")];
-    ok(cards.length === 2 && cards[0].id === "appCard" && cards[1].id === "programCard", "cards on the page: " + cards.length);
+    ok(cards.length === 1 && cards[0].id === "appCard", "cards on the page: " + cards.length);
     ok(document.getElementById("appCard").querySelector(".t").textContent === "Design App", "the card is not the Design App");
     ok(document.getElementById("appCard").querySelector(".d").textContent === "Site, tower, and grading in one 3D view.", "the Design App line is wrong");
     const single = ["site/", "tower/", "midrise/", "plate/", "parking/", "grading/", "viewer/", "facade/"];

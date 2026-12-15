@@ -22,7 +22,7 @@ This file is the one place that lists every tool in the suite, who builds it, an
 | `plate` | Plate Planner | `plate/` | Version 1 built; rework (auto core, advisor, editing tools) October 24, 2026, in review | Home |
 | — | Project file (`src/shared/project.js`), Workspace page, Site Model handoff | `index.html`, `src/shared/`, `site/` | Version 1 live | Home |
 | `midrise` | Mid-Rise Generator | `midrise/` | Version 1 live | Home |
-| `program` | Program Stack | `program/` | Version 1 built December 15, 2026, in review. Not in `app/` yet (a later step: add it to the unified shell once Cade has tested it). Plan: `docs/program-stack-plan.md` | Home |
+| `program` | Program Stack | `program/` | Version 1 built December 15, 2026, in review. Not in `app/` yet (a later step: add it to the unified shell once Cade has tested it). Not on the Workspace page: open it at its own link, `program/` (Cade, December 15, 2026). Plan: `docs/program-stack-plan.md` | Home |
 | `parking` | Parking Deck Generator | `parking/` | Version 1 live | Home |
 | `facade` | Facade Studio | `facade/` | Hidden, October 26, 2026: facades vary too much to model well with the current tools. The code, the tests, and the saved `facade` section stay. The Workspace page, the Send menus, and the Model Viewer do not show it. | Home |
 | `grading` | Grading Sketch | `grading/` | Version 1 live | Home |
