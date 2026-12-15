@@ -551,7 +551,7 @@ t("newProject: fresh id, equal timestamps, feet, local frame by default, empty s
   const s = newProject({ name: "S", frame: { kind: "site", lat: 33.9, lon: -84.3, size: 1000 } });
   eq(s.frame, { kind: "site", lat: 33.9, lon: -84.3, size: 1000, zDatum: "NAVD88" });
   ok(validate(a).ok && validate(s).ok);
-  eq(SECTIONS, ["site", "massing", "plates", "parking", "facade", "sun", "grading", "egress"]);
+  eq(SECTIONS, ["site", "massing", "plates", "parking", "facade", "sun", "grading", "egress", "program"]);
   eq([FORMAT, VERSION, SIZE_WARN, SIZE_MAX], ["cmrlm-design-tools/project", 1, 3145728, 4194304]);
 });
 
