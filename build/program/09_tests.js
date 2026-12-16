@@ -37,6 +37,7 @@ async function runAllTests() {
   await frame();
   await reset();
 
+  const openMix = async () => { const b = $('mixToggle'); if (b && b.getAttribute('aria-expanded') === 'false') { b.click(); await frame(); } };
   /* ---- the page ---- */
   await t('the page starts with the podium preset: 13 rows, the HUD, the legend, no console errors so far', async () => {
     eq(Store.raw().floors.length, 13);
@@ -338,6 +339,7 @@ async function runAllTests() {
     ViewBar.setStyle('diagram'); Render.flush();
     const id = Derived.get().levels[6].id;
     const diagramColor = Render.meshesOf(id)[0].color;
+    await openMix();
     ok(/Residential/.test($('mix').textContent), 'the program-mix card lists the uses');
     ok($('legend').children.length > 0, 'the line key is empty');
     ViewBar.setStyle('model'); Render.flush();
@@ -499,6 +501,7 @@ async function runAllTests() {
     ok(/CMRLM/.test(tb), 'mark'); ok(/Podium multifamily/i.test(tb), 'project'); ok(/\d{4}/.test(tb), 'date'); ok(/NTS/.test(tb), 'scale note');
   });
   await t('program mix: one bar, percents sum to 100, each use has a row with sf, and it follows an edit', async () => {
+    await openMix();
     const m = window.__program.mix();
     eq(m.segments.reduce((a, x) => a + x.pct, 0), 100);
     ok($('mix').querySelectorAll('li[data-use]').length >= 3, 'rows');

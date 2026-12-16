@@ -1083,12 +1083,12 @@ html[data-theme="blueprint"] .legend { font-size: 13px; letter-spacing: .04em; t
 .strip { width: 100%; padding: 4px 10px 6px; background: var(--hud-bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .strip[hidden] { display: none; }
 .strip-row[hidden] { display: none; }
-.strip-line { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; min-height: var(--hit); }
+.strip-line { display: flex; flex-wrap: nowrap; align-items: center; gap: 2px 6px; min-height: var(--hit); }
 .strip { box-sizing: border-box; overflow: hidden; }
 .strip-line .range { flex: 1 1 84px; }
 .strip-line .range { min-width: 40px; }
 .strip-v { flex: none; min-width: 62px; text-align: right; font-family: var(--mono); font-size: 11.5px; }
-.strip-sub { margin: -6px 0 2px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; color: var(--ink-2); }
+.strip-sub { margin: 0 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; color: var(--ink-2); }
 .strip-axis { padding: 0; background: transparent; }
 .strip-axis button { min-width: 34px; padding: 0 6px; min-height: 36px; border-radius: 2px; }
 .titleblock { width: 100%; border: 1px solid var(--line-2); background: var(--hud-bg); font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
@@ -4855,7 +4855,7 @@ const Render = (() => {
     const dl = $('dockL'); if (dl) { const q = dl.getBoundingClientRect(); if (q.height > 0) bottom = Math.max(bottom, r.bottom - q.top + 6); }
     let band = H - top - bottom;
     if (band < H * 0.5) { const need = H * 0.5 - band; top = Math.max(0, top - need * 0.6); bottom = Math.max(0, bottom - need * 0.4); band = H - top - bottom; }
-    insetScale = clamp(H / Math.max(80, band), 1, 1.9);
+    insetScale = clamp(H / Math.max(80, band), 1, 1.45);
     const shift = (top - bottom) / 2 * 0.85;
     if (Math.abs(shift) < 1) camera.clearViewOffset(); else camera.setViewOffset(W, H, 0, -shift, W, H);
   }
@@ -4873,7 +4873,8 @@ const Render = (() => {
       r = Math.max(sz.y / 2 / Math.tan(vf), w / 2 / Math.tan(hf)) / 1.0;
       return { pos: target.clone().add(dir.multiplyScalar((r * 1.18 + sz.x * 0.2 * (id === 'front' ? 1 : 0)) * insetScale)), target };
     }
-    const dist = Math.max(r / Math.sin(vf), r / Math.sin(hf)) * 1.08 * insetScale;
+    // The sphere fit is loose for a box, so pull in to 0.9 of it: the stack reads larger and the site edges still show.
+    const dist = Math.max(r / Math.sin(vf), r / Math.sin(hf)) * 0.9 * insetScale;
     return { pos: target.clone().add(dir.multiplyScalar(dist)), target };
   }
   function setView(id, animate = true) {
@@ -6661,6 +6662,7 @@ async function runAllTests() {
   await frame();
   await reset();
 
+  const openMix = async () => { const b = $('mixToggle'); if (b && b.getAttribute('aria-expanded') === 'false') { b.click(); await frame(); } };
   /* ---- the page ---- */
   await t('the page starts with the podium preset: 13 rows, the HUD, the legend, no console errors so far', async () => {
     eq(Store.raw().floors.length, 13);
@@ -6962,6 +6964,7 @@ async function runAllTests() {
     ViewBar.setStyle('diagram'); Render.flush();
     const id = Derived.get().levels[6].id;
     const diagramColor = Render.meshesOf(id)[0].color;
+    await openMix();
     ok(/Residential/.test($('mix').textContent), 'the program-mix card lists the uses');
     ok($('legend').children.length > 0, 'the line key is empty');
     ViewBar.setStyle('model'); Render.flush();
@@ -7123,6 +7126,7 @@ async function runAllTests() {
     ok(/CMRLM/.test(tb), 'mark'); ok(/Podium multifamily/i.test(tb), 'project'); ok(/\d{4}/.test(tb), 'date'); ok(/NTS/.test(tb), 'scale note');
   });
   await t('program mix: one bar, percents sum to 100, each use has a row with sf, and it follows an edit', async () => {
+    await openMix();
     const m = window.__program.mix();
     eq(m.segments.reduce((a, x) => a + x.pct, 0), 100);
     ok($('mix').querySelectorAll('li[data-use]').length >= 3, 'rows');

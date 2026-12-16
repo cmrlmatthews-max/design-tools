@@ -601,7 +601,7 @@ const Render = (() => {
     const dl = $('dockL'); if (dl) { const q = dl.getBoundingClientRect(); if (q.height > 0) bottom = Math.max(bottom, r.bottom - q.top + 6); }
     let band = H - top - bottom;
     if (band < H * 0.5) { const need = H * 0.5 - band; top = Math.max(0, top - need * 0.6); bottom = Math.max(0, bottom - need * 0.4); band = H - top - bottom; }
-    insetScale = clamp(H / Math.max(80, band), 1, 1.9);
+    insetScale = clamp(H / Math.max(80, band), 1, 1.45);
     const shift = (top - bottom) / 2 * 0.85;
     if (Math.abs(shift) < 1) camera.clearViewOffset(); else camera.setViewOffset(W, H, 0, -shift, W, H);
   }
@@ -619,7 +619,8 @@ const Render = (() => {
       r = Math.max(sz.y / 2 / Math.tan(vf), w / 2 / Math.tan(hf)) / 1.0;
       return { pos: target.clone().add(dir.multiplyScalar((r * 1.18 + sz.x * 0.2 * (id === 'front' ? 1 : 0)) * insetScale)), target };
     }
-    const dist = Math.max(r / Math.sin(vf), r / Math.sin(hf)) * 1.08 * insetScale;
+    // The sphere fit is loose for a box, so pull in to 0.9 of it: the stack reads larger and the site edges still show.
+    const dist = Math.max(r / Math.sin(vf), r / Math.sin(hf)) * 0.9 * insetScale;
     return { pos: target.clone().add(dir.multiplyScalar(dist)), target };
   }
   function setView(id, animate = true) {
