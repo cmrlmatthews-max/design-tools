@@ -4,6 +4,7 @@
    from a state and the result of calc.compute().
    ========================================================================== */
 import { compute } from "./calc.js";
+import { envelope, mixBar } from "./study.js";
 
 export const SECTION_SCHEMA = 1;
 const r1 = (v) => Math.round(v * 10) / 10;
@@ -42,6 +43,15 @@ export function programDerived(state, calc, opts = {}) {
       units: Object.fromEntries(Object.entries(c.metrics.units).map(([k, v]) => [k, { label: v.label, count: v.count }])),
     },
   };
+  // Added with the blueprint study (additive; the fields above are unchanged).
+  const env = envelope(state, c), nz = (v) => (v === null ? null : r2(v));
+  out.envelope = {
+    exists: env.exists, width: r1(env.width), depth: r1(env.depth), footprint: r1(env.footprint), height: r1(env.height),
+    volume: Math.round(env.volume), maxGfa: env.maxGfa === null ? null : Math.round(env.maxGfa),
+    farLeft: nz(env.farLeft), gfaLeft: env.gfaLeft === null ? null : Math.round(env.gfaLeft), heightLeft: env.heightLeft === null ? null : r1(env.heightLeft),
+    stackVolume: Math.round(env.stackVolume), volumeUsed: env.volumeUsed === null ? null : r3(env.volumeUsed),
+  };
+  out.mix = mixBar(state, c).segments.map((s) => ({ use: s.id, gross: r1(s.gross), pct: s.pct }));
   const stamp = opts.massingUpdatedAt || state.massingStamp;
   if (stamp) out.massingUpdatedAt = stamp;
   return out;

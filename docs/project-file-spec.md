@@ -338,6 +338,14 @@ The Program Stack is a floor-by-floor program sheet with the site limits. It rea
                "far": 5.33, "footprint": 32000, "coverage": 73.5,
                "stalls": { "required": 233, "provided": 274 },
                "units": { "residential": { "label": "units", "count": 181 } } },
+  "envelope": {                     // added December 15, 2026; the earlier keys above are unchanged
+    "exists": true, "width": 200, "depth": 168, "footprint": 33600, "height": 150,
+    "volume": 5040000,              // cf: buildable footprint x height limit; null when there is no height limit
+    "maxGfa": 261360,               // sf: FAR limit x site area; null when there is no FAR limit
+    "farLeft": 0.67, "heightLeft": 11.5,   // limit minus used; negative when over; null with no limit
+    "stackVolume": 3496000, "volumeUsed": 69.4   // the stack's volume (cf) and its percent of the envelope volume
+  },
+  "mix": [ { "use": "residential", "gross": 188000, "pct": 57 } ],   // gross area by use, whole percents that sum to 100
   "massingUpdatedAt": "2026-12-15T10:00:00.000Z"   // optional: the massing.updatedAt that "Start from massing" used
 }
 ```
@@ -349,6 +357,10 @@ The Program Stack is a floor-by-floor program sheet with the site limits. It rea
 - `limits.*.state` is `none` when the limit is 0 (no limit). Values are compared at display precision (FAR 2 decimals, height and coverage 1 decimal). Parking is `info` when the sheet has no parking floors.
 - `uses[].units` is the unit or key estimate for the use. For Parking it is the stalls provided (floor area divided by sf per stall). `uses[].stalls` is the stalls that use requires.
 - `state.massingStamp` holds the `massing.updatedAt` of the last import. The page reads it to show "Massing changed since you started from it".
+- `envelope` is the ghost zoning envelope: the buildable footprint extruded to the height limit. It is a volume check against the user's own limits, not a code reading. `mix[].pct` uses the largest-remainder rule so the whole percents sum to 100.
+- `state.view` (additive, schema stays 1): `labels`, `dims`, `envelope`, `shadows`, `exploded`, `explodeGap` (ft), `cut` { `on`, `axis` "x" or "y", `pos` ft }, `streets` { `on`, `width` ft (default 60), `s`, `e`, `n`, `w` edges }, `neighbors`. These are display settings; a view change is not an undo step.
+- `state.sun` (additive): `date` (ISO, empty means today), `minutes` after midnight (default 900, 3 pm), `lat` and `lon` (default Atlanta 33.75, -84.39), `north` (bearing of the site's +y axis, degrees), `tz` (hours from UTC, default -5), `dst` (US daylight rule). Shadows are cast on the ground plane only.
+- An older file without `view` or `sun` opens with the defaults.
 - Schema: `schema` is 1. Nothing else reads `state`.
 
 ## 7. Size

@@ -545,18 +545,113 @@ const Sheet = (() => {
 })();
 
 /* ---- the tabs above the sheet ---- */
+/** The Study tab: layers, the sun (date, time, place, north rotation), streets and neighbors, the exploded gap, the section plane. All of it is state.view and state.sun. */
+const StudyPanel = (() => {
+  const setView = (fn, key) => Store.edit((s) => { fn(s.view, s); }, { view: true, key });
+  const setSun = (fn, key) => Store.edit((s) => { fn(s.sun); }, { view: true, key });
+  let refs = {};
+  const switchRow = (id, label, hint, get, set) => {
+    const b = h('button', { class: 'toggle-row', type: 'button', role: 'switch', id: `st-${id}`, 'aria-checked': 'false', 'aria-label': label, onclick: () => { set(!get()); } },
+      h('span', {}, label, hint ? h('small', { class: 'tr-hint' }, hint) : null), h('span', { class: 'switch' }));
+    refs[id] = { el: b, get };
+    return b;
+  };
+  const numField = (id, label, read, write, o = {}) => Fields.num({ id: `st-${id}`, label, read, write: (v) => write(v), decimals: o.decimals ?? 2, unit: o.unit, step: o.step || 1, min: o.min, max: o.max });
+  const timeText = (m) => SunMod.clockText(m);
+  const pf = (el) => { const min = Number(el.min), max = Number(el.max); el.style.setProperty('--pf', String(max > min ? (Number(el.value) - min) / (max - min) : 0)); };
+
+  function build() {
+    refs = {};
+    const v = () => Store.raw().view, sn = () => Store.raw().sun;
+    const today = SunMod.todayISO();
+    const date = h('input', { class: 'fin', type: 'date', id: 'st-date', 'aria-label': 'Date', value: sn().date || today, onchange: () => { const d = date.value; if (SunMod.parseISODate(d)) setSun((x) => { x.date = d; }); } });
+    const time = h('input', { class: 'range', type: 'range', id: 'st-time', min: '300', max: '1260', step: '5', 'aria-label': 'Time of day', value: String(clamp(sn().minutes, 300, 1260)), oninput: () => setSun((x) => { x.minutes = Number(time.value); }, 'sun.minutes') });
+    const timeOut = h('span', { class: 'st-time-out', id: 'st-time-out' }, timeText(sn().minutes));
+    const quick = h('div', { class: 'chips', role: 'group', 'aria-label': 'Set the time' }, ...[['9 AM', 540], ['Noon', 720], ['3 PM', 900], ['5 PM', 1020]].map(([t, m]) => h('button', { class: 'chip', type: 'button', 'data-min': String(m), onclick: () => setSun((x) => { x.minutes = m; }) }, t)));
+    const readout = h('div', { class: 'st-read', id: 'st-read' });
+    const gapCtl = Fields.num({ id: 'st-gap', label: 'Gap between use groups', read: () => v().explodeGap, write: (x) => setView((w) => { w.explodeGap = clamp(x, 0, 200); }, 'gap'), decimals: 0, unit: 'ft', step: 4, max: 200 });
+    const axis = h('div', { class: 'seg', role: 'group', 'aria-label': 'Section plane direction' }, ...[['x', 'Across X (look east)'], ['y', 'Across Y (look south)']].map(([a, t]) => h('button', { type: 'button', 'data-axis': a, 'aria-pressed': 'false', onclick: () => { setView((w) => { w.cut.axis = a; w.cut.pos = 0; }); if (v().cut.on) Render.setView(a === 'x' ? 'side' : 'front', true); } }, t)));
+    const cut = h('input', { class: 'range', type: 'range', id: 'st-cut', step: '1', 'aria-label': 'Section plane position', oninput: () => setView((w) => { w.cut.pos = Number(cut.value); }, 'cut.pos') });
+    const cutOut = h('span', { class: 'st-time-out', id: 'st-cut-out' });
+    const edge = (k, t) => h('button', { class: 'chip', type: 'button', 'data-edge': k, 'aria-pressed': 'false', title: `Street along the ${t} edge`, onclick: () => setView((w) => { w.streets[k] = !w.streets[k]; }) }, t[0].toUpperCase() + t.slice(1));
+    refs.dyn = { date, time, timeOut, readout, axis, cut, cutOut, quick, edges: [edge('n', 'north'), edge('e', 'east'), edge('s', 'south'), edge('w', 'west')] };
+    const root = h('div', { class: 'study' },
+      h('div', { class: 'st-col' },
+        h('div', { class: 'label' }, 'Layers'),
+        switchRow('labels', 'Floor labels', 'Level, use, gross sf', () => v().labels, (on) => setView((w) => { w.labels = on; })),
+        switchRow('dims', 'Dimension strings', 'Site, setbacks, height', () => v().dims, (on) => setView((w) => { w.dims = on; })),
+        switchRow('envelope', 'Ghost zoning envelope', 'Buildable footprint to the height limit', () => v().envelope, (on) => setView((w) => { w.envelope = on; })),
+        switchRow('exploded', 'Exploded view', 'Floors pulled apart by use group', () => v().exploded, (on) => setView((w) => { w.exploded = on; })),
+        gapCtl,
+        switchRow('cut', 'Section cut', 'A vertical plane with poche', () => v().cut.on, (on) => { setView((w) => { w.cut.on = on; }); if (on) Render.setView(v().cut.axis === 'x' ? 'side' : 'front', true); }),
+        axis, h('div', { class: 'ctl-row st-slider' }, cut, cutOut)),
+      h('div', { class: 'st-col' },
+        h('div', { class: 'label' }, 'Sun'),
+        switchRow('shadows', 'Cast shadows', 'One sun, on the ground plane', () => v().shadows, (on) => setView((w) => { w.shadows = on; })),
+        h('div', { class: 'fgrid st-grid' },
+          h('label', { class: 'field' }, h('span', {}, 'Date'), date),
+          numField('lat', 'Latitude', () => sn().lat, (x) => setSun((w) => { w.lat = x; }, 'sun.lat'), { unit: '°N', min: -90, max: 90 }),
+          numField('lon', 'Longitude', () => sn().lon, (x) => setSun((w) => { w.lon = x; }, 'sun.lon'), { unit: '°E', min: -180, max: 180 }),
+          numField('north', 'North rotation', () => sn().north, (x) => setSun((w) => { w.north = x; }, 'sun.north'), { unit: '°', decimals: 1, min: -360, max: 360, step: 5 }),
+          numField('tz', 'Time zone', () => sn().tz, (x) => setSun((w) => { w.tz = x; }, 'sun.tz'), { unit: 'UTC', decimals: 1, min: -12, max: 14 })),
+        switchRow('dst', 'Daylight time (US rule)', 'Adds an hour from March to November', () => sn().dst, (on) => setSun((w) => { w.dst = on; })),
+        h('div', { class: 'ctl-row st-slider' }, h('span', { class: 'label' }, 'Time'), time, timeOut), quick, readout,
+        h('p', { class: 'fhelp' }, 'The default is today at 3 PM in Atlanta. North rotation is the compass bearing of the site\'s top (north) edge: 0 means the top of the sheet is true north. The clock time is local to the site.')),
+      h('div', { class: 'st-col' },
+        h('div', { class: 'label' }, 'Context (generic)'),
+        switchRow('streets', 'Streets on the site edges', 'Right-of-way beside the property line', () => v().streets.on, (on) => setView((w) => { w.streets.on = on; })),
+        h('div', { class: 'fgrid st-grid' },
+          numField('swidth', 'Right-of-way width', () => v().streets.width, (x) => setView((w) => { w.streets.width = clamp(x, 20, 200); }, 'sw'), { unit: 'ft', decimals: 0, step: 5, min: 20, max: 200 })),
+        h('div', { class: 'chips', role: 'group', 'aria-label': 'Which edges have a street' }, ...refs.dyn.edges),
+        switchRow('neighbors', 'Neighbor masses', 'Four placeholder blocks, not the real context', () => v().neighbors, (on) => setView((w) => { w.neighbors = on; })),
+        h('p', { class: 'fhelp' }, 'Streets and neighbors are placeholders for judging shadows. They are not survey data.')));
+    return root;
+  }
+  function sync() {
+    const st = Store.raw(), v = st.view, sn = st.sun, d = refs.dyn;
+    if (!d) return;
+    for (const [id, r] of Object.entries(refs)) if (r && r.el) r.el.setAttribute('aria-checked', String(!!r.get()));
+    if (document.activeElement !== d.date) d.date.value = sn.date || SunMod.todayISO();
+    if (document.activeElement !== d.time) d.time.value = String(clamp(sn.minutes, 300, 1260));
+    pf(d.time); d.timeOut.textContent = timeText(sn.minutes);
+    for (const b of d.quick.children) b.setAttribute('aria-pressed', String(Number(b.dataset.min) === sn.minutes));
+    for (const b of d.axis.children) b.setAttribute('aria-pressed', String(b.dataset.axis === v.cut.axis));
+    const r = StudyMod.sectionRange(Derived.get().site, v.cut.axis);
+    d.cut.min = String(Math.floor(r.min)); d.cut.max = String(Math.ceil(r.max));
+    if (document.activeElement !== d.cut) d.cut.value = String(clamp(v.cut.pos, r.min, r.max));
+    pf(d.cut); d.cut.disabled = !v.cut.on;
+    d.cutOut.textContent = `${v.cut.axis.toUpperCase()} = ${fmtFtIn(clamp(v.cut.pos, r.min, r.max))}`;
+    for (const b of d.edges) b.setAttribute('aria-pressed', String(!!v.streets[b.dataset.edge]));
+    // readout: altitude, azimuth, sunrise, sunset
+    const date = sn.date || SunMod.todayISO();
+    const pos = SunMod.sunPosition({ lat: sn.lat, lon: sn.lon, date, minutes: sn.minutes, tz: sn.tz, dst: sn.dst });
+    const tm = SunMod.sunTimes({ lat: sn.lat, lon: sn.lon, date, tz: sn.tz, dst: sn.dst });
+    const bits = [];
+    if (!pos) bits.push('That date is not valid.');
+    else {
+      bits.push(pos.up ? `Altitude ${fmtDec(pos.altitude, 1)}°, azimuth ${fmtDec(pos.azimuth, 1)}° (0 = north, 90 = east).` : `The sun is below the horizon at this time (${fmtDec(pos.altitude, 1)}°). No shadow is drawn.`);
+      if (tm && tm.sunrise !== null) bits.push(`Sunrise ${SunMod.clockText(tm.sunrise)}, sunset ${SunMod.clockText(tm.sunset)}.`);
+      else if (tm) bits.push(tm.polar === 'day' ? 'The sun does not set.' : 'The sun does not rise.');
+    }
+    d.readout.textContent = bits.join(' ');
+    d.readout.dataset.up = pos && pos.up ? 'true' : 'false';
+  }
+  return { build, sync };
+})();
+
 const Panel = (() => {
   let siteNote = null;
   function render() {
-    const tab = uiPrefs.get('tab') === 'uses' ? 'uses' : 'site';
+    const tab = ['uses', 'study'].includes(uiPrefs.get('tab')) ? uiPrefs.get('tab') : 'site';
     const tabs = $('panelTabs'), body = $('topBody');
     Fields.reset();
-    tabs.replaceChildren(...[['site', 'Site'], ['uses', 'Uses']].map(([id, text]) => h('button', {
+    tabs.replaceChildren(...[['site', 'Site'], ['uses', 'Uses'], ['study', 'Study']].map(([id, text]) => h('button', {
       class: 'tab', type: 'button', role: 'tab', id: `tab-${id}`, 'aria-selected': String(tab === id), 'aria-controls': 'topBody',
       onclick: () => { uiPrefs.set('tab', id); if (uiPrefs.get('inputsOpen') === false) setOpen(true); render(); },
     }, text)));
     body.setAttribute('role', 'tabpanel'); body.setAttribute('aria-labelledby', `tab-${tab}`);
     if (tab === 'site') { const s = SitePanel.build(); siteNote = s.note; body.replaceChildren(s.root); SitePanel.syncNote(siteNote); }
+    else if (tab === 'study') { siteNote = null; body.replaceChildren(StudyPanel.build()); StudyPanel.sync(); }
     else { siteNote = null; body.replaceChildren(UsesPanel.build()); }
   }
   function setOpen(on) {
@@ -570,13 +665,14 @@ const Panel = (() => {
     $('panelCollapse').addEventListener('click', () => setOpen(uiPrefs.get('inputsOpen') === false));
     $('panelTabs').addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      const next = (uiPrefs.get('tab') === 'uses') ? 'site' : 'uses';
+      const order = ['site', 'uses', 'study'], cur = Math.max(0, order.indexOf(uiPrefs.get('tab')));
+      const next = order[(cur + (e.key === 'ArrowRight' ? 1 : order.length - 1)) % order.length];
       uiPrefs.set('tab', next); render(); $(`tab-${next}`).focus();
     });
     render();
     setOpen(uiPrefs.get('inputsOpen') !== false);
     Store.subscribe((meta) => {
-      if (meta.full) render(); else { Fields.sync(); UsesPanel.syncDeletes(); }
+      if (meta.full) render(); else { Fields.sync(); UsesPanel.syncDeletes(); if (uiPrefs.get('tab') === 'study') StudyPanel.sync(); }
       if (siteNote) SitePanel.syncNote(siteNote);
     });
   }

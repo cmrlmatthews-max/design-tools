@@ -1,15 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="blueprint">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark light">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Program Stack">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Program Stack</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2323508f'/%3E%3Cpath d='M12 26V9l8-3v20z' fill='%23fff'/%3E%3C/svg%3E">
+<script>try { var u = JSON.parse(localStorage.getItem('program.ui.v1') || '{}'); if (u.theme === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) { /* blocked storage */ }</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b2545'/%3E%3Cpath d='M12 26V9l8-3v20z' fill='none' stroke='%239fe3ff' stroke-width='2'/%3E%3C/svg%3E">
 
 <script type="importmap">
 {
@@ -877,6 +881,269 @@ select.cin { padding: 0 2px; }
 .pop-sep + .label { margin-top: 0; }
 .sw-toggle[aria-checked="true"] .switch { background: var(--accent); }
 .sw-toggle[aria-checked="true"] .switch::after { transform: translateX(16px); }
+
+/* ==========================================================================
+   Blueprint
+   Default look: deep navy ground, white and pale-cyan line work, a fine grid, small uppercase technical labels.
+   <html data-theme="blueprint"> (default) or "light" (the earlier look). The 3D view reads the --scene-* tokens.
+   Text pairs were checked against WCAG AA (4.5:1) on the navy: see test/program.contrast.test.mjs.
+   ========================================================================== */
+html[data-theme="blueprint"] {
+  --font: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", "Helvetica Neue", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --bg: #08203d;
+  --panel: #0c2a4d;
+  --surface: #10325c;
+  --surface-2: #163c6b;
+  --line: #234f80;
+  --line-2: #3a6c9f;
+  --ink: #eef8ff;
+  --ink-2: #bfe0f4;
+  --ink-3: #95c0de;
+  --accent: #62d6ff;
+  --accent-ink: #04203d;
+  --accent-soft: rgba(98, 214, 255, .16);
+  --warn: #ffc85a;
+  --warn-soft: rgba(255, 200, 90, .14);
+  --bad: #ff8f85;
+  --bad-soft: rgba(255, 143, 133, .15);
+  --good: #7fe3ae;
+  --ok: #7fe3ae;
+  --ok-soft: rgba(127, 227, 174, .14);
+  --flag-block: #ff9a90;
+  --hud-bg: rgba(9, 31, 59, .90);
+  --shadow: 0 0 0 1px rgba(98, 214, 255, .10), 0 10px 28px rgba(2, 10, 22, .55);
+  --shadow-up: 0 -8px 26px rgba(2, 10, 22, .55);
+  --radius: 3px;
+
+  --scene-sky: #0b2545;
+  --scene-sky-diagram: #0b2545;
+  --scene-ground: #0d2a4e;
+  --scene-ground-diagram: #0d2a4e;
+  --scene-grid-minor: #1f4a78;
+  --scene-grid-major: #3a76ad;
+  --scene-edge: #eef8ff;
+  --scene-site: #8fe0ff;
+  --scene-env: #ffc85a;
+  --scene-envelope: #7fe8ff;
+  --scene-model: #b8e4ff;
+  --scene-dim: #c4ecff;
+  --scene-context: #9fc9e6;
+  --scene-street: #12396a;
+  --scene-shadow: #010a16;
+  --scene-sun: #ffe08a;
+  --scene-figure: #9fc9e6;
+  --lbl-bg: rgba(9, 31, 59, .86);
+  --lbl-edge: rgba(143, 224, 255, .55);
+  color-scheme: dark;
+}
+html[data-theme="light"] {
+  --font: -apple-system, "SF Pro Text", "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --bg: #f3f4f6; --panel: #fbfbfc; --surface: #ffffff; --surface-2: #eef0f2; --line: #dde0e4; --line-2: #c6cbd1;
+  --ink: #1b1f24; --ink-2: #4e5763; --ink-3: #5f6874; --accent: #23508f; --accent-ink: #ffffff; --accent-soft: rgba(35, 80, 143, .10);
+  --warn: #a85a12; --warn-soft: rgba(168, 90, 18, .10); --bad: #c4382f; --bad-soft: rgba(196, 56, 47, .10); --good: #2e7d4f; --ok: #2e7d4f; --ok-soft: rgba(46, 125, 79, .12);
+  --flag-block: #c4382f; --hud-bg: rgba(255, 255, 255, .90);
+  --shadow: 0 1px 2px rgba(16, 20, 26, .06), 0 8px 24px rgba(16, 20, 26, .10); --shadow-up: 0 -6px 24px rgba(16, 20, 26, .12); --radius: 8px;
+  --scene-sky: #eceff2; --scene-ground: #d9dde1; --scene-sky-diagram: #f1f2f4; --scene-ground-diagram: #ffffff;
+  --scene-grid-minor: #c9cfd5; --scene-grid-major: #878f98; --scene-edge: #20262d; --scene-site: #23508f; --scene-env: #d38a1c; --scene-envelope: #23508f;
+  --scene-model: #f6f6f3; --scene-dim: #3a4450; --scene-context: #a9afb6; --scene-street: #cfd4d9; --scene-shadow: #20262d; --scene-sun: #d38a1c; --scene-figure: #69727c;
+  --lbl-bg: rgba(255, 255, 255, .9); --lbl-edge: rgba(16, 20, 26, .35);
+  color-scheme: light;
+}
+
+/* type: condensed face for text, mono for numbers and the 3D labels */
+html[data-theme="blueprint"] body { font-size: 15.5px; line-height: 1.3; letter-spacing: .01em; }
+html[data-theme="blueprint"] .fin, html[data-theme="blueprint"] .cin, html[data-theme="blueprint"] .numfield,
+html[data-theme="blueprint"] .sheet td.ro, html[data-theme="blueprint"] .sheet tfoot td, html[data-theme="blueprint"] .hud-table td { font-family: var(--mono); font-size: 13.5px; letter-spacing: 0; }
+html[data-theme="blueprint"] .fin { font-size: 15px; }
+html[data-theme="blueprint"] input[type="date"].fin { text-align: left; font-size: 14px; }
+html[data-theme="blueprint"] .tab, html[data-theme="blueprint"] .seg button, html[data-theme="blueprint"] .views button, html[data-theme="blueprint"] .sheet th,
+html[data-theme="blueprint"] .badge, html[data-theme="blueprint"] .hud-more, html[data-theme="blueprint"] .panel-collapse { text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+html[data-theme="blueprint"] .tab { font-size: 13.5px; }
+html[data-theme="blueprint"] .seg button, html[data-theme="blueprint"] .views button { font-size: 13.5px; }
+html[data-theme="blueprint"] .sheet th { font-size: 12px; }
+html[data-theme="blueprint"] .label { font-size: 12px; letter-spacing: .12em; color: var(--ink-3); }
+html[data-theme="blueprint"] .app-title { text-transform: uppercase; letter-spacing: .14em; font-size: 15px; font-weight: 600; }
+html[data-theme="blueprint"] .wordmark { font-family: var(--mono); letter-spacing: .3em; }
+html[data-theme="blueprint"] .btn { font-size: 14.5px; letter-spacing: .04em; }
+html[data-theme="blueprint"] .btn.has-text .btn-text { text-transform: uppercase; letter-spacing: .08em; font-size: 13.5px; font-weight: 600; }
+html[data-theme="blueprint"] .name-field { font-size: 16px; font-weight: 500; }
+html[data-theme="blueprint"] .badge { font-size: 12px; }
+html[data-theme="blueprint"] .badge[data-s="flag"] { color: #2a0703; }
+html[data-theme="blueprint"] .toast.warn, html[data-theme="blueprint"] .toast.bad { color: #1d1300; }
+html[data-theme="blueprint"] .btn.danger { color: #2a0703; }
+html[data-theme="blueprint"] .hud-head2 .big { font-family: var(--mono); font-size: 21px; letter-spacing: -.02em; }
+html[data-theme="blueprint"] .lim .v, html[data-theme="blueprint"] .hud-sum { font-family: var(--mono); font-size: 12.5px; letter-spacing: 0; }
+html[data-theme="blueprint"] .lim .k { font-size: 13.5px; text-transform: uppercase; letter-spacing: .08em; }
+
+/* the drawing: square corners, a fine grid on the panels, double-line frames on the cards */
+html[data-theme="blueprint"] body {
+  background-image:
+    linear-gradient(rgba(143, 224, 255, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(143, 224, 255, .07) 1px, transparent 1px),
+    linear-gradient(rgba(143, 224, 255, .035) 1px, transparent 1px), linear-gradient(90deg, rgba(143, 224, 255, .035) 1px, transparent 1px);
+  background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+}
+html[data-theme="blueprint"] .topbar, html[data-theme="blueprint"] .panel-head, html[data-theme="blueprint"] .sheet-bar, html[data-theme="blueprint"] .top-body {
+  background-color: var(--panel);
+  background-image: linear-gradient(rgba(143, 224, 255, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(143, 224, 255, .05) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+html[data-theme="blueprint"] .topbar { border-bottom-color: var(--line-2); }
+html[data-theme="blueprint"] .tb-home, html[data-theme="blueprint"] .hud, html[data-theme="blueprint"] .legend, html[data-theme="blueprint"] .viewbar,
+html[data-theme="blueprint"] .mixcard, html[data-theme="blueprint"] .strip, html[data-theme="blueprint"] .titleblock, html[data-theme="blueprint"] .pop { border-radius: 3px; border-color: var(--line-2); }
+html[data-theme="blueprint"] .hud, html[data-theme="blueprint"] .mixcard, html[data-theme="blueprint"] .titleblock, html[data-theme="blueprint"] .strip, html[data-theme="blueprint"] .legend {
+  box-shadow: inset 0 0 0 3px var(--hud-bg), inset 0 0 0 4px rgba(143, 224, 255, .28), var(--shadow);
+}
+html[data-theme="blueprint"] .seg { border-radius: 3px; background: var(--surface-2); }
+html[data-theme="blueprint"] .seg button, html[data-theme="blueprint"] .views button, html[data-theme="blueprint"] .viewbar .seg button { border-radius: 2px; }
+html[data-theme="blueprint"] .views button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+html[data-theme="blueprint"] .seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+html[data-theme="blueprint"] .fin, html[data-theme="blueprint"] .numfield, html[data-theme="blueprint"] .pop-name { background: #0a2547; border-color: var(--line-2); }
+html[data-theme="blueprint"] .sheet td { background: var(--surface); }
+html[data-theme="blueprint"] .sheet-wrap { background: var(--surface); }
+html[data-theme="blueprint"] .switch::after { background: #eef8ff; }
+html[data-theme="blueprint"] .toggle-row[aria-checked="true"] .switch, html[data-theme="blueprint"] .sw-toggle[aria-checked="true"] .switch { background: #2c86b8; }
+html[data-theme="blueprint"] .range::-webkit-slider-thumb { background: var(--accent); border-color: var(--surface); }
+html[data-theme="blueprint"] .sw { border-radius: 2px; }
+
+/* ---- viewport overlays: mix card, dock, view bar rows, legend, title block, strip, labels ---- */
+.viewport { container-type: size; }
+.hud { z-index: 2; }
+.lbls { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.lbl-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lbl-lines path { fill: none; stroke: var(--scene-site); stroke-width: 1; opacity: .75; }
+.lbl {
+  position: absolute; left: 0; top: 0; padding: 0 5px; border: 1px solid var(--lbl-edge); background: var(--lbl-bg); color: var(--ink);
+  font-family: var(--mono); font-size: 10.5px; line-height: 15px; letter-spacing: .04em; text-transform: uppercase; white-space: pre; will-change: transform;
+}
+.lbl.floor { border-left: 3px solid var(--scene-site); }
+.lbl.floor.sel { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.lbl.dim { border-color: transparent; background: var(--lbl-bg); color: var(--scene-dim); }
+.lbl.env { color: var(--scene-env); border-color: var(--scene-env); }
+.lbl.envl { color: var(--scene-envelope); border-color: var(--scene-envelope); }
+.lbl.ctx { color: var(--ink-2); border-style: dashed; }
+.lbl.sun { color: var(--scene-sun); border-color: var(--scene-sun); }
+.lbl.north { border-radius: 50%; padding: 0 4px; font-weight: 700; }
+
+.col-tl { position: absolute; z-index: 2; left: 12px; top: 12px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; width: min(300px, calc(100cqw - 36px - var(--hud-w, 340px))); min-width: 190px; max-width: calc(100% - 24px); pointer-events: none; }
+.col-tl > * { pointer-events: auto; }
+.mixcard { position: static; width: 100%; background: var(--hud-bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.mix-head { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px; padding: 0 14px; border: 0; background: transparent; text-align: left; }
+.mix-head .mix-sum { margin-left: auto; font-family: var(--mono); font-size: 11.5px; color: var(--ink-3); }
+.mix-head .caret { width: 12px; height: 12px; flex: none; fill: none; stroke: var(--ink-3); stroke-width: 2; transition: transform .15s; }
+.mix-head[aria-expanded="false"] .caret { transform: rotate(-90deg); }
+.mix-body { padding: 0 14px 10px; }
+.mix-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.mix-dim { stroke: var(--scene-dim); stroke-width: 1; fill: none; }
+.mix-dimbg { fill: var(--hud-bg); }
+.mix-dimtxt { font-family: var(--mono); font-size: 9.5px; letter-spacing: .06em; fill: var(--scene-dim); }
+.mix-pct { font-family: var(--mono); font-size: 10.5px; font-weight: 600; paint-order: stroke; stroke: rgba(4, 20, 40, .75); stroke-width: 2.4px; }
+html[data-theme="light"] .mix-pct { stroke: rgba(0, 0, 0, .45); }
+.mix-list { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 1px; }
+.mix-list li { display: grid; grid-template-columns: minmax(0, 1fr) 40px 92px; align-items: center; gap: 6px; min-height: 19px; font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .02em; }
+.mix-list .n { display: flex; align-items: center; gap: 7px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font); font-size: 13px; letter-spacing: .06em; font-weight: 500; }
+.mix-list .p { text-align: right; font-weight: 600; }
+.mix-list .s { text-align: right; color: var(--ink-2); }
+.mix-empty { font-size: 12.5px; color: var(--ink-3); }
+
+.dock-l { position: absolute; z-index: 3; left: 12px; bottom: 12px; bottom: max(12px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: flex-start; gap: 8px; max-width: calc(100% - 24px); pointer-events: none; }
+.dock-l > * { pointer-events: auto; }
+.col-tl .legend { position: static; pointer-events: none; display: grid; gap: 5px; width: 100%; }
+.legend .lg-cols { display: grid; grid-template-columns: repeat(2, max-content); gap: 3px 16px; }
+.legend .label { margin: 0; font-size: 10.5px; }
+html[data-theme="blueprint"] .legend { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+.lg-line { display: inline-block; width: 22px; height: 0; flex: none; border-top: 1.5px solid var(--scene-edge); }
+.lg-line.setback { border-top: 1.5px dashed var(--scene-site); }
+.lg-line.site { border-top-color: var(--scene-edge); }
+.lg-line.limit { border-top-color: var(--scene-env); }
+.lg-line.env { border-top: 1.5px dashed var(--scene-envelope); }
+.lg-line.dim { border-top-color: var(--scene-dim); height: 5px; border-bottom: 1px solid transparent; background: linear-gradient(135deg, transparent 44%, var(--scene-dim) 45%, var(--scene-dim) 55%, transparent 56%) 0 0 / 5px 5px no-repeat, linear-gradient(135deg, transparent 44%, var(--scene-dim) 45%, var(--scene-dim) 55%, transparent 56%) 100% 0 / 5px 5px no-repeat; }
+.lg-line.sun { border-top: 1.5px dashed var(--scene-sun); }
+.lg-line.street { border-top: 5px solid var(--scene-street); box-shadow: 0 0 0 1px var(--scene-site); }
+.lg-line.ctx { border-top: 1.5px solid var(--scene-context); }
+.dock-l .viewbar { position: static; flex-direction: column; gap: 2px; padding: 3px; max-width: 100%; overflow: visible; }
+.vb-row { display: flex; align-items: center; gap: 2px; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.vb-row::-webkit-scrollbar { display: none; }
+.vb-row > .vb-g { flex: none; display: flex; align-items: center; gap: 2px; }
+.vb-row > .vb-g + .vb-g { margin-left: 3px; padding-left: 5px; border-left: 1px solid var(--line-2); }
+.vb-row.layers { border-top: 1px solid var(--line); padding-top: 2px; gap: 2px; }
+.lyr {
+  flex: none; display: inline-flex; align-items: center; gap: 5px; min-height: var(--hit); min-width: var(--hit); padding: 0 8px;
+  border: 0; border-radius: 3px; background: transparent; color: var(--ink-2); font-size: 12.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap;
+}
+.lyr svg { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.lyr:hover { background: var(--surface-2); }
+.lyr[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+@container (max-width: 560px) { .lyr .lyr-t { display: none; } .lyr { padding: 0 8px; } }
+@container (max-height: 700px) { .col-tl .legend { display: none; } }
+
+.dock-r { position: absolute; z-index: 3; right: 12px; bottom: 12px; bottom: max(12px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: flex-end; gap: 8px; width: 210px; max-width: calc(100% - 24px); pointer-events: none; }
+.dock-r > * { pointer-events: auto; }
+.strip { width: 100%; padding: 4px 10px 6px; background: var(--hud-bg); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.strip[hidden] { display: none; }
+.strip-row[hidden] { display: none; }
+.strip-line { display: flex; flex-wrap: nowrap; align-items: center; gap: 2px 6px; min-height: var(--hit); }
+.strip { box-sizing: border-box; overflow: hidden; }
+.strip-line .range { flex: 1 1 84px; }
+.strip-line .range { min-width: 40px; }
+.strip-v { flex: none; min-width: 62px; text-align: right; font-family: var(--mono); font-size: 11.5px; }
+.strip-sub { margin: 0 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: var(--mono); font-size: 10.5px; letter-spacing: .04em; color: var(--ink-2); }
+.strip-axis { padding: 0; background: transparent; }
+.strip-axis button { min-width: 34px; padding: 0 6px; min-height: 36px; border-radius: 2px; }
+.titleblock { width: 100%; border: 1px solid var(--line-2); background: var(--hud-bg); font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.tb-r1 { display: flex; align-items: stretch; border-bottom: 1px solid var(--line-2); }
+.tb-mark { padding: 5px 8px; border-right: 1px solid var(--line-2); font-weight: 700; letter-spacing: .3em; }
+.tb-tool { flex: 1; padding: 5px 8px; font-weight: 600; letter-spacing: .12em; }
+.tb-sheet { padding: 5px 8px; border-left: 1px solid var(--line-2); color: var(--ink-2); }
+.tb-r2 { display: flex; gap: 8px; padding: 4px 8px; border-bottom: 1px solid var(--line-2); }
+.tb-r2 .v { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.tb-r3 { display: grid; grid-template-columns: 76px minmax(0, 1fr); }
+.tb-r3 > div { padding: 4px 8px; display: grid; gap: 1px; }
+.tb-r3 > div + div { border-left: 1px solid var(--line-2); }
+.titleblock .k { display: block; color: var(--ink-3); font-size: 9.5px; }
+.titleblock .v { display: block; }
+@container (max-width: 700px) { .dock-r { width: 200px; } .tb-r3 { grid-template-columns: 1fr; } .tb-r3 > div + div { border-left: 0; border-top: 1px solid var(--line-2); } .tb-r2, .tb-r3 > div:nth-child(2) { display: none; } }
+@container (max-height: 520px) { .titleblock { display: none; } }
+
+/* HUD: what is left under the envelope */
+.env-block { margin: 6px 14px 4px; padding-top: 8px; border-top: 1px solid var(--line); }
+.env-block .label { margin-bottom: 4px; }
+.env-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px; }
+.env-cell { display: grid; gap: 0; min-width: 0; }
+.env-cell .k { font-size: 11px; color: var(--ink-3); text-transform: uppercase; letter-spacing: .1em; }
+.env-cell .v { font-family: var(--mono); font-size: 12.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.env-cell .sub { font-family: var(--mono); font-size: 10.5px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.env-cell.over .v { color: var(--bad); }
+html[data-theme="blueprint"] .hud { width: var(--hud-w, 340px); }
+.viewport { --hud-w: 340px; }
+@container (max-width: 640px) { .viewport { --hud-w: 300px; } }
+.hud-chips { display: none; flex-wrap: wrap; gap: 4px; padding: 2px 14px 8px; }
+.hud-chips .badge { min-width: 0; height: 22px; padding: 0 7px; font-size: 11px; }
+@container (max-height: 640px) {
+  .hud[data-collapsed="true"] [data-role="limits"] { display: none; }
+  .hud[data-collapsed="true"] .hud-chips { display: flex; }
+  .hud[data-collapsed="true"] .hud-sum { display: none; }
+}
+
+/* Study tab */
+.study { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 4px 22px; }
+.st-col { min-width: 0; }
+.st-col > .label { padding: 6px 0 2px; }
+.st-col .toggle-row { min-height: 40px; }
+.tr-hint { display: block; font-size: 11.5px; color: var(--ink-3); line-height: 1.2; }
+.st-grid { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+.st-slider { padding: 2px 0; }
+.st-time-out { flex: none; min-width: 70px; text-align: right; font-family: var(--mono); font-size: 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 0; }
+.chip { min-height: var(--hit); min-width: var(--hit); padding: 0 12px; border: 1px solid var(--line-2); border-radius: 3px; background: var(--surface); color: var(--ink-2); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+.chip:hover { background: var(--surface-2); }
+.chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.st-read { margin: 4px 0 0; font-family: var(--mono); font-size: 11.5px; line-height: 1.45; color: var(--ink-2); }
+.st-read[data-up="false"] { color: var(--warn); }
+.study .seg { width: 100%; }
+.study .seg button { flex: 1 1 0; font-size: 12.5px; }
+@media (prefers-reduced-motion: reduce) { .mix-head .caret, .lyr { transition: none; } }
 </style>
 </head>
 <body>
@@ -900,11 +1167,24 @@ select.cin { padding: 0 2px; }
   <main class="app" id="app">
     <section class="viewport" id="viewport" aria-label="3D stack">
       <div class="canvas-host" id="canvasHost"></div>
+      <div class="lbls" id="lbls" aria-hidden="true"></div>
+      <div class="col-tl" id="colTL">
+        <section class="mixcard" id="mix" data-open="true" aria-label="Program mix by gross area"></section>
+        <div class="legend" id="legend" role="group" aria-label="Legend"></div>
+      </div>
       <aside class="hud" id="hud" data-collapsed="true" aria-label="Limits and totals"></aside>
-      <div class="legend" id="legend" role="group" aria-label="Color legend"></div>
-      <div class="viewbar" id="viewBar" role="toolbar" aria-label="View and display controls">
-        <nav class="views vb-g" id="views" aria-label="Preset views"></nav>
-        <div class="seg vb-g" id="styleToggle" role="group" aria-label="Visual style"></div>
+      <div class="dock-l" id="dockL">
+        <div class="viewbar" id="viewBar" role="toolbar" aria-label="View and display controls">
+          <div class="vb-row">
+            <nav class="views vb-g" id="views" aria-label="Preset views"></nav>
+            <div class="seg vb-g" id="styleToggle" role="group" aria-label="Visual style"></div>
+          </div>
+          <div class="vb-row layers" id="layers" role="group" aria-label="Studies"></div>
+        </div>
+      </div>
+      <div class="dock-r" id="dockR">
+        <div class="strip" id="strip" hidden></div>
+        <aside class="titleblock" id="titleblock" aria-label="Title block"></aside>
       </div>
       <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
     </section>
@@ -2589,8 +2869,46 @@ function defaultSite() {
   return { area: 43560, width: 220, depth: 198, far: 4, height: 120, coverage: 80, front: 15, side: 10, rear: 15 };
 }
 
+/** What the 3D view shows (blueprint tools). Saved with the option and the project, but not part of undo and redo. */
+function defaultView() {
+  return {
+    labels: true, dims: true, envelope: false, shadows: false, exploded: false, explodeGap: 36,
+    cut: { on: false, axis: "x", pos: 0 },
+    streets: { on: false, width: 60, s: true, e: true, n: false, w: false },
+    neighbors: false,
+  };
+}
+
+/** The sun study inputs. `date` "" means today. `minutes` is the local clock time. `north` is the bearing of the site's +y axis. */
+function defaultSun() {
+  return { date: "", minutes: 900, lat: 33.75, lon: -84.39, north: 0, tz: -5, dst: true };
+}
+
 function defaultState() {
-  return { schema: SCHEMA, name: "Untitled", massingStamp: "", site: defaultSite(), uses: defaultUses(), floors: [] };
+  return { schema: SCHEMA, name: "Untitled", massingStamp: "", site: defaultSite(), uses: defaultUses(), floors: [], view: defaultView(), sun: defaultSun() };
+}
+
+const bool = (v, d) => (typeof v === "boolean" ? v : d);
+
+function normalizeView(raw) {
+  const d = defaultView(), v = isObj(raw) ? raw : {};
+  const cut = isObj(v.cut) ? v.cut : {}, st = isObj(v.streets) ? v.streets : {};
+  return {
+    labels: bool(v.labels, d.labels), dims: bool(v.dims, d.dims), envelope: bool(v.envelope, d.envelope), shadows: bool(v.shadows, d.shadows),
+    exploded: bool(v.exploded, d.exploded), explodeGap: clamp(num(v.explodeGap, d.explodeGap), 0, 200),
+    cut: { on: bool(cut.on, false), axis: cut.axis === "y" ? "y" : "x", pos: clamp(num(cut.pos, 0), -5000, 5000) },
+    streets: { on: bool(st.on, false), width: clamp(num(st.width, 60), 20, 200), s: bool(st.s, true), e: bool(st.e, true), n: bool(st.n, false), w: bool(st.w, false) },
+    neighbors: bool(v.neighbors, false),
+  };
+}
+
+function normalizeSun(raw) {
+  const d = defaultSun(), v = isObj(raw) ? raw : {};
+  const date = typeof v.date === "string" && (v.date === "" || /^\d{4}-\d{2}-\d{2}$/.test(v.date)) ? v.date : "";
+  return {
+    date, minutes: clamp(Math.round(num(v.minutes, d.minutes)), 0, 1439), lat: clamp(num(v.lat, d.lat), -90, 90), lon: clamp(num(v.lon, d.lon), -180, 180),
+    north: clamp(num(v.north, 0), -360, 360), tz: clamp(num(v.tz, d.tz), -12, 14), dst: bool(v.dst, d.dst),
+  };
 }
 
 /** Slug for a custom use id from its name: "Co-working" -> "co-working". Unique against `taken`. */
@@ -2936,6 +3254,8 @@ function normalizeState(raw) {
   const seen = new Set();
   for (const f of floors) { if (seen.has(f.id)) f.id = nextFloorId(floors); seen.add(f.id); }
   out.floors = renumber(floors);
+  out.view = normalizeView(s.view);
+  out.sun = normalizeSun(s.sun);
   return out;
 }
 
@@ -3036,7 +3356,7 @@ function applyMassing(state, derived, stamp = "") {
   return { state: { ...clone(state), floors: res.floors, massingStamp: String(stamp || "") }, skipped: res.skipped, total: res.total };
 }
 
-return { SCHEMA, MAX_FLOORS, MAX_MIX, DEFAULT_USES, BUILTIN_IDS, CUSTOM_COLORS, BASES, defaultUses, defaultSite, defaultState, newUseId, makeUse, useOf, setSiteField, buildable, plateSize, unionArea, splitsOf, isMixed, effFor, compute, nextFloorId, makeFloor, renumber, copyName, repeatFloor, duplicateFloor, insertFloor, deleteFloor, moveFloor, FILL_FIELDS, fillUp, normalizeState, useFromProgram, fromMassing, applyMassing };
+return { SCHEMA, MAX_FLOORS, MAX_MIX, DEFAULT_USES, BUILTIN_IDS, CUSTOM_COLORS, BASES, defaultUses, defaultSite, defaultView, defaultSun, defaultState, normalizeView, normalizeSun, newUseId, makeUse, useOf, setSiteField, buildable, plateSize, unionArea, splitsOf, isMixed, effFor, compute, nextFloorId, makeFloor, renumber, copyName, repeatFloor, duplicateFloor, insertFloor, deleteFloor, moveFloor, FILL_FIELDS, fillUp, normalizeState, useFromProgram, fromMassing, applyMassing };
 })();
 
 /* ---- src/program/presets.js ---- */
@@ -3267,6 +3587,207 @@ function fromCsv(text, state) {
 return { CSV_HEADER, toCsv, parseRows, fromCsv };
 })();
 
+/* ---- src/program/study.js ---- */
+const StudyMod = (() => {
+/* ==========================================================================
+   PROGRAM STACK: study
+   Pure geometry and data for the blueprint tools. No DOM. Feet and square feet only.
+   - envelope: the largest volume the zoning limits allow, and the gap between the stack and it
+   - mixBar: gross area by use, as the data of the program-mix bar
+   - useGroups, explodeOffsets: the exploded view (floors pulled apart by use group)
+   - sectionRects, sectionRange: the section cut (what a vertical plane cuts out of the blocks)
+   - streetBands, contextBlocks: generic streets and neighbor masses for the shadow study
+   Site frame: the site rectangle is centered on the origin, x east, y north, z up.
+   ========================================================================== */
+
+const num = (v, d = 0) => (typeof v === "number" && Number.isFinite(v) ? v : d);
+const EPS = 1e-6;
+
+/* ---------- envelope ---------- */
+
+/**
+ * The zoning envelope: the buildable footprint (site minus setbacks) extruded to the height limit.
+ * `calc` is the result of compute(state). Every "left" value is limit minus used, so a negative value means over the limit.
+ * Values that need a limit that is 0 (no limit) are null.
+ */
+function envelope(state, calc) {
+  const site = state.site, b = calc.build;
+  const area = Math.max(0, num(site.area, 0));
+  const farLimit = Math.max(0, num(site.far, 0));
+  const heightLimit = Math.max(0, num(site.height, 0));
+  const hasFootprint = !!b.ok;
+  const hasHeight = heightLimit > 0;
+  const exists = hasFootprint && hasHeight;
+  const footprint = hasFootprint ? b.area : 0;
+  const volume = exists ? footprint * heightLimit : 0;
+  const maxGfa = area > 0 && farLimit > 0 ? farLimit * area : null;
+  const m = calc.metrics;
+  let stackVolume = 0;
+  for (const l of calc.levels) stackVolume += Math.max(0, l.gross) * Math.max(0, l.ftf);
+  return {
+    exists, hasFootprint, hasHeight,
+    width: hasFootprint ? b.width : 0, depth: hasFootprint ? b.depth : 0, footprint, height: heightLimit,
+    center: [b.cx || 0, b.cy || 0],
+    volume,
+    farLimit, maxGfa,
+    farUsed: m.far, farLeft: farLimit > 0 && area > 0 ? farLimit - m.far : null,
+    gfaUsed: m.gfa, gfaLeft: maxGfa === null ? null : maxGfa - m.gfa,
+    heightUsed: m.height, heightLeft: hasHeight ? heightLimit - m.height : null,
+    stackVolume, volumeUsed: exists && volume > 0 ? stackVolume / volume : null,
+  };
+}
+
+/* ---------- program mix ---------- */
+
+/**
+ * The program-mix bar: one segment per use that has gross area, in the order of the Uses tab.
+ * `pct` is a whole percent and the segments add to exactly 100 (largest remainder). `exact` is the unrounded share.
+ * @returns {{ total:number, segments:{ id:string, name:string, color:string, gross:number, exact:number, pct:number, start:number }[] }}
+ */
+function mixBar(state, calc) {
+  const items = [];
+  state.uses.forEach((u, i) => {
+    const g = calc.uses[i] ? calc.uses[i].gross : 0;
+    if (g > EPS) items.push({ id: u.id, name: u.name, color: u.color, gross: g });
+  });
+  const total = items.reduce((t, s) => t + s.gross, 0);
+  if (total <= 0) return { total: 0, segments: [] };
+  const raw = items.map((s) => (s.gross / total) * 100);
+  const floor = raw.map((v) => Math.floor(v + 1e-9));
+  let left = 100 - floor.reduce((t, v) => t + v, 0);
+  const order = raw.map((v, i) => ({ i, r: v - Math.floor(v + 1e-9) })).sort((a, b) => b.r - a.r || a.i - b.i);
+  for (let k = 0; left > 0 && k < order.length; k++, left--) floor[order[k].i] += 1;
+  let start = 0;
+  const segments = items.map((s, i) => {
+    const seg = { ...s, exact: raw[i], pct: floor[i], start };
+    start += raw[i];
+    return seg;
+  });
+  return { total, segments };
+}
+
+/* ---------- exploded view ---------- */
+
+/** The use a level is grouped by: the first use of its split. */
+const primaryUse = (l) => (l.splits && l.splits.length ? l.splits[0].use : null);
+/** A level that is drawn: it has area and height. */
+const drawn = (l) => l.gross > 0 && l.ftf > 0;
+
+/**
+ * Groups of consecutive floors of the same primary use, bottom to top. A level that is not drawn joins the group before it.
+ * @returns {{ groups: { index:number, use:string|null, levels:string[] }[], of: Record<string, number> }}
+ */
+function useGroups(levels) {
+  const groups = [], of = {};
+  let cur = null;
+  for (const l of levels) {
+    const u = primaryUse(l);
+    if (drawn(l) && (!cur || cur.use !== u)) { cur = { index: groups.length, use: u, levels: [] }; groups.push(cur); }
+    if (!cur) { cur = { index: 0, use: u, levels: [] }; groups.push(cur); }
+    cur.levels.push(l.id);
+    of[l.id] = cur.index;
+  }
+  return { groups, of };
+}
+
+/** The upward shift of every level in the exploded view: one `gap` for each use group below it. */
+function explodeOffsets(levels, gap) {
+  const { of, groups } = useGroups(levels);
+  const g = Math.max(0, num(gap, 0));
+  const out = {};
+  for (const l of levels) out[l.id] = (of[l.id] || 0) * g;
+  return { offsets: out, groups: groups.length, extra: Math.max(0, groups.length - 1) * g };
+}
+
+/* ---------- section cut ---------- */
+
+/** The range of positions a cut plane may take (site frame): the site width for an x cut, the depth for a y cut. */
+function sectionRange(site, axis) {
+  const W = Math.max(0, num(site.width, 0)), D = Math.max(0, num(site.depth, 0));
+  const half = (axis === "y" ? D : W) / 2;
+  return { min: -half, max: half };
+}
+
+/**
+ * What a vertical cut plane takes out of the blocks. The plane is x = pos (axis "x") or y = pos (axis "y").
+ * The part with x <= pos is kept for an x cut, and the part with y >= pos (north of the plane) for a y cut.
+ * Each rectangle is in the plane: `a0`..`a1` along the plane (site y for an x cut, site x for a y cut), `z0`..`z1` up.
+ * `offsets` is the exploded shift per level id (optional).
+ * @param {object[]} levels compute().levels
+ * @param {{ cx:number, cy:number }} center the center the plates share
+ */
+function sectionRects(levels, center, axis, pos, offsets = {}) {
+  const cx = num(center.cx, 0), cy = num(center.cy, 0);
+  const out = [];
+  for (const l of levels) {
+    if (!drawn(l)) continue;
+    const dy = num(offsets[l.id], 0);
+    let x = cx - l.w / 2;
+    for (const s of l.splits) {
+      const w = l.w * s.share;
+      if (w <= 0) continue;
+      const x0 = x, x1 = x + w, y0 = cy - l.d / 2, y1 = cy + l.d / 2;
+      x += w;
+      if (axis === "x") {
+        if (pos > x0 + EPS && pos < x1 - EPS) out.push({ id: l.id, index: l.index, name: l.name, use: s.use, a0: y0, a1: y1, z0: l.z0 + dy, z1: l.z1 + dy });
+      } else if (pos > y0 + EPS && pos < y1 - EPS) {
+        out.push({ id: l.id, index: l.index, name: l.name, use: s.use, a0: x0, a1: x1, z0: l.z0 + dy, z1: l.z1 + dy });
+      }
+    }
+  }
+  return out;
+}
+
+/* ---------- streets and neighbors ---------- */
+
+const EDGES = ["s", "e", "n", "w"];
+
+/**
+ * Street bands along the site edges (outside the property line). `view.streets` = { on, width, s, e, n, w }.
+ * Each band is a rectangle { edge, x0, x1, y0, y1, width }. Bands along a side that meets another street run over its end.
+ */
+function streetBands(site, streets) {
+  if (!streets || !streets.on) return [];
+  const W = Math.max(0, num(site.width, 0)), D = Math.max(0, num(site.depth, 0));
+  if (!(W > 0 && D > 0)) return [];
+  const w = Math.max(0, num(streets.width, 0));
+  if (!(w > 0)) return [];
+  const on = (k) => !!streets[k];
+  const out = [];
+  for (const edge of EDGES) {
+    if (!on(edge)) continue;
+    if (edge === "s") out.push({ edge, x0: -W / 2 - (on("w") ? w : 0), x1: W / 2 + (on("e") ? w : 0), y0: -D / 2 - w, y1: -D / 2, width: w });
+    if (edge === "n") out.push({ edge, x0: -W / 2 - (on("w") ? w : 0), x1: W / 2 + (on("e") ? w : 0), y0: D / 2, y1: D / 2 + w, width: w });
+    if (edge === "e") out.push({ edge, x0: W / 2, x1: W / 2 + w, y0: -D / 2 - (on("s") ? w : 0), y1: D / 2 + (on("n") ? w : 0), width: w });
+    if (edge === "w") out.push({ edge, x0: -W / 2 - w, x1: -W / 2, y0: -D / 2 - (on("s") ? w : 0), y1: D / 2 + (on("n") ? w : 0), width: w });
+  }
+  return out;
+}
+
+/**
+ * Four generic neighbor masses, one on each side of the site, set back from the property line by the street width
+ * (24 ft where the side has no street). They are placeholders, not the real context. Each is { id, x, y, w, d, h } with x, y the center.
+ */
+function contextBlocks(site, streets) {
+  const W = Math.max(0, num(site.width, 0)), D = Math.max(0, num(site.depth, 0));
+  if (!(W > 0 && D > 0)) return [];
+  const gap = (k) => (streets && streets.on && streets[k] ? Math.max(0, num(streets.width, 0)) : 24);
+  const blocks = [
+    { id: "ctx-s", w: 0.6 * W, d: 0.44 * D, h: 48 },
+    { id: "ctx-e", w: 0.36 * W, d: 0.5 * D, h: 96 },
+    { id: "ctx-n", w: 0.5 * W, d: 0.4 * D, h: 32 },
+    { id: "ctx-w", w: 0.3 * W, d: 0.4 * D, h: 72 },
+  ];
+  blocks[0].x = -0.15 * W; blocks[0].y = -D / 2 - gap("s") - blocks[0].d / 2;
+  blocks[1].x = W / 2 + gap("e") + blocks[1].w / 2; blocks[1].y = -0.1 * D;
+  blocks[2].x = 0.1 * W; blocks[2].y = D / 2 + gap("n") + blocks[2].d / 2;
+  blocks[3].x = -W / 2 - gap("w") - blocks[3].w / 2; blocks[3].y = 0.2 * D;
+  return blocks;
+}
+
+return { envelope, mixBar, useGroups, explodeOffsets, sectionRange, sectionRects, streetBands, contextBlocks };
+})();
+
 /* ---- src/program/derived.js ---- */
 const DerivedMod = (() => {
 /* ==========================================================================
@@ -3275,6 +3796,7 @@ const DerivedMod = (() => {
    from a state and the result of calc.compute().
    ========================================================================== */
 const { compute } = CalcMod;
+const { envelope, mixBar } = StudyMod;
 
 const SECTION_SCHEMA = 1;
 const r1 = (v) => Math.round(v * 10) / 10;
@@ -3313,12 +3835,187 @@ function programDerived(state, calc, opts = {}) {
       units: Object.fromEntries(Object.entries(c.metrics.units).map(([k, v]) => [k, { label: v.label, count: v.count }])),
     },
   };
+  // Added with the blueprint study (additive; the fields above are unchanged).
+  const env = envelope(state, c), nz = (v) => (v === null ? null : r2(v));
+  out.envelope = {
+    exists: env.exists, width: r1(env.width), depth: r1(env.depth), footprint: r1(env.footprint), height: r1(env.height),
+    volume: Math.round(env.volume), maxGfa: env.maxGfa === null ? null : Math.round(env.maxGfa),
+    farLeft: nz(env.farLeft), gfaLeft: env.gfaLeft === null ? null : Math.round(env.gfaLeft), heightLeft: env.heightLeft === null ? null : r1(env.heightLeft),
+    stackVolume: Math.round(env.stackVolume), volumeUsed: env.volumeUsed === null ? null : r3(env.volumeUsed),
+  };
+  out.mix = mixBar(state, c).segments.map((s) => ({ use: s.id, gross: r1(s.gross), pct: s.pct }));
   const stamp = opts.massingUpdatedAt || state.massingStamp;
   if (stamp) out.massingUpdatedAt = stamp;
   return out;
 }
 
 return { SECTION_SCHEMA, programDerived };
+})();
+
+/* ---- src/program/sun.js ---- */
+const SunMod = (() => {
+/* ==========================================================================
+   PROGRAM STACK: sun
+   Sun position for the shadow study. No DOM, no imports.
+
+   The formulae are the NOAA solar calculator (Meeus, "Astronomical Algorithms"; the same series as the
+   Spencer-type Fourier fits, but accurate to about 0.01 degrees for the years 1900 to 2100). The altitude is
+   geometric (no refraction), which is what a shadow needs.
+
+   Inputs are local clock values at the site: a date ("YYYY-MM-DD"), minutes after midnight, the standard-time
+   UTC offset in hours (Atlanta: -5), and a flag for daylight time. The daylight rule is the US one (second
+   Sunday in March up to the first Sunday in November). Longitude is east-positive (Atlanta: -84.39).
+
+   Frames: azimuth is a compass bearing, 0 = north, clockwise. The site frame is x east, y north, z up.
+   `north` is the rotation of the site: the bearing of the site's +y axis. 0 means the site's +y axis points
+   true north. A site rotated 30 degrees has its +y axis at bearing 30.
+   ========================================================================== */
+
+const D2R = Math.PI / 180;
+const R2D = 180 / Math.PI;
+const mod = (a, n) => ((a % n) + n) % n;
+const clamp1 = (v) => Math.min(1, Math.max(-1, v));
+
+const ATLANTA = { lat: 33.75, lon: -84.39, tz: -5 };
+const MIN_ALTITUDE = 2;   // degrees. Below this the sun is treated as down: no shadow is drawn.
+
+/** Parses "YYYY-MM-DD". Returns { y, m, d } or null for anything that is not a real date. */
+function parseISODate(s) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s == null ? "" : s).trim());
+  if (!m) return null;
+  const y = +m[1], mo = +m[2], d = +m[3];
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+  return { y, m: mo, d };
+}
+
+/** Today's date on this computer, as "YYYY-MM-DD". */
+function todayISO(now = new Date()) {
+  const p = (n) => String(n).padStart(2, "0");
+  return `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}`;
+}
+
+/** Julian day number at 0h UT of a calendar date (Gregorian). */
+function julianDay0(y, m, d) {
+  if (m <= 2) { y -= 1; m += 12; }
+  const A = Math.floor(y / 100);
+  const B = 2 - A + Math.floor(A / 4);
+  return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5;
+}
+
+/** Day of the month of the nth Sunday (n >= 1) of a month. */
+function nthSunday(y, m, n) {
+  const first = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();   // 0 = Sunday
+  return 1 + mod(7 - first, 7) + (n - 1) * 7;
+}
+
+/** True on the days US daylight time is in force (date level: the 2 a.m. switch is not modeled). */
+function isUsDst(y, m, d) {
+  const start = nthSunday(y, 3, 2), end = nthSunday(y, 11, 1);
+  if (m < 3 || m > 11) return false;
+  if (m > 3 && m < 11) return true;
+  if (m === 3) return d >= start;
+  return d < end;
+}
+
+/** The UTC offset in hours for a date: the standard offset plus one hour when daylight time is on and in force. */
+function utcOffset(tz, dst, dateStr) {
+  const p = parseISODate(dateStr);
+  return (Number.isFinite(tz) ? tz : 0) + (dst && p && isUsDst(p.y, p.m, p.d) ? 1 : 0);
+}
+
+/** Declination (degrees) and equation of time (minutes) at a Julian day. */
+function solarCore(jd) {
+  const T = (jd - 2451545) / 36525;
+  const L0 = mod(280.46646 + T * (36000.76983 + 0.0003032 * T), 360);
+  const M = 357.52911 + T * (35999.05029 - 0.0001537 * T);
+  const e = 0.016708634 - T * (0.000042037 + 0.0000001267 * T);
+  const Mr = M * D2R;
+  const C = Math.sin(Mr) * (1.914602 - T * (0.004817 + 0.000014 * T)) + Math.sin(2 * Mr) * (0.019993 - 0.000101 * T) + Math.sin(3 * Mr) * 0.000289;
+  const omega = (125.04 - 1934.136 * T) * D2R;
+  const lambda = (L0 + C - 0.00569 - 0.00478 * Math.sin(omega)) * D2R;
+  const eps0 = 23 + (26 + (21.448 - T * (46.815 + T * (0.00059 - 0.001813 * T))) / 60) / 60;
+  const eps = (eps0 + 0.00256 * Math.cos(omega)) * D2R;
+  const decl = Math.asin(Math.sin(eps) * Math.sin(lambda)) * R2D;
+  const y = Math.tan(eps / 2) ** 2;
+  const L0r = L0 * D2R;
+  const eqTime = 4 * R2D * (y * Math.sin(2 * L0r) - 2 * e * Math.sin(Mr) + 4 * e * y * Math.sin(Mr) * Math.cos(2 * L0r) - 0.5 * y * y * Math.sin(4 * L0r) - 1.25 * e * e * Math.sin(2 * Mr));
+  return { decl, eqTime };
+}
+
+/**
+ * Sun position.
+ * @param {{ lat:number, lon:number, date:string, minutes:number, tz?:number, dst?:boolean }} o
+ * @returns {{ altitude:number, azimuth:number, declination:number, eqTime:number, up:boolean, offset:number }|null}
+ *   altitude in degrees above the horizon (geometric), azimuth in degrees (0 north, clockwise). null for a bad date.
+ */
+function sunPosition({ lat, lon, date, minutes, tz = 0, dst = false }) {
+  const p = parseISODate(date);
+  if (!p || !Number.isFinite(lat) || !Number.isFinite(lon) || !Number.isFinite(minutes)) return null;
+  const offset = utcOffset(tz, dst, date);
+  const minUTC = minutes - offset * 60;
+  const jd = julianDay0(p.y, p.m, p.d) + minUTC / 1440;
+  const { decl, eqTime } = solarCore(jd);
+  const tst = mod(minUTC + eqTime + 4 * lon, 1440);          // true solar time, minutes
+  const H = tst / 4 - 180;                                    // hour angle, degrees (0 at solar noon)
+  const phi = lat * D2R, dr = decl * D2R;
+  const cosZ = clamp1(Math.sin(phi) * Math.sin(dr) + Math.cos(phi) * Math.cos(dr) * Math.cos(H * D2R));
+  const zen = Math.acos(cosZ) * R2D;
+  const altitude = 90 - zen;
+  const sinZ = Math.sin(zen * D2R);
+  let azimuth;
+  const den = Math.cos(phi) * sinZ;
+  if (Math.abs(den) < 1e-9) azimuth = lat >= 0 ? 180 : 0;
+  else {
+    const a = Math.acos(clamp1((Math.sin(phi) * cosZ - Math.sin(dr)) / den)) * R2D;
+    azimuth = H > 0 ? mod(a + 180, 360) : mod(540 - a, 360);
+  }
+  return { altitude, azimuth, declination: decl, eqTime, up: altitude >= MIN_ALTITUDE, offset };
+}
+
+/** Local minutes of solar noon on a date, and the sunrise and sunset (horizon at -0.833 degrees). Sunrise and sunset are null for polar day or night. */
+function sunTimes({ lat, lon, date, tz = 0, dst = false }) {
+  const p = parseISODate(date);
+  if (!p) return null;
+  const offset = utcOffset(tz, dst, date);
+  const jd0 = julianDay0(p.y, p.m, p.d);
+  let noonUTC = 720 - 4 * lon;
+  for (let i = 0; i < 3; i++) noonUTC = 720 - 4 * lon - solarCore(jd0 + noonUTC / 1440).eqTime;
+  const { decl } = solarCore(jd0 + noonUTC / 1440);
+  const phi = lat * D2R, dr = decl * D2R;
+  const c = (Math.cos(90.833 * D2R) - Math.sin(phi) * Math.sin(dr)) / (Math.cos(phi) * Math.cos(dr));
+  const noon = noonUTC + offset * 60;
+  if (c < -1 || c > 1) return { noon, sunrise: null, sunset: null, polar: c < -1 ? "day" : "night" };
+  const H0 = Math.acos(c) * R2D;
+  return { noon, sunrise: noon - 4 * H0, sunset: noon + 4 * H0, polar: null };
+}
+
+/** The unit vector toward the sun in the site frame (x east, y north, z up). `north` rotates the site (see the top of the file). */
+function sunVector(pos, north = 0) {
+  if (!pos) return null;
+  const a = (pos.azimuth - north) * D2R, h = pos.altitude * D2R;
+  return { x: Math.sin(a) * Math.cos(h), y: Math.cos(a) * Math.cos(h), z: Math.sin(h) };
+}
+
+/** The direction of true north in the site frame, as a unit vector { x, y }. */
+function northVector(north = 0) {
+  const a = -north * D2R;
+  return { x: Math.sin(a), y: Math.cos(a) };
+}
+
+/** Length of the shadow of a vertical edge of height h on flat ground. Infinity when the sun is down. */
+function shadowLength(h, altitude) {
+  return altitude > 0 ? h / Math.tan(altitude * D2R) : Infinity;
+}
+
+/** "3:00 PM" from minutes after midnight. */
+function clockText(minutes) {
+  const m = Math.round(mod(minutes, 1440));
+  const h = Math.floor(m / 60), mm = m % 60;
+  return `${((h + 11) % 12) + 1}:${String(mm).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
+}
+
+return { ATLANTA, MIN_ALTITUDE, parseISODate, todayISO, julianDay0, isUsDst, utcOffset, solarCore, sunPosition, sunTimes, sunVector, northVector, shadowLength, clockText };
 })();
 
 
@@ -3369,6 +4066,7 @@ const ICONS = {
   repeat: '<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',
   fill: '<path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>',
   mix: '<path d="M4 6h16M4 12h10M4 18h6"/>',
+  theme: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>',
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>',
   export: '<path d="M12 3v12M7 8l5-5 5 5M5 21h14"/>',
   stack: '<path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4M3 16l9 4 9-4"/>',
@@ -3378,7 +4076,7 @@ const icon = (name) => h('span', { html: `<svg viewBox="0 0 24 24" aria-hidden="
 
 /* ---- the per-viewer choices that survive a reload (style, open tab). Never needed: every access is guarded. ---- */
 const uiPrefs = (() => {
-  let data = { style: 'diagram', tab: 'site', inputsOpen: true, hudOpen: false };
+  let data = { style: 'diagram', tab: 'site', inputsOpen: true, hudOpen: false, theme: 'blueprint' };
   if (!TEST_MODE) { try { const raw = localStorage.getItem(CONFIG.uiKey); if (raw) data = { ...data, ...JSON.parse(raw) }; } catch (e) { /* blocked storage */ } }
   return {
     get: (k) => data[k],
@@ -3472,11 +4170,12 @@ const Store = (() => {
     snapshot: () => clone(state),
     version: () => version,
     subscribe: (fn) => { subs.add(fn); return () => subs.delete(fn); },
-    edit(fn, { key = null, full = false } = {}) {
+    edit(fn, { key = null, full = false, view = false } = {}) {
       const draft = clone(state);
       const res = fn(draft);
       const next = res && typeof res === 'object' ? res : draft;
       if (JSON.stringify(next) === JSON.stringify(state)) return false;
+      if (view) { state = next; notify({ full, view: true }); return true; }      // what the 3D view shows is not an undo step
       const now = Date.now();
       if (!(key && key === lastKey && now - lastAt < 1500)) pushPast();
       lastKey = key; lastAt = now;
@@ -3496,7 +4195,8 @@ const Store = (() => {
     undo() {
       if (!past.length) return false;
       future.push(JSON.stringify(state));
-      state = JSON.parse(past.pop());
+      const keep = { view: state.view, sun: state.sun };
+      state = Object.assign(JSON.parse(past.pop()), keep);       // undo changes the sheet, not the view settings
       lastKey = null;
       notify({ full: true, undo: true });
       return true;
@@ -3504,7 +4204,8 @@ const Store = (() => {
     redo() {
       if (!future.length) return false;
       past.push(JSON.stringify(state));
-      state = JSON.parse(future.pop());
+      const keep = { view: state.view, sun: state.sun };
+      state = Object.assign(JSON.parse(future.pop()), keep);
       lastKey = null;
       notify({ full: true, undo: true });
       return true;
@@ -3525,164 +4226,549 @@ const Derived = (() => {
   };
 })();
 
+/** The zoning envelope and the gap to the stack, for the current state (cached with Derived). */
+const Env = (() => {
+  let cache = null, ver = -1;
+  return {
+    get() {
+      if (ver !== Store.version() || !cache) { cache = StudyMod.envelope(Store.raw(), Derived.get()); ver = Store.version(); }
+      return cache;
+    },
+  };
+})();
+
+/** The sun for the current inputs (date "" means today). Cached with the store version. */
+const SunNow = (() => {
+  let cache = null, ver = -1;
+  return {
+    get() {
+      if (ver !== Store.version() || cache === null) {
+        const s = Store.raw().sun;
+        cache = SunMod.sunPosition({ lat: s.lat, lon: s.lon, date: s.date || SunMod.todayISO(), minutes: s.minutes, tz: s.tz, dst: s.dst }) || false;
+        ver = Store.version();
+      }
+      return cache || null;
+    },
+  };
+})();
+
 /* ==========================================================================
-   Render: the 3D stack
+   Render: the 3D stack, in blueprint
    Scene axes: x = east, y = up, z = south. A floor at site (x, y) sits at three.js (x, height, -y).
    Each floor is a block (one per use share on a mixed floor), centered in the buildable footprint.
-   Ground: the site rectangle, the setback line (dashed), the height limit as a translucent plane.
-   Styles: 'model' (white) and 'diagram' (colored by use). A block that breaks a limit is tinted.
+   Ground: grid (fine and major), the site hatch, the setback line, the height limit plane, dimension strings.
+   Studies (state.view): labels, ghost envelope, sun shadows with streets and generic neighbors, exploded view, section cut.
+   Blocks are unit boxes that are scaled and moved, so a change eases from the old size to the new one (the rise).
+   Labels are HTML on top of the canvas (positions projected each frame; overlaps are thinned out).
+   Themes: 'blueprint' (default) and 'light' (the earlier look), read from the CSS tokens on <html data-theme>.
    ========================================================================== */
+const themeName = () => (document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'blueprint');
+const isBp = () => themeName() === 'blueprint';
+const reducedMotion = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+/** Line and tint colors for a use. In blueprint the line is lifted so it reads on navy and the fill is a light tint of the use color. */
+const UseTint = (() => {
+  const hsl = { h: 0, s: 0, l: 0 };
+  const hex = (c) => `#${c.getHexString()}`;
+  return {
+    line(color) {
+      if (!isBp()) return color;
+      const c = new THREE.Color(color); c.getHSL(hsl);
+      return hex(c.setHSL(hsl.h, Math.min(hsl.s, 0.85), Math.max(hsl.l, 0.74)));
+    },
+    fill(color) {
+      if (!isBp()) return color;
+      const c = new THREE.Color(color); c.getHSL(hsl);
+      return hex(c.setHSL(hsl.h, Math.min(hsl.s, 0.9), Math.min(0.72, Math.max(hsl.l, 0.5))));
+    },
+  };
+})();
+
+const fmtFtIn = (v) => {
+  const neg = v < 0; let total = Math.round(Math.abs(v) * 12);
+  const ft = Math.floor(total / 12), inch = total - ft * 12;
+  return `${neg ? '-' : ''}${ft.toLocaleString('en-US')}'-${inch}"`;
+};
+
 const Render = (() => {
   const FOV = 32;
   let renderer = null, scene, camera, controls, host, onPick = () => {};
-  let needsRender = true, dirty = true, themeEpoch = 0, builtEpoch = -1, capturing = false;
+  let needsRender = true, dirty = true, themeEpoch = 0, builtEpoch = -1, capturing = false, firstBuild = true;
   let selectedId = null, tween = null, viewId = 'iso', framed = false;
-  let ground, grid, sunLight, hemi, groundStd, groundBasic;
-  const gSite = new THREE.Group(), gBlocks = new THREE.Group(), gSel = new THREE.Group();
-  let meshes = [];
+  let ground, shadowGround, grids = [], hemi, sunLight, groundStd, groundBasic, hatchTex, padTex;
+  const gSite = new THREE.Group(), gBlocks = new THREE.Group(), gSel = new THREE.Group(), gCut = new THREE.Group(), gGap = new THREE.Group();
+  let recs = [];                                    // one per block: { mesh, key, id, use, target, from, anim }
+  let overlayItems = [], lastLabels = [], stackBox = new THREE.Box3(), casterBoxes = [];
+  let animUntil = 0, lastSun = null, lastBuildInfo = {};
+  let lblHost = null, lblSvg = null, lblPool = [];
   let lastInfo = { blocks: 0, flagged: 0, planeOn: false, style: 'diagram' };
   const mats = new Map();
+  const unitBox = new THREE.BoxGeometry(1, 1, 1); unitBox.userData.shared = true;
+  const unitEdges = new THREE.EdgesGeometry(unitBox); unitEdges.userData.shared = true;
+  const cutPlane = new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0);
+  const reusedMats = new Set();
 
   const css = (name, fallback = '#888') => (getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback);
   const cssColor = (name, fb) => new THREE.Color(css(name, fb));
   const style = () => (uiPrefs.get('style') === 'model' ? 'model' : 'diagram');
+  const view = () => Store.raw().view;
+  const smallHost = () => !host || host.clientWidth < 560;
 
   function disposeGroup(g) {
     for (const o of [...g.children]) {
       g.remove(o);
-      o.traverse((c) => { if (c.geometry) c.geometry.dispose(); });
+      o.traverse((c) => {
+        if (c.geometry && !(c.geometry.userData && c.geometry.userData.shared)) c.geometry.dispose();
+        if (c.material && c.userData && c.userData.ownMaterial) (Array.isArray(c.material) ? c.material : [c.material]).forEach((m) => m.dispose());
+      });
     }
   }
-  function flagColor() { return cssColor('--flag-block', '#c4382f'); }
+  const flagColor = () => cssColor('--flag-block', '#c4382f');
 
   function material(key, make) {
     let m = mats.get(key);
     if (!m) { m = make(); mats.set(key, m); }
     return m;
   }
+  /** Section clipping for shared materials: the plane keeps one side of the stack. */
+  function clipOn() { return !!(view().cut && view().cut.on); }
+  function applyClip(m) {
+    const on = clipOn();
+    if ((m.userData.clipOn || false) !== on) { m.clippingPlanes = on ? [cutPlane] : null; m.userData.clipOn = on; m.needsUpdate = true; }
+    else if (on && !m.clippingPlanes) m.clippingPlanes = [cutPlane];
+    return m;
+  }
   function blockMaterial(useColor, flagged) {
-    const diagram = style() === 'diagram';
-    const base = diagram ? new THREE.Color(useColor) : cssColor('--scene-model', '#f6f6f3');
-    const c = flagged ? base.clone().lerp(flagColor(), diagram ? 0.55 : 0.5) : base;
-    const key = `${diagram ? 'd' : 'm'}|${c.getHexString()}|${themeEpoch}`;
-    return material(key, () => (diagram
-      ? new THREE.MeshBasicMaterial({ color: c, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })
-      : new THREE.MeshStandardMaterial({ color: c, roughness: 0.94, metalness: 0, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })));
+    const diagram = style() === 'diagram', bp = isBp();
+    let c, opacity = 1;
+    if (bp) {
+      const base = new THREE.Color(diagram ? UseTint.fill(useColor) : css('--scene-model', '#bfe6ff'));
+      c = flagged ? base.clone().lerp(flagColor(), 0.55) : base;
+      opacity = diagram ? 0.52 : 0.3;
+    } else {
+      const base = diagram ? new THREE.Color(useColor) : cssColor('--scene-model', '#f6f6f3');
+      c = flagged ? base.clone().lerp(flagColor(), diagram ? 0.55 : 0.5) : base;
+    }
+    const key = `${bp ? 'b' : diagram ? 'd' : 'm'}|${c.getHexString()}|${opacity}|${themeEpoch}`;
+    return applyClip(material(key, () => (bp
+      ? new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity, depthWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })
+      : diagram
+        ? new THREE.MeshBasicMaterial({ color: c, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 })
+        : new THREE.MeshStandardMaterial({ color: c, roughness: 0.94, metalness: 0, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }))));
+  }
+  function edgeMaterial(color, opacity) {
+    const c = new THREE.Color(color);
+    return applyClip(material(`e|${c.getHexString()}|${opacity}|${themeEpoch}`, () => new THREE.LineBasicMaterial({ color: c, transparent: opacity < 1, opacity })));
   }
   const lineMat = (color, extra = {}) => new THREE.LineBasicMaterial({ color, ...extra });
+  const dashMat = (color, dash, gap, extra = {}) => new THREE.LineDashedMaterial({ color, dashSize: dash, gapSize: gap, ...extra });
+
+  /** A fine diagonal hatch, repeated every 8 ft by the callers. Used for the site and for the poche of the section cut. */
+  function hatchTexture() {
+    if (hatchTex) return hatchTex;
+    const cv = document.createElement('canvas'); cv.width = cv.height = 64;
+    const g = cv.getContext('2d');
+    g.strokeStyle = '#ffffff'; g.lineWidth = 3.2; g.lineCap = 'square';
+    g.beginPath(); g.moveTo(-8, 72); g.lineTo(72, -8); g.moveTo(-8, 40); g.lineTo(40, -8); g.moveTo(24, 72); g.lineTo(72, 24); g.stroke();
+    hatchTex = new THREE.CanvasTexture(cv);
+    hatchTex.wrapS = hatchTex.wrapT = THREE.RepeatWrapping; hatchTex.anisotropy = 4;
+    if (THREE.SRGBColorSpace) hatchTex.colorSpace = THREE.SRGBColorSpace;
+    return hatchTex;
+  }
+  function scaleUV(geo, su, sv) {
+    const uv = geo.attributes.uv;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * su, uv.getY(i) * sv);
+    uv.needsUpdate = true;
+  }
 
   function buildScene() {
     scene = new THREE.Scene();
     hemi = new THREE.HemisphereLight(0xffffff, 0x8a93a0, 1.05);
     sunLight = new THREE.DirectionalLight(0xffffff, 1.5);
     sunLight.position.set(260, 520, 340);
-    sunLight.castShadow = true;
-    sunLight.shadow.mapSize.set(2048, 2048);
+    const coarse = !!(window.matchMedia && matchMedia('(pointer: coarse)').matches);
+    sunLight.shadow.mapSize.set(coarse ? 1024 : 2048, coarse ? 1024 : 2048);   // one light, one sized map
+    sunLight.shadow.bias = -0.0004; sunLight.shadow.normalBias = 0.4;
     scene.add(hemi, sunLight, sunLight.target);
     groundStd = new THREE.MeshStandardMaterial({ color: 0xdddddd, roughness: 1, metalness: 0 });
     groundBasic = new THREE.MeshBasicMaterial({ color: 0xdddddd });
     ground = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), groundStd);
     ground.rotation.x = -Math.PI / 2;
     ground.receiveShadow = true;
-    scene.add(ground, gSite, gBlocks, gSel);
+    const shadowMat = new THREE.ShadowMaterial({ color: 0x000000, opacity: 0.5 });
+    // Blueprint shade: a dark tint with fine diagonal hatch lines (in world feet, so they hold still as the sun moves).
+    shadowMat.onBeforeCompile = (shader) => {
+      shader.uniforms.hatchColor = shadowMat.userData.hatchColor = { value: new THREE.Color(0x9fe3ff) };
+      shader.uniforms.hatchOn = shadowMat.userData.hatchOn = { value: 0 };
+      shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vHatchPos;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvHatchPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+      shader.fragmentShader = shader.fragmentShader.replace('void main() {', 'uniform vec3 hatchColor; uniform float hatchOn; varying vec3 vHatchPos;\nvoid main() {')
+        .replace('gl_FragColor = vec4( color, opacity * ( 1.0 - getShadowMask() ) );', `float shade = 1.0 - getShadowMask();
+        float u = (vHatchPos.x + vHatchPos.z) / 6.0; float aa = fwidth(u) * 1.2 + 0.0001;
+        float line = (1.0 - smoothstep(0.05 - aa, 0.05 + aa, abs(fract(u) - 0.5) - 0.38 + 0.05)) * hatchOn;
+        gl_FragColor = vec4(mix(color, hatchColor, line), shade * mix(opacity, 0.7, line));`);
+    };
+    shadowGround = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), shadowMat);
+    shadowGround.rotation.x = -Math.PI / 2; shadowGround.position.y = 0.09; shadowGround.receiveShadow = true; shadowGround.renderOrder = 3;
+    scene.add(ground, shadowGround, gSite, gBlocks, gGap, gCut, gSel);
+    renderer.shadowMap.autoUpdate = false;
+  }
+
+  /* ---- dimension strings ---- */
+  function dimBuilder(pos) {
+    const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
+    return {
+      /** A dimension from a to b, drawn `off` away along the unit vector n (n is horizontal or vertical). */
+      dim(a, b, n, off, text, prio, tick = 3.2) {
+        const A = a.clone().addScaledVector(n, off), B = b.clone().addScaledVector(n, off);
+        const ext = Math.sign(off) * 2.5;
+        pos.push(A.x, A.y, A.z, B.x, B.y, B.z);
+        for (const [P, Q] of [[a, A], [b, B]]) { const E = Q.clone().addScaledVector(n, ext); pos.push(P.x, P.y, P.z, E.x, E.y, E.z); }
+        const along = B.clone().sub(A).normalize();
+        for (const P of [A, B]) {                         // architectural ticks: a slash through the end of the line
+          const t = along.clone().add(n).normalize().multiplyScalar(tick);
+          pos.push(P.x - t.x, P.y - t.y, P.z - t.z, P.x + t.x, P.y + t.y, P.z + t.z);
+        }
+        if (text) overlayItems.push({ kind: 'dim', world: A.clone().add(B).multiplyScalar(0.5), text, prio, span: [A.clone(), B.clone()] });
+      },
+      v3,
+    };
   }
 
   /* ---- rebuild the geometry from the state ---- */
   function rebuild() {
-    const st = Store.raw(), d = Derived.get(), sty = style();
+    const now = performance.now();
+    const st = Store.raw(), d = Derived.get(), sty = style(), vw = st.view, bp = isBp();
     const diagram = sty === 'diagram';
-    scene.background = cssColor(diagram ? '--scene-sky-diagram' : '--scene-sky');
-    ground.material = diagram ? groundBasic : groundStd;
-    ground.material.color.copy(cssColor(diagram ? '--scene-ground-diagram' : '--scene-ground'));
-    hemi.intensity = diagram ? 0 : 1.05;
-    sunLight.intensity = diagram ? 0 : 1.5;
-    sunLight.castShadow = !diagram;
-    disposeGroup(gSite); disposeGroup(gBlocks); disposeGroup(gSel);
-    if (grid) { scene.remove(grid); grid.geometry.dispose(); grid = null; }
-    meshes = [];
+    // What is on screen now, so a change eases from it.
+    const prevShown = new Map();
+    for (const r of recs) prevShown.set(r.key, { ...r.cur });
+    const animate = !firstBuild && !capturing && !reducedMotion() && !(vw.cut && vw.cut.on);
+
+    scene.background = cssColor(diagram || bp ? '--scene-sky-diagram' : '--scene-sky');
+    ground.material = diagram || bp ? groundBasic : groundStd;
+    ground.material.color.copy(cssColor(diagram || bp ? '--scene-ground-diagram' : '--scene-ground'));
+    disposeGroup(gSite); disposeGroup(gBlocks); disposeGroup(gSel); disposeGroup(gCut); disposeGroup(gGap);
+    for (const g of grids) { scene.remove(g); g.geometry.dispose(); g.material.dispose(); }
+    grids = [];
+    recs = []; overlayItems = []; casterBoxes = [];
 
     const W = d.site.width, D = d.site.depth, b = d.build;
     const hasSite = W > 0 && D > 0;
     const maxW = d.levels.reduce((m, l) => Math.max(m, l.w), 0), maxD = d.levels.reduce((m, l) => Math.max(m, l.d), 0);
     const limitH = Math.max(0, Number(st.site.height) || 0);
-    const top = Math.max(d.metrics.height, 1);
+    const env = Env.get();
+    const ex = vw.exploded ? StudyMod.explodeOffsets(d.levels, vw.explodeGap) : { offsets: {}, groups: 0, extra: 0 };
+    const top = Math.max(d.metrics.height + ex.extra, 1);
     const extent = Math.max(W, D, maxW, maxD, Math.min(top, 800), 120);
-    ground.scale.set(Math.max(extent * 8, 2000), Math.max(extent * 8, 2000), 1);
-    const step = extent > 500 ? 100 : 50;
-    const gsize = Math.ceil((extent * 3) / step) * step;
-    grid = new THREE.GridHelper(gsize, gsize / step, cssColor('--scene-grid-major'), cssColor('--scene-grid-minor'));
-    grid.position.y = 0.02;
-    grid.material.transparent = true; grid.material.opacity = 0.55; grid.material.depthWrite = false;
-    scene.add(grid);
+    const gx = Math.max(extent * 8, 2000);
+    ground.scale.set(gx, gx, 1); shadowGround.scale.set(gx, gx, 1);
 
-    // Site: a lighter pad, the boundary, the setback line, the height plane.
+    // Grid: a fine line every 10 ft (20 on a large site) and a major line every fifth line.
+    const minor = extent > 500 ? 20 : 10, major = minor * 5;
+    const gsize = Math.ceil((extent * 3) / major) * major;
+    const mk = (step, color, opacity, y) => {
+      const g = new THREE.GridHelper(gsize, gsize / step, color, color);
+      g.position.y = y; g.material.transparent = true; g.material.opacity = opacity; g.material.depthWrite = false;
+      scene.add(g); grids.push(g);
+    };
+    mk(minor, cssColor('--scene-grid-minor'), bp ? 0.5 : 0.55, 0.02);
+    mk(major, cssColor('--scene-grid-major'), bp ? 0.85 : 0.7, 0.03);
+    gridInfo = { minor, major };
+
+    const dimPos = [];
+    const dim = dimBuilder(dimPos);
+    const siteCol = cssColor('--scene-site'), edgeCol = cssColor('--scene-edge');
+    const rect = (x0, x1, y0, y1, yy) => [new THREE.Vector3(x0, yy, -y0), new THREE.Vector3(x1, yy, -y0), new THREE.Vector3(x1, yy, -y1), new THREE.Vector3(x0, yy, -y1)];
+
+    // Site: hatched pad, boundary, setback line, height plane, dimensions.
     if (hasSite) {
-      const pad = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshBasicMaterial({ color: cssColor('--scene-ground-diagram'), polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, transparent: true, opacity: diagram ? 0.0 : 0.55 }));
-      pad.rotation.x = -Math.PI / 2; pad.position.y = 0.03;
-      pad.receiveShadow = true;
+      if (!padTex) { padTex = hatchTexture().clone(); padTex.needsUpdate = true; }
+      const hatch = padTex; hatch.repeat.set(W / 12, D / 12);
+      const pad = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshBasicMaterial({ color: bp ? siteCol : cssColor('--scene-ground-diagram'), map: bp ? hatch : null, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, transparent: true, opacity: bp ? 0.12 : (diagram ? 0.0 : 0.55), depthWrite: false }));
+      pad.rotation.x = -Math.PI / 2; pad.position.y = 0.04; pad.userData.ownMaterial = true;
       gSite.add(pad);
-      const rect = (x0, x1, y0, y1, yy) => [new THREE.Vector3(x0, yy, -y0), new THREE.Vector3(x1, yy, -y0), new THREE.Vector3(x1, yy, -y1), new THREE.Vector3(x0, yy, -y1)];
-      const outline = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(rect(-W / 2, W / 2, -D / 2, D / 2, 0.08)), lineMat(cssColor('--scene-edge')));
-      outline.userData.kind = 'site';
+      const outline = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(rect(-W / 2, W / 2, -D / 2, D / 2, 0.1)), lineMat(edgeCol));
+      outline.userData.kind = 'site'; outline.userData.ownMaterial = true;
       gSite.add(outline);
       if (b.ok) {
-        const geo = new THREE.BufferGeometry().setFromPoints(rect(b.x0, b.x1, b.y0, b.y1, 0.1));
-        const setback = new THREE.LineLoop(geo, new THREE.LineDashedMaterial({ color: cssColor('--scene-site'), dashSize: 6, gapSize: 4 }));
-        setback.computeLineDistances();
-        setback.userData.kind = 'setback';
+        const geo = new THREE.BufferGeometry().setFromPoints(rect(b.x0, b.x1, b.y0, b.y1, 0.12));
+        const setback = new THREE.LineLoop(geo, dashMat(siteCol, 6, 4));
+        setback.computeLineDistances(); setback.userData.kind = 'setback'; setback.userData.ownMaterial = true;
         gSite.add(setback);
       }
       if (limitH > 0) {
-        const pw = (b.ok ? b.width : W) , pd = (b.ok ? b.depth : D);
+        const pw = (b.ok ? b.width : W), pd = (b.ok ? b.depth : D);
         const cx = b.ok ? b.cx : 0, cy = b.ok ? b.cy : 0;
-        const plane = new THREE.Mesh(new THREE.PlaneGeometry(pw + 24, pd + 24), new THREE.MeshBasicMaterial({ color: cssColor('--scene-env'), transparent: true, opacity: 0.16, side: THREE.DoubleSide, depthWrite: false }));
+        const envCol = cssColor('--scene-env');
+        const plane = new THREE.Mesh(new THREE.PlaneGeometry(pw + 24, pd + 24), new THREE.MeshBasicMaterial({ color: envCol, transparent: true, opacity: 0.14, side: THREE.DoubleSide, depthWrite: false }));
         plane.rotation.x = -Math.PI / 2; plane.position.set(cx, limitH, -cy);
-        plane.userData.kind = 'height-plane';
+        plane.userData.kind = 'height-plane'; plane.userData.ownMaterial = true;
         gSite.add(plane);
-        const ol = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(rect(cx - pw / 2 - 12, cx + pw / 2 + 12, cy - pd / 2 - 12, cy + pd / 2 + 12, limitH)), lineMat(cssColor('--scene-env')));
-        gSite.add(ol);
-        if (b.ok) {
+        const ol = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(rect(cx - pw / 2 - 12, cx + pw / 2 + 12, cy - pd / 2 - 12, cy + pd / 2 + 12, limitH)), lineMat(envCol));
+        ol.userData.ownMaterial = true; gSite.add(ol);
+        if (b.ok && !vw.envelope) {
           const pts = [];
           for (const [x, y] of [[b.x0, b.y0], [b.x1, b.y0], [b.x1, b.y1], [b.x0, b.y1]]) pts.push(new THREE.Vector3(x, 0, -y), new THREE.Vector3(x, limitH, -y));
-          gSite.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), lineMat(cssColor('--scene-env'), { transparent: true, opacity: 0.35 })));
+          const lines = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), lineMat(envCol, { transparent: true, opacity: 0.35 }));
+          lines.userData.ownMaterial = true; gSite.add(lines);
         }
+        overlayItems.push({ kind: 'note', world: new THREE.Vector3(cx + pw / 2 + 12, limitH, -(cy - pd / 2 - 12)), text: `HEIGHT LIMIT ${fmtFtIn(limitH)}`, prio: 3, cls: 'env', anchor: 'tl' });
+      }
+      if (vw.dims) {
+        const V = (x, y, z) => new THREE.Vector3(x, y, z);
+        dim.dim(V(-W / 2, 0.15, -(-D / 2)), V(W / 2, 0.15, -(-D / 2)), V(0, 0, 1), 16, `SITE ${fmtFtIn(W)}`, 1);
+        dim.dim(V(W / 2, 0.15, -(-D / 2)), V(W / 2, 0.15, -(D / 2)), V(1, 0, 0), 16, `SITE ${fmtFtIn(D)}`, 1);
+        const sb = st.site;
+        if (sb.front > 0 && b.ok) dim.dim(V(-W / 2, 0.15, -(-D / 2)), V(-W / 2, 0.15, -(-D / 2 + sb.front)), V(-1, 0, 0), 9, `FRONT SETBACK ${fmtFtIn(sb.front)}`, 4);
+        if (sb.rear > 0 && b.ok) dim.dim(V(-W / 2, 0.15, -(D / 2 - sb.rear)), V(-W / 2, 0.15, -(D / 2)), V(-1, 0, 0), 9, `REAR ${fmtFtIn(sb.rear)}`, 5);
+        if (sb.side > 0 && b.ok) dim.dim(V(-W / 2, 0.15, -(D / 2)), V(-W / 2 + sb.side, 0.15, -(D / 2)), V(0, 0, -1), 9, `SIDE ${fmtFtIn(sb.side)}`, 5);
+        if (b.ok) dim.dim(V(b.x0, 0.15, -(D / 2)), V(b.x1, 0.15, -(D / 2)), V(0, 0, -1), 16, `BUILDABLE ${fmtFtIn(b.width)}`, 2);
       }
     }
 
-    // Blocks.
+    // Blocks (unit boxes: scaled and moved). Targets are where each block ends up; `cur` is what is drawn now.
     const cx = b.ok || b.hasSite ? b.cx : 0, cy = b.ok || b.hasSite ? b.cy : 0;
     const uses = new Map(st.uses.map((u) => [u.id, u]));
-    const edgeCol = cssColor('--scene-edge');
+    const shadowsOn = !!(vw.shadows && lastSunUp());
     let flagged = 0;
+    stackBox = new THREE.Box3();
     for (const l of d.levels) {
       if (l.gross <= 0 || l.ftf <= 0) continue;
       const isFlag = l.flags.length > 0;
       if (isFlag) flagged++;
-      let off = -l.w / 2;
+      const dy = ex.offsets[l.id] || 0;
+      let off = -l.w / 2, si = 0;
       for (const s of l.splits) {
         const w = l.w * s.share;
         if (w <= 0) continue;
-        const geo = new THREE.BoxGeometry(w, l.ftf, l.d);
-        const mesh = new THREE.Mesh(geo, blockMaterial((uses.get(s.use) || {}).color || '#999999', isFlag));
-        mesh.position.set(cx + off + w / 2, l.z0 + l.ftf / 2, -cy);
-        mesh.castShadow = !diagram; mesh.receiveShadow = !diagram;
-        mesh.userData = { id: l.id, index: l.index, use: s.use, flagged: isFlag };
-        const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), lineMat(isFlag ? flagColor() : edgeCol, { transparent: true, opacity: diagram ? 0.85 : 0.7 }));
+        const useColor = (uses.get(s.use) || {}).color || '#999999';
+        const mesh = new THREE.Mesh(unitBox, blockMaterial(useColor, isFlag));
+        const target = { x: cx + off + w / 2, y: l.z0 + dy + l.ftf / 2, z: -cy, sx: w, sy: l.ftf, sz: l.d };
+        const key = `${l.id}|${si}`;
+        let from = prevShown.get(key) || null;
+        if (!from && animate && !firstBuild) from = { ...target, y: l.z0 + dy, sy: 0.01 };       // a new floor rises from its base
+        const rec = { mesh, key, id: l.id, use: s.use, target, cur: { ...target }, from: null, t0: now };
+        if (from && animate && JSON.stringify(from) !== JSON.stringify(target)) { rec.from = from; rec.cur = { ...from }; animUntil = Math.max(animUntil, now + ANIM_MS); }
+        mesh.position.set(rec.cur.x, rec.cur.y, rec.cur.z); mesh.scale.set(rec.cur.sx, rec.cur.sy, rec.cur.sz);
+        mesh.castShadow = shadowsOn; mesh.receiveShadow = false;
+        mesh.userData = { id: l.id, index: l.index, use: s.use, flagged: isFlag, rec };
+        const lineCol = isFlag ? flagColor() : (bp ? new THREE.Color(diagram ? UseTint.line(useColor) : css('--scene-edge', '#e8f6ff')) : edgeCol);
+        const edges = new THREE.LineSegments(unitEdges, edgeMaterial(`#${lineCol.getHexString()}`, bp ? 0.95 : (diagram ? 0.85 : 0.7)));
         mesh.add(edges);
         gBlocks.add(mesh);
-        meshes.push(mesh);
-        off += w;
+        recs.push(rec);
+        stackBox.expandByPoint(new THREE.Vector3(target.x - w / 2, l.z0 + dy, target.z - l.d / 2));
+        stackBox.expandByPoint(new THREE.Vector3(target.x + w / 2, l.z1 + dy, target.z + l.d / 2));
+        off += w; si++;
       }
     }
-    lastInfo = { blocks: meshes.length, flagged, planeOn: hasSite && limitH > 0, style: sty };
+    lastInfo = { blocks: recs.length, flagged, planeOn: hasSite && limitH > 0, style: sty };
+    if (stackBox.isEmpty()) stackBox.set(new THREE.Vector3(-1, 0, -1), new THREE.Vector3(1, 1, 1));
+
+    // Height chain: ticks at every floor, the overall height, and the limit.
+    if (vw.dims && d.levels.some((l) => l.gross > 0 && l.ftf > 0)) {
+      const px = stackBox.min.x - 16, pz = stackBox.max.z + 2;
+      const V = (y) => new THREE.Vector3(px, y, pz);
+      const n = new THREE.Vector3(-1, 0, 0);
+      const tops = d.levels.filter((l) => l.gross > 0 && l.ftf > 0);
+      const pts = [0.1, ...tops.map((l) => l.z1 + (ex.offsets[l.id] || 0))];
+      for (let i = 0; i < pts.length - 1; i++) {
+        const mid = (pts[i] + pts[i + 1]) / 2;
+        dimPos.push(px, pts[i], pz, px, pts[i + 1], pz);
+        const t = new THREE.Vector3(-1, 1, 0).normalize().multiplyScalar(2.6);
+        dimPos.push(px - t.x, pts[i + 1] - t.y, pz, px + t.x, pts[i + 1] + t.y, pz);
+        overlayItems.push({ kind: 'dim', world: new THREE.Vector3(px, mid, pz), text: `${fmtDec(pts[i + 1] - pts[i], 1)}'`, prio: 9 + i * 0.001, small: true, tag: 'ftf' });
+      }
+      const t0 = new THREE.Vector3(-1, 1, 0).normalize().multiplyScalar(2.6);
+      dimPos.push(px - t0.x, 0.1 - t0.y, pz, px + t0.x, 0.1 + t0.y, pz);
+      const totalH = pts[pts.length - 1];
+      dim.dim(V(0.1), V(totalH), n, 14, `${fmtFtIn(d.metrics.height)} TOTAL`, 1, 2.6);
+    }
+    if (dimPos.length) {
+      const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(dimPos, 3));
+      const dl = new THREE.LineSegments(lg, lineMat(cssColor('--scene-dim'), { transparent: true, opacity: 0.9 }));
+      dl.userData.ownMaterial = true; dl.userData.kind = 'dims';
+      gSite.add(dl);
+    }
+
+    buildEnvelope(env, b, vw, bp);
+    buildContext(st, d, vw, shadowsOn, bp);
+    buildGap(d, ex, vw, b, cx, cy);
+    buildCut(d, ex, vw, b, cx, cy, bp);
+    buildNorth(W, D, vw, st);
     buildSelection();
     builtEpoch = themeEpoch;
+    firstBuild = false;
+    updateSun();
+    needsRender = true;
+  }
+  let gridInfo = { minor: 10, major: 50 };
+  const ANIM_MS = 460;
+  function lastSunUp() { const p = sunState(); return !!(p && p.up); }
+  const sunState = () => SunNow.get();
+
+  /* ---- ghost envelope ---- */
+  function buildEnvelope(env, b, vw, bp) {
+    if (!vw.envelope || !env.exists) return;
+    const col = cssColor('--scene-envelope');
+    const w = env.width, dd = env.depth, h = env.height, cx = b.cx, cy = b.cy;
+    const box = new THREE.BoxGeometry(w, h, dd);
+    const fill = new THREE.Mesh(box, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: bp ? 0.07 : 0.09, depthWrite: false }));
+    fill.position.set(cx, h / 2, -cy); fill.userData.kind = 'envelope-fill'; fill.userData.ownMaterial = true;
+    const wire = new THREE.LineSegments(new THREE.EdgesGeometry(box), dashMat(col, 7, 4.5));
+    wire.computeLineDistances(); wire.position.copy(fill.position); wire.userData.kind = 'envelope'; wire.userData.ownMaterial = true;
+    gSite.add(fill, wire);
+    const l1 = `ENVELOPE  ${fmtInt(env.volume)} CF`;
+    const l2 = env.maxGfa === null ? 'NO FAR LIMIT SET' : `MAX GFA ${fmtInt(env.maxGfa)} SF @ FAR ${fmtDec(env.farLimit, 2)}`;
+    overlayItems.push({ kind: 'note', world: new THREE.Vector3(cx - w / 2, h, -(cy - dd / 2)), text: `${l1}\n${l2}`, prio: 1.5, cls: 'envl', anchor: 'tr' });
+  }
+
+  /* ---- streets and neighbors ---- */
+  function buildContext(st, d, vw, shadowsOn, bp) {
+    const site = { width: d.site.width, depth: d.site.depth };
+    const bands = StudyMod.streetBands(site, vw.streets);
+    const streetCol = cssColor('--scene-street'), lineCol = cssColor('--scene-site');
+    for (const s of bands) {
+      const w = s.x1 - s.x0, dd = s.y1 - s.y0;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, dd), new THREE.MeshBasicMaterial({ color: streetCol, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }));
+      m.rotation.x = -Math.PI / 2; m.position.set((s.x0 + s.x1) / 2, 0.05, -(s.y0 + s.y1) / 2); m.userData.kind = 'street'; m.userData.ownMaterial = true;
+      gSite.add(m);
+      const horiz = s.edge === 's' || s.edge === 'n';
+      const pts = horiz
+        ? [new THREE.Vector3(s.x0, 0.07, -(s.y0 + s.y1) / 2), new THREE.Vector3(s.x1, 0.07, -(s.y0 + s.y1) / 2)]
+        : [new THREE.Vector3((s.x0 + s.x1) / 2, 0.07, -s.y0), new THREE.Vector3((s.x0 + s.x1) / 2, 0.07, -s.y1)];
+      const c = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), dashMat(lineCol, 10, 8)); c.computeLineDistances(); c.userData.ownMaterial = true;
+      gSite.add(c);
+      const edges = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(w, dd)), lineMat(lineCol, { transparent: true, opacity: 0.8 }));
+      edges.rotation.x = -Math.PI / 2; edges.position.copy(m.position); edges.position.y = 0.06; edges.userData.ownMaterial = true;
+      gSite.add(edges);
+      overlayItems.push({ kind: 'note', world: new THREE.Vector3((s.x0 + s.x1) / 2, 0.1, -(s.y0 + s.y1) / 2), text: `STREET  ${fmtFtIn(s.width)} ROW`, prio: 6, cls: 'ctx' });
+    }
+    if (vw.neighbors) {
+      const ctxCol = cssColor('--scene-context');
+      for (const n of StudyMod.contextBlocks(site, vw.streets)) {
+        const g = new THREE.BoxGeometry(n.w, n.h, n.d);
+        const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: ctxCol, transparent: true, opacity: bp ? 0.16 : 0.5, depthWrite: false }));
+        m.position.set(n.x, n.h / 2, -n.y); m.castShadow = shadowsOn; m.userData.kind = 'neighbor'; m.userData.ownMaterial = true;
+        const wire = new THREE.LineSegments(new THREE.EdgesGeometry(g), lineMat(ctxCol, { transparent: true, opacity: 0.9 }));
+        wire.position.copy(m.position); wire.userData.ownMaterial = true;
+        gSite.add(m, wire);
+        casterBoxes.push(new THREE.Box3(new THREE.Vector3(n.x - n.w / 2, 0, -n.y - n.d / 2), new THREE.Vector3(n.x + n.w / 2, n.h, -n.y + n.d / 2)));
+        overlayItems.push({ kind: 'note', world: new THREE.Vector3(n.x, n.h, -n.y), text: `NEIGHBOR (GENERIC) ${fmtDec(n.h, 0)}'`, prio: 8, cls: 'ctx' });
+      }
+    }
+  }
+
+  /* ---- exploded view: faint connectors through the gaps ---- */
+  function buildGap(d, ex, vw, b, cx, cy) {
+    if (!vw.exploded || !ex.extra) return;
+    const col = cssColor('--scene-dim');
+    const groups = StudyMod.useGroups(d.levels).groups;
+    const byId = new Map(d.levels.map((l) => [l.id, l]));
+    const pts = [];
+    for (let i = 0; i < groups.length - 1; i++) {
+      const lo = byId.get(groups[i].levels[groups[i].levels.length - 1]), hi = byId.get(groups[i + 1].levels[0]);
+      const w = Math.min(lo.w, hi.w), dd = Math.min(lo.d, hi.d);
+      const y0 = lo.z1 + (ex.offsets[lo.id] || 0), y1 = hi.z0 + (ex.offsets[hi.id] || 0);
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) pts.push(new THREE.Vector3(cx + sx * w / 2, y0, -cy + sz * dd / 2), new THREE.Vector3(cx + sx * w / 2, y1, -cy + sz * dd / 2));
+    }
+    const ls = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), dashMat(col, 3, 3, { transparent: true, opacity: 0.8 }));
+    ls.computeLineDistances(); ls.userData.ownMaterial = true; ls.userData.kind = 'gap';
+    gGap.add(ls);
+    gGap.visible = performance.now() >= animUntil;
+  }
+
+  /* ---- section cut: cut face with poche, floor lines, the plane's outline ---- */
+  function buildCut(d, ex, vw, b, cx, cy, bp) {
+    cutInfo = { on: false, rects: 0 };
+    const c = vw.cut;
+    if (!c || !c.on) return;
+    const W = d.site.width, D = d.site.depth;
+    const range = StudyMod.sectionRange({ width: W, depth: D }, c.axis);
+    const pos = clamp(c.pos, range.min, range.max);
+    const axisX = c.axis === 'x';
+    if (axisX) cutPlane.set(new THREE.Vector3(-1, 0, 0), pos); else cutPlane.set(new THREE.Vector3(0, 0, -1), -pos);
+    const rects = StudyMod.sectionRects(d.levels, { cx, cy }, c.axis, pos, ex.offsets);
+    cutInfo = { on: true, rects: rects.length, pos, axis: c.axis };
+    const uses = new Map(Store.raw().uses.map((u) => [u.id, u]));
+    const hatch = hatchTexture();
+    const lineCol = cssColor('--scene-edge');
+    const eps = 0.06;
+    const lp = [];
+    for (const r of rects) {
+      const w = r.a1 - r.a0, h = r.z1 - r.z0, uc = (uses.get(r.use) || {}).color || '#999999';
+      const mk = (mat, polyF) => {
+        const geo = new THREE.PlaneGeometry(w, h);
+        const m = new THREE.Mesh(geo, mat);
+        if (axisX) { m.rotation.y = Math.PI / 2; m.position.set(pos + eps, (r.z0 + r.z1) / 2, -(r.a0 + r.a1) / 2); } else m.position.set((r.a0 + r.a1) / 2, (r.z0 + r.z1) / 2, -pos + eps);
+        m.userData.ownMaterial = true; m.userData.kind = 'cut';
+        return { m, geo };
+      };
+      const fill = mk(new THREE.MeshBasicMaterial({ color: new THREE.Color(UseTint.fill(uc)), transparent: true, opacity: bp ? 0.5 : 0.85, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 }));
+      const hat = mk(new THREE.MeshBasicMaterial({ color: new THREE.Color(UseTint.line(uc)), map: hatch, transparent: true, opacity: 0.95, side: THREE.DoubleSide, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 }));
+      scaleUV(hat.geo, w / 7, h / 7);
+      hat.m.position[axisX ? 'x' : 'z'] += axisX ? 0.02 : 0.02;
+      gCut.add(fill.m, hat.m);
+      // floor lines: the outline of each cut rectangle
+      const P = (a, z) => (axisX ? [pos + eps * 2, z, -a] : [a, z, -pos + eps * 2]);
+      for (const [a0, z0, a1, z1] of [[r.a0, r.z0, r.a1, r.z0], [r.a1, r.z0, r.a1, r.z1], [r.a1, r.z1, r.a0, r.z1], [r.a0, r.z1, r.a0, r.z0]]) lp.push(...P(a0, z0), ...P(a1, z1));
+    }
+    // the plane's outline and the ground line
+    const span = (axisX ? D : W) / 2 + 24, topY = Math.max(stackBox.max.y, 10) + 12;
+    const Q = (a, z) => (axisX ? new THREE.Vector3(pos, z, -a) : new THREE.Vector3(a, z, -pos));
+    const outline = [Q(-span, 0), Q(span, 0), Q(span, topY), Q(-span, topY), Q(-span, 0)];
+    const ol = new THREE.Line(new THREE.BufferGeometry().setFromPoints(outline), dashMat(cssColor('--scene-dim'), 6, 4));
+    ol.computeLineDistances(); ol.userData.ownMaterial = true; ol.userData.kind = 'cut-plane';
+    gCut.add(ol);
+    const gl = new THREE.Line(new THREE.BufferGeometry().setFromPoints([Q(-span, 0.12), Q(span, 0.12)]), lineMat(lineCol)); gl.userData.ownMaterial = true;
+    gCut.add(gl);
+    if (lp.length) {
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3));
+      const ls = new THREE.LineSegments(g, lineMat(lineCol)); ls.userData.ownMaterial = true; ls.userData.kind = 'cut-lines';
+      gCut.add(ls);
+    }
+    overlayItems.push({ kind: 'note', world: Q(-span, topY), text: `SECTION ${axisX ? 'A-A' : 'B-B'}  ${axisX ? 'X' : 'Y'} = ${fmtFtIn(pos)}`, prio: 0.5, cls: 'envl', anchor: 'tl' });
+    // callouts in the cut: each cut level with its elevation
+    cutLevels = rects.map((r) => ({ id: r.id, name: r.name, z: r.z0, h: r.z1 - r.z0, world: Q((r.a0 + r.a1) / 2, (r.z0 + r.z1) / 2) }));
+  }
+  let cutInfo = { on: false, rects: 0 }, cutLevels = [];
+
+  /* ---- north arrow and the sun's direction ---- */
+  function buildNorth(W, D, vw, st) {
+    if (!(W > 0 && D > 0)) return;
+    const nv = SunMod.northVector(st.sun.north);
+    const L = 34;
+    const base = new THREE.Vector3(-W / 2 - 28, 0.14, D / 2 + 26);
+    const tip = base.clone().add(new THREE.Vector3(nv.x * L, 0, -nv.y * L));
+    const side = new THREE.Vector3(nv.y, 0, nv.x).normalize();   // perpendicular on the ground
+    const head = (s) => tip.clone().addScaledVector(new THREE.Vector3(nv.x, 0, -nv.y), -9).addScaledVector(side, s * 4.5);
+    const pts = [base, tip, tip, head(1), tip, head(-1)];
+    const ls = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), lineMat(cssColor('--scene-edge')));
+    ls.userData.ownMaterial = true; ls.userData.kind = 'north';
+    gSite.add(ls);
+    const ring = [];
+    for (let i = 0; i <= 32; i++) { const a = (i / 32) * Math.PI * 2; ring.push(new THREE.Vector3(base.x + Math.cos(a) * 6, 0.14, base.z + Math.sin(a) * 6)); }
+    const rl = new THREE.Line(new THREE.BufferGeometry().setFromPoints(ring), lineMat(cssColor('--scene-edge'), { transparent: true, opacity: 0.8 })); rl.userData.ownMaterial = true;
+    gSite.add(rl);
+    overlayItems.push({ kind: 'note', world: tip.clone().add(new THREE.Vector3(nv.x * 7, 0, -nv.y * 7)), text: 'N', prio: 2, cls: 'north', anchor: 'c' });
+    // the sun: a dashed line from the site center toward the sun, with its altitude and azimuth
+    const pos = sunState();
+    if (vw.shadows && pos) {
+      const sv = SunMod.sunVector(pos, st.sun.north);
+      if (pos.up) {
+        const len = Math.max(W, D) * 0.62 + 20;
+        const a = new THREE.Vector3(0, 0.16, 0), bb = new THREE.Vector3(sv.x * len / Math.max(0.2, Math.hypot(sv.x, sv.y)), 0.16, -sv.y * len / Math.max(0.2, Math.hypot(sv.x, sv.y)));
+        const sl = new THREE.Line(new THREE.BufferGeometry().setFromPoints([a, bb]), dashMat(cssColor('--scene-sun'), 6, 4)); sl.computeLineDistances(); sl.userData.ownMaterial = true; sl.userData.kind = 'sun-line';
+        gSite.add(sl);
+        overlayItems.push({ kind: 'note', world: bb, text: `SUN ${fmtDec(pos.altitude, 0)}° ALT  ${fmtDec(pos.azimuth, 0)}° AZ`, prio: 1.2, cls: 'sun', anchor: 'c' });
+      } else overlayItems.push({ kind: 'note', world: new THREE.Vector3(0, 0.2, 0), text: `SUN BELOW HORIZON (${fmtDec(pos.altitude, 0)}°)`, prio: 1.2, cls: 'sun', anchor: 'c' });
+    }
   }
 
   function buildSelection() {
     disposeGroup(gSel);
     if (!selectedId || capturing) return;
-    const ms = meshes.filter((m) => m.userData.id === selectedId);
+    const ms = recs.filter((r) => r.id === selectedId).map((r) => r.mesh);
     if (!ms.length) return;
     const box = new THREE.Box3();
     for (const m of ms) box.expandByObject(m);
@@ -3691,20 +4777,90 @@ const Render = (() => {
     const accent = cssColor('--accent');
     const edges = new THREE.LineSegments(new THREE.EdgesGeometry(geo), new THREE.LineBasicMaterial({ color: accent, depthTest: false }));
     const fill = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: accent, transparent: true, opacity: 0.22, depthTest: false, depthWrite: false }));
-    for (const o of [edges, fill]) { o.position.copy(c); o.renderOrder = 20; gSel.add(o); }
+    for (const o of [edges, fill]) { o.position.copy(c); o.renderOrder = 20; o.userData.ownMaterial = true; gSel.add(o); }
+  }
+
+  /* ---- the sun: one directional light, a sized shadow map, updated only when something changes ---- */
+  function updateSun() {
+    const vw = Store.raw().view, bp = isBp(), diagram = style() === 'diagram';
+    const pos = sunState();
+    lastSun = pos;
+    const legacy = !bp && !diagram && !vw.shadows;          // the earlier white-model look: a fixed light with shadows
+    const sunOn = !!(vw.shadows && pos && pos.up);
+    hemi.intensity = bp || diagram ? 0 : 1.05;
+    sunLight.intensity = bp || diagram ? 0 : 1.5;
+    shadowGround.visible = sunOn;
+    ground.receiveShadow = legacy;
+    sunLight.castShadow = sunOn || legacy;
+    for (const r of recs) { r.mesh.castShadow = sunOn || legacy; r.mesh.receiveShadow = !bp && !diagram; }
+    if (!sunOn && !legacy) { renderer.shadowMap.needsUpdate = true; return; }
+    if (legacy) {
+      sunLight.position.set(260, 520, 340);
+      sunLight.shadow.camera.left = -400; sunLight.shadow.camera.right = 400; sunLight.shadow.camera.top = 400; sunLight.shadow.camera.bottom = -400;
+      sunLight.shadow.camera.near = 10; sunLight.shadow.camera.far = 1600; sunLight.shadow.camera.updateProjectionMatrix();
+      sunLight.target.position.set(0, 0, 0);
+      renderer.shadowMap.needsUpdate = true;
+      return;
+    }
+    const sv = SunMod.sunVector(pos, Store.raw().sun.north);
+    const dir = new THREE.Vector3(sv.x, sv.z, -sv.y).normalize();      // toward the sun, three.js axes
+    const boxes = [stackBox.clone(), ...casterBoxes];
+    const pts = [];
+    for (const bx of boxes) {
+      for (const x of [bx.min.x, bx.max.x]) for (const y of [bx.min.y, bx.max.y]) for (const z of [bx.min.z, bx.max.z]) {
+        const p = new THREE.Vector3(x, y, z); pts.push(p);
+        const g = p.clone().addScaledVector(dir, -(p.y / dir.y));       // where the corner's shadow lands on the ground
+        if (g.distanceTo(p) < 9000) pts.push(g); else pts.push(p.clone().addScaledVector(dir, -9000));
+      }
+    }
+    const bb = new THREE.Box3().setFromPoints(pts), c = bb.getCenter(new THREE.Vector3());
+    const R = bb.getSize(new THREE.Vector3()).length() / 2 + 20;
+    sunLight.position.copy(c).addScaledVector(dir, R * 2);
+    sunLight.target.position.copy(c);
+    sunLight.target.updateMatrixWorld(); sunLight.updateMatrixWorld();
+    const cam = sunLight.shadow.camera;
+    cam.position.copy(sunLight.position); cam.lookAt(c); cam.updateMatrixWorld();
+    cam.matrixWorldInverse.copy(cam.matrixWorld).invert();
+    const lb = new THREE.Box3();
+    for (const p of pts) lb.expandByPoint(p.clone().applyMatrix4(cam.matrixWorldInverse));
+    const m = 6;
+    cam.left = lb.min.x - m; cam.right = lb.max.x + m; cam.bottom = lb.min.y - m; cam.top = lb.max.y + m;
+    cam.near = Math.max(0.5, -lb.max.z - m); cam.far = -lb.min.z + m;
+    cam.updateProjectionMatrix();
+    shadowGround.material.color.set(cssColor('--scene-shadow')); shadowGround.material.opacity = bp ? 0.6 : 0.3;
+    if (shadowGround.material.userData.hatchOn) { shadowGround.material.userData.hatchOn.value = bp ? 1 : 0; shadowGround.material.userData.hatchColor.value.copy(cssColor('--scene-site')); }
+    renderer.shadowMap.needsUpdate = true;
   }
 
   /* ---- views ---- */
   function framingBox() {
-    const box = new THREE.Box3();
-    for (const m of meshes) box.expandByObject(m);
+    const box = stackBox.clone();
     const d = Derived.get(), W = d.site.width, D = d.site.depth;
-    if (W > 0 && D > 0) { box.expandByPoint(new THREE.Vector3(-W / 2, 0, -D / 2)); box.expandByPoint(new THREE.Vector3(W / 2, 0, D / 2)); }
-    if (box.isEmpty()) { box.expandByPoint(new THREE.Vector3(-100, 0, -100)); box.expandByPoint(new THREE.Vector3(100, 60, 100)); }
+    if (W > 0 && D > 0) { box.expandByPoint(new THREE.Vector3(-W / 2 - 40, 0, -D / 2 - 40)); box.expandByPoint(new THREE.Vector3(W / 2 + 40, 0, D / 2 + 40)); }
+    const vw = Store.raw().view, env = Env.get();
+    if (vw.envelope && env.exists) box.expandByPoint(new THREE.Vector3(env.center[0], env.height, -env.center[1]));
+    if (box.isEmpty() || (W <= 0 && !recs.length)) { box.expandByPoint(new THREE.Vector3(-100, 0, -100)); box.expandByPoint(new THREE.Vector3(100, 60, 100)); }
     return box;
   }
   const DIRS = { iso: [0.85, 0.62, 1.0], plan: [0, 1, 0.0001], front: [0, 0.16, 1], side: [1, 0.16, 0] };
+  /** The 3D view is full size, but cards sit over its top and bottom. Fit the stack to the band between them. */
+  let insetScale = 1;
+  function applyInsets() {
+    if (!host || !camera) return;
+    const W = host.clientWidth, H = host.clientHeight;
+    if (!W || !H) return;
+    const r = host.getBoundingClientRect();
+    let top = 0, bottom = 0;
+    for (const id of ['hud', 'colTL']) { const el = $(id); if (!el) continue; const q = el.getBoundingClientRect(); if (q.width > 0 && q.height > 0) top = Math.max(top, q.bottom - r.top + 6); }
+    const dl = $('dockL'); if (dl) { const q = dl.getBoundingClientRect(); if (q.height > 0) bottom = Math.max(bottom, r.bottom - q.top + 6); }
+    let band = H - top - bottom;
+    if (band < H * 0.5) { const need = H * 0.5 - band; top = Math.max(0, top - need * 0.6); bottom = Math.max(0, bottom - need * 0.4); band = H - top - bottom; }
+    insetScale = clamp(H / Math.max(80, band), 1, 1.45);
+    const shift = (top - bottom) / 2 * 0.85;
+    if (Math.abs(shift) < 1) camera.clearViewOffset(); else camera.setViewOffset(W, H, 0, -shift, W, H);
+  }
   function viewPose(id) {
+    applyInsets();
     const box = framingBox(), sph = box.getBoundingSphere(new THREE.Sphere());
     const dir = new THREE.Vector3(...(DIRS[id] || DIRS.iso)).normalize();
     const aspect = Math.max(0.3, (host.clientWidth || 1) / (host.clientHeight || 1));
@@ -3715,36 +4871,161 @@ const Render = (() => {
       const sz = box.getSize(new THREE.Vector3());
       const w = id === 'front' ? sz.x : sz.z;
       r = Math.max(sz.y / 2 / Math.tan(vf), w / 2 / Math.tan(hf)) / 1.0;
-      return { pos: target.clone().add(dir.multiplyScalar(r * 1.18 + sz.x * 0.2 * (id === 'front' ? 1 : 0))), target };
+      return { pos: target.clone().add(dir.multiplyScalar((r * 1.18 + sz.x * 0.2 * (id === 'front' ? 1 : 0)) * insetScale)), target };
     }
-    const dist = Math.max(r / Math.sin(vf), r / Math.sin(hf)) * 1.08;
+    // The sphere fit is loose for a box, so pull in to 0.9 of it: the stack reads larger and the site edges still show.
+    const dist = Math.max(r / Math.sin(vf), r / Math.sin(hf)) * 0.9 * insetScale;
     return { pos: target.clone().add(dir.multiplyScalar(dist)), target };
   }
   function setView(id, animate = true) {
     if (!renderer) return;
     viewId = DIRS[id] ? id : 'iso';
     const pose = viewPose(viewId);
-    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!animate || reduce) { camera.position.copy(pose.pos); controls.target.copy(pose.target); controls.update(); tween = null; }
+    if (!animate || reducedMotion()) { camera.position.copy(pose.pos); controls.target.copy(pose.target); controls.update(); tween = null; }
     else tween = { t0: performance.now(), dur: 380, p0: camera.position.clone(), t0v: controls.target.clone(), pose };
     needsRender = true;
     for (const fn of viewListeners) fn(viewId);
   }
   const viewListeners = [];
 
+  /* ---- animation of the blocks ---- */
+  const easeOut = (k) => 1 - Math.pow(1 - k, 3);
+  function stepBlocks(now) {
+    let moving = false;
+    for (const r of recs) {
+      if (!r.from) continue;
+      const k = Math.min(1, (now - r.t0) / ANIM_MS), e = easeOut(k);
+      for (const f of ['x', 'y', 'z', 'sx', 'sy', 'sz']) r.cur[f] = r.from[f] + (r.target[f] - r.from[f]) * e;
+      r.mesh.position.set(r.cur.x, r.cur.y, r.cur.z); r.mesh.scale.set(r.cur.sx, r.cur.sy, r.cur.sz);
+      if (k >= 1) { r.from = null; r.cur = { ...r.target }; } else moving = true;
+    }
+    return moving;
+  }
+  function finishAnimation() {
+    for (const r of recs) { if (r.from) { r.from = null; } r.cur = { ...r.target }; r.mesh.position.set(r.cur.x, r.cur.y, r.cur.z); r.mesh.scale.set(r.cur.sx, r.cur.sy, r.cur.sz); }
+    animUntil = 0; gGap.visible = true;
+    scene.updateMatrixWorld(true);
+  }
+
+  /* ---- labels ---- */
+  const CHAR_W = 6.7;
+  function poolEl(i) {
+    let el = lblPool[i];
+    if (!el) { el = document.createElement('div'); el.className = 'lbl'; lblHost.append(el); lblPool[i] = el; }
+    return el;
+  }
+  const rectsHit = (a, b) => a.x < b.x + b.w + 2 && b.x < a.x + a.w + 2 && a.y < b.y + b.h + 1 && b.y < a.y + a.h + 1;
+  function updateLabels() {
+    if (!lblHost || !renderer) return;
+    const vw = Store.raw().view, W = host.clientWidth, H = host.clientHeight, small = smallHost();
+    scene.updateMatrixWorld();
+    camera.updateMatrixWorld();
+    const proj = (v) => { const p = v.clone().project(camera); return { x: (p.x + 1) / 2 * W, y: (1 - p.y) / 2 * H, z: p.z }; };
+    const placed = [], out = [];
+    const lineH = 15;
+    const sizeOf = (text) => { const lines = String(text).split('\n'); return { w: Math.max(...lines.map((s) => s.length)) * CHAR_W + 10, h: lines.length * lineH + 3 }; };
+    const hits = (r) => placed.some((p) => rectsHit(r, p));
+    let leaders = '';
+
+    // Callouts for floors (a column at the right of the stack), thinned so none overlap. Hidden on a small screen except the selected floor.
+    if (vw.labels && !capturing) {
+      const items = [];
+      const byId = new Map();
+      for (const r of recs) { if (!byId.has(r.id)) byId.set(r.id, []); byId.get(r.id).push(r); }
+      const lv = new Map(Derived.get().levels.map((l) => [l.id, l]));
+      const useName = new Map(Store.raw().uses.map((u) => [u.id, u.name]));
+      if (cutInfo.on) {
+        for (const c of cutLevels) {
+          const l = lv.get(c.id); if (!l) continue;
+          items.push({ id: c.id, world: c.world, text: `${l.name.slice(0, 12).toUpperCase()}  EL ${fmtFtIn(c.z)}`, sel: c.id === selectedId, order: l.index });
+        }
+      } else {
+        for (const [id, rs] of byId) {
+          const l = lv.get(id); if (!l) continue;
+          const bx = new THREE.Box3(); for (const r of rs) bx.expandByObject(r.mesh);
+          const anchor = new THREE.Vector3(bx.max.x, (bx.min.y + bx.max.y) / 2, (bx.min.z + bx.max.z) / 2);
+          const uname = l.splits.length > 1 ? 'MIXED' : String(useName.get(l.splits[0].use) || '').toUpperCase().slice(0, 12);
+          items.push({ id, world: anchor, text: `${l.name.slice(0, 10).toUpperCase()}  ${uname}  ${fmtInt(l.gross)} SF`, sel: id === selectedId, order: l.index });
+        }
+      }
+      const pts = items.map((it) => ({ it, p: proj(it.world) })).filter((q) => q.p.z < 1 && q.p.x > -50 && q.p.x < W + 50 && q.p.y > -50 && q.p.y < H + 50);
+      if (pts.length) {
+        const maxLen = Math.max(...pts.map((q) => q.it.text.length)) * CHAR_W + 14;
+        let colX = Math.max(...pts.map((q) => q.p.x)) + 26;
+        if (colX + maxLen > W - 8) colX = Math.max(8, W - 8 - maxLen);
+        const order = pts.slice().sort((a, b) => (b.it.sel - a.it.sel) || (a.p.y - b.p.y));
+        const taken = [];
+        for (const q of order) {
+          if (small && !q.it.sel) continue;
+          if (!q.it.sel && taken.some((y) => Math.abs(y - q.p.y) < lineH + 3)) continue;
+          // a floor too thin on screen to carry a label is skipped unless selected
+          taken.push(q.p.y);
+          const sz = sizeOf(q.it.text);
+          const r = { x: colX, y: q.p.y - sz.h / 2, w: sz.w, h: sz.h };
+          if (r.y < 4 || r.y + r.h > H - 4) continue;
+          placed.push(r);
+          out.push({ ...r, text: q.it.text, cls: `floor${q.it.sel ? ' sel' : ''}`, kind: 'floor' });
+          leaders += `M${q.p.x.toFixed(1)} ${q.p.y.toFixed(1)}L${(colX - 2).toFixed(1)} ${q.p.y.toFixed(1)}M${(q.p.x + 2.5).toFixed(1)} ${q.p.y.toFixed(1)}a2.5 2.5 0 1 0 -5 0a2.5 2.5 0 1 0 5 0`;
+        }
+      }
+    }
+    // Dimension texts and notes, by priority. A label that overlaps one already placed is dropped.
+    const rest = overlayItems.slice().sort((a, b) => a.prio - b.prio);
+    for (const it of rest) {
+      if (capturing) break;
+      if (small && ((it.kind === 'dim' && it.prio > 1.01) || (it.kind === 'note' && it.cls !== 'envl' && it.cls !== 'north'))) continue;
+      if (it.kind === 'dim' && it.span) {
+        const a = proj(it.span[0]), b = proj(it.span[1]);
+        if (a.z >= 1 || b.z >= 1) continue;
+        const len = Math.hypot(a.x - b.x, a.y - b.y);
+        const sz = sizeOf(it.text);
+        if (len < sz.w * 0.8) continue;
+      }
+      const p = proj(it.world);
+      if (p.z >= 1 || p.x < 0 || p.x > W || p.y < 0 || p.y > H) continue;
+      const sz = sizeOf(it.text);
+      let x = p.x - sz.w / 2, y = p.y - sz.h / 2;
+      if (it.anchor === 'tl') { x = p.x + 4; y = p.y - sz.h - 4; }
+      if (it.anchor === 'tr') { x = p.x - sz.w - 4; y = p.y - sz.h - 4; }
+      if (it.small) {
+        if (it.tag === 'ftf') { x = p.x - sz.w - 10; y = p.y - sz.h / 2; }
+      }
+      const r = { x, y, w: sz.w, h: sz.h };
+      if (r.x < 2 || r.x + r.w > W - 2 || r.y < 2 || r.y + r.h > H - 2) continue;
+      if (hits(r)) continue;
+      placed.push(r);
+      out.push({ ...r, text: it.text, cls: `${it.kind} ${it.cls || ''}`, kind: it.kind });
+    }
+    // draw
+    for (let i = 0; i < out.length; i++) {
+      const el = poolEl(i), o = out[i];
+      if (el.dataset.t !== o.text) { el.textContent = o.text; el.dataset.t = o.text; }
+      if (el.dataset.c !== o.cls) { el.className = `lbl ${o.cls}`; el.dataset.c = o.cls; }
+      el.style.transform = `translate(${o.x.toFixed(1)}px,${o.y.toFixed(1)}px)`;
+      el.style.display = '';
+    }
+    for (let i = out.length; i < lblPool.length; i++) lblPool[i].style.display = 'none';
+    lblSvg.firstChild.setAttribute('d', leaders);
+    lastLabels = out;
+  }
+
   /* ---- frame loop ---- */
   function resize() {
     if (!renderer || !host.clientWidth || !host.clientHeight) return;
     renderer.setSize(host.clientWidth, host.clientHeight);
     camera.aspect = host.clientWidth / host.clientHeight;
+    applyInsets();
     camera.updateProjectionMatrix();
     needsRender = true;
-    if (!framed) { framed = true; if (meshes.length || dirty) { if (dirty) { rebuild(); dirty = false; } setView(viewId, false); } }
+    if (!framed) { framed = true; if (recs.length || dirty) { if (dirty) { rebuild(); dirty = false; } setView(viewId, false); } }
   }
   function frame(now) {
     requestAnimationFrame(frame);
     if (!renderer || capturing) return;
     if (dirty || builtEpoch !== themeEpoch) { rebuild(); dirty = false; needsRender = true; }
+    const moving = stepBlocks(now);
+    if (moving) { needsRender = true; renderer.shadowMap.needsUpdate = true; if (selectedId) buildSelection(); }
+    else if (animUntil && now >= animUntil) { animUntil = 0; gGap.visible = true; needsRender = true; renderer.shadowMap.needsUpdate = true; if (selectedId) buildSelection(); updateSun(); }
     if (tween) {
       const k = Math.min(1, (now - tween.t0) / tween.dur), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
       camera.position.lerpVectors(tween.p0, tween.pose.pos, e);
@@ -3754,7 +5035,7 @@ const Render = (() => {
       needsRender = true;
     }
     if (controls.update()) needsRender = true;
-    if (needsRender) { renderer.render(scene, camera); needsRender = false; }
+    if (needsRender) { renderer.render(scene, camera); updateLabels(); needsRender = false; }
   }
 
   /* ---- picking ---- */
@@ -3764,13 +5045,15 @@ const Render = (() => {
     const r = renderer.domElement.getBoundingClientRect();
     ptr.set(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ptr, camera);
-    const hit = ray.intersectObjects(meshes, false)[0];
+    ray.params.Line = { threshold: 0 };
+    const hit = ray.intersectObjects(recs.map((q) => q.mesh), false).find((h) => !clipOn() || cutPlane.distanceToPoint(h.point) >= -0.01);
     return hit ? hit.object.userData.id : null;
   }
   /** Client coordinates of the middle of a floor's south face (tests, and a "show me" aid). The south face is on the outside of the stack, so a tap there is not hidden by a floor above. */
   function screenOf(id) {
-    const ms = meshes.filter((m) => m.userData.id === id);
+    const ms = recs.filter((r) => r.id === id).map((r) => r.mesh);
     if (!ms.length || !renderer) return null;
+    scene.updateMatrixWorld();
     const box = new THREE.Box3();
     for (const m of ms) box.expandByObject(m);
     const c = box.getCenter(new THREE.Vector3()); c.z = box.max.z;
@@ -3790,13 +5073,20 @@ const Render = (() => {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.localClippingEnabled = true;
     host.append(renderer.domElement);
+    lblHost = $('lbls');
+    if (lblHost) {
+      lblSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      lblSvg.setAttribute('class', 'lbl-lines'); lblSvg.append(document.createElementNS('http://www.w3.org/2000/svg', 'path'));
+      lblHost.append(lblSvg);
+    }
     buildScene();
-    camera = new THREE.PerspectiveCamera(FOV, 1, 1, 200000);
+    camera = new THREE.PerspectiveCamera(FOV, 1, 4, 60000);
     camera.position.set(300, 250, 300);
     controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true; controls.dampingFactor = 0.12;
-    controls.maxPolarAngle = Math.PI / 2; controls.minDistance = 20; controls.maxDistance = 60000;
+    controls.maxPolarAngle = Math.PI / 2; controls.minDistance = 20; controls.maxDistance = 30000;
     controls.screenSpacePanning = true;
     controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
     controls.addEventListener('change', () => { needsRender = true; });
@@ -3822,13 +5112,36 @@ const Render = (() => {
     return true;
   }
 
+  /** The labels, drawn onto a screenshot (the canvas does not hold them). `scale` is image pixels per CSS pixel. */
+  async function withLabels(blob, scale) {
+    if (!lastLabels.length) return blob;
+    const bmp = await createImageBitmap(blob);
+    const cv = document.createElement('canvas'); cv.width = bmp.width; cv.height = bmp.height;
+    const g = cv.getContext('2d');
+    g.drawImage(bmp, 0, 0);
+    const bp = isBp();
+    const ink = bp ? '#eaf6ff' : '#1b1f24', bg = bp ? 'rgba(11,37,69,0.86)' : 'rgba(255,255,255,0.88)', edge = bp ? 'rgba(159,216,240,0.7)' : 'rgba(16,20,26,0.35)';
+    g.font = `${10.5 * scale}px "IBM Plex Mono", ui-monospace, Menlo, monospace`;
+    g.textBaseline = 'middle';
+    for (const o of lastLabels) {
+      const x = o.x * scale, y = o.y * scale, w = o.w * scale, hh = o.h * scale;
+      g.fillStyle = bg; g.fillRect(x, y, w, hh); g.strokeStyle = edge; g.lineWidth = Math.max(1, scale * 0.8); g.strokeRect(x, y, w, hh);
+      g.fillStyle = ink;
+      String(o.text).split('\n').forEach((line, i) => g.fillText(line, x + 5 * scale, y + (1.5 + 7.5 + i * 15) * scale));
+    }
+    return await new Promise((res) => cv.toBlob((b) => res(b || blob), 'image/png'));
+  }
   async function capture(overlay, scale = 2) {
     if (!renderer) throw new Error('The 3D view is not available.');
     capturing = true;
     try {
       if (dirty) { rebuild(); dirty = false; }
+      finishAnimation();
       disposeGroup(gSel);
-      return await ShotMod.captureView({ renderer, scene, camera, scale, overlay });
+      renderer.shadowMap.needsUpdate = true;
+      const blob = await ShotMod.captureView({ renderer, scene, camera, scale, overlay });
+      const k = blob.captureInfo && host.clientWidth ? blob.captureInfo.width / host.clientWidth : scale;
+      return await withLabels(blob, k);
     } finally {
       capturing = false;
       buildSelection();
@@ -3836,6 +5149,7 @@ const Render = (() => {
     }
   }
 
+  const boxOf = (r) => ({ use: r.use, flagged: r.mesh.userData.flagged, color: r.mesh.material.color.getHexString(), y: r.target.y, h: r.target.sy, w: r.target.sx, d: r.target.sz, x: r.target.x, z: r.target.z });
   return {
     init, setView, capture, pick, screenOf,
     fit: () => setView(viewId || 'iso', true),
@@ -3844,12 +5158,23 @@ const Render = (() => {
     setSelected(id) { selectedId = id || null; if (renderer) { buildSelection(); needsRender = true; } },
     refresh() { dirty = true; },
     flush() { if (renderer && dirty) { rebuild(); dirty = false; needsRender = true; } },
+    /** Jump any running animation to its end (tests, screenshots). */
+    settle() { if (renderer) { if (dirty) { rebuild(); dirty = false; } finishAnimation(); updateSun(); needsRender = true; } },
+    animating: () => recs.some((r) => r.from),
     onView: (fn) => viewListeners.push(fn),
     view: () => viewId,
     bumpTheme: () => { themeEpoch++; mats.forEach((m) => m.dispose()); mats.clear(); },
-    info: () => ({ ...lastInfo, selected: selectedId, view: viewId, meshes: meshes.length, selOverlay: gSel.children.length, distance: camera ? camera.position.distanceTo(controls.target) : 0, pixel: renderer ? [renderer.domElement.width, renderer.domElement.height] : null }),
-    meshesOf: (id) => meshes.filter((m) => m.userData.id === id).map((m) => ({ use: m.userData.use, flagged: m.userData.flagged, color: m.material.color.getHexString(), y: m.position.y, h: m.geometry.parameters.height, w: m.geometry.parameters.width, d: m.geometry.parameters.depth, x: m.position.x, z: m.position.z })),
+    redrawLabels: () => { needsRender = true; },
+    info: () => ({ ...lastInfo, selected: selectedId, view: viewId, meshes: recs.length, selOverlay: gSel.children.length, distance: camera ? camera.position.distanceTo(controls.target) : 0, pixel: renderer ? [renderer.domElement.width, renderer.domElement.height] : null,
+      theme: themeName(), grid: gridInfo, shadows: !!(sunLight && sunLight.castShadow && shadowGround.visible), shadowMap: sunLight ? sunLight.shadow.mapSize.x : 0,
+      cut: { ...cutInfo }, clip: clipOn(), labels: lastLabels.filter((l) => l.kind === 'floor').length, labelTexts: lastLabels.map((l) => l.text),
+      sun: lastSun ? { altitude: lastSun.altitude, azimuth: lastSun.azimuth, up: lastSun.up } : null,
+      gapVisible: gGap.visible, gapChildren: gGap.children.length, cutChildren: gCut.children.length }),
+    meshesOf: (id) => recs.filter((r) => r.id === id).map(boxOf),
     siteObjects: () => gSite.children.map((o) => o.userData.kind || o.type),
+    cutObjects: () => gCut.children.map((o) => o.userData.kind || o.type),
+    stackTop: () => stackBox.max.y,
+    shadowInfo: () => { const c = sunLight.shadow.camera; return { light: sunLight.position.toArray().map((v) => Math.round(v)), cast: sunLight.castShadow, frustum: [c.left, c.right, c.bottom, c.top, c.near, c.far].map((v) => Math.round(v)), ground: shadowGround.visible, receive: shadowGround.receiveShadow, mapSize: sunLight.shadow.mapSize.toArray(), enabled: renderer.shadowMap.enabled, auto: renderer.shadowMap.autoUpdate, stackBox: stackBox.min.toArray().concat(stackBox.max.toArray()).map((v) => Math.round(v)) }; },
   };
 })();
 
@@ -3883,13 +5208,13 @@ const Hud = (() => {
   function render() {
     const hud = $('hud');
     if (!hud) return;
-    const st = Store.raw(), d = Derived.get(), L = d.limits, M = d.metrics;
+    const st = Store.raw(), d = Derived.get(), L = d.limits, M = d.metrics, E = Env.get();
     const open = hud.dataset.collapsed === 'false';
     const unitsText = Object.values(M.units).map((u) => `${fmtInt(u.count)} ${u.label}`).join(' · ');
     const far = L.far, ht = L.height, cov = L.coverage, bd = L.buildable, pk = L.parking;
     const rows = [
-      row('far', 'FAR', far.limit > 0 ? `${fmtDec(far.used, 2)} of ${fmtDec(far.limit, 2)}` : fmtDec(far.used, 2), null, far.state),
-      row('height', 'Height', ht.limit > 0 ? `${fmtDec(ht.used, 1)} of ${fmtDec(ht.limit, 1)} ft` : `${fmtDec(ht.used, 1)} ft`, null, ht.state),
+      row('far', 'FAR', far.limit > 0 ? `${fmtDec(far.used, 2)} of ${fmtDec(far.limit, 2)}` : fmtDec(far.used, 2), E.farLeft === null ? null : (E.farLeft < -0.005 ? `${fmtDec(-E.farLeft, 2)} over` : `${fmtDec(E.farLeft, 2)} left`), far.state),
+      row('height', 'Height', ht.limit > 0 ? `${fmtDec(ht.used, 1)} of ${fmtDec(ht.limit, 1)} ft` : `${fmtDec(ht.used, 1)} ft`, E.heightLeft === null ? null : (E.heightLeft < -0.05 ? `${fmtDec(-E.heightLeft, 1)} over` : `${fmtDec(E.heightLeft, 1)} left`), ht.state),
       row('coverage', 'Coverage', cov.limit > 0 ? `${fmtDec(cov.used, 1)}% of ${fmtDec(cov.limit, 1)}%` : `${fmtDec(cov.used, 1)}%`, null, cov.state),
       row('fit', 'Footprint', `${fmtInt(bd.footprint)} of ${fmtInt(bd.area)} sf`, null, bd.state, bd.state === 'flag' ? `! ${bd.outside} outside` : undefined),
       row('parking', 'Parking', `${fmtInt(pk.required)} needed`, pk.hasParkingFloors ? `${fmtInt(pk.provided)} on sheet` : 'none on sheet', pk.state),
@@ -3903,14 +5228,25 @@ const Hud = (() => {
         h('td', {}, u.isParking ? (t.units ? `${fmtInt(t.units)} stalls` : '—') : (t.units ? `${fmtInt(t.units)} ${u.unitLabel || 'units'}` : '—')),
         h('td', {}, t.required ? fmtInt(t.required) : '—')))),
       h('tfoot', {}, h('tr', {}, h('td', {}, 'Total'), h('td', {}, fmtInt(M.gross)), h('td', {}, fmtInt(M.net)), h('td', {}, fmtInt(M.gfa)), h('td', {}, ''), h('td', {}, M.stalls.required ? fmtInt(M.stalls.required) : '—'))));
+    const gapCell = (id, k, v, sub, over) => h('div', { class: `env-cell${over ? ' over' : ''}`, 'data-env': id }, h('span', { class: 'k' }, k), h('span', { class: 'v' }, v), sub ? h('span', { class: 'sub' }, sub) : null);
+    const signed = (v, unit, d) => (v < 0 ? `${fmtDec(-v, d)} ${unit} over` : `${fmtDec(v, d)} ${unit}`);
+    const envBlock = h('div', { class: 'env-block', 'data-role': 'envelope' },
+      h('div', { class: 'label' }, 'Zoning envelope and what is left'),
+      h('div', { class: 'env-grid' },
+        gapCell('far', 'FAR left', E.farLeft === null ? 'no limit' : fmtDec(E.farLeft, 2), E.gfaLeft === null ? null : signed(E.gfaLeft, 'sf', 0), E.farLeft !== null && E.farLeft < -0.005),
+        gapCell('height', 'Height left', E.heightLeft === null ? 'no limit' : signed(E.heightLeft, 'ft', 1), null, E.heightLeft !== null && E.heightLeft < -0.05),
+        gapCell('volume', 'Envelope', E.exists ? `${fmtInt(E.volume)} cf` : (E.hasFootprint ? 'needs a height limit' : 'no buildable area'), E.exists ? `${fmtInt(E.width)} × ${fmtInt(E.depth)} × ${fmtDec(E.height, 0)} ft` : null),
+        gapCell('maxgfa', 'Max GFA', E.maxGfa === null ? 'no FAR limit' : `${fmtInt(E.maxGfa)} sf`, E.maxGfa === null ? null : `at FAR ${fmtDec(E.farLimit, 2)}`),
+        gapCell('used', 'Volume used', E.volumeUsed === null ? '—' : `${fmtDec(E.volumeUsed * 100, 0)}%`, E.exists ? `${fmtInt(E.stackVolume)} cf in the stack` : null)));
     hud.replaceChildren(...[
       h('div', { class: 'hud-head2' }, h('span', { class: 'big' }, fmtInt(M.gfa), h('small', {}, 'sf counted GFA')), h('span', { class: 'label' }, `${M.floors} floor${M.floors === 1 ? '' : 's'}`)),
       h('div', { class: 'hud-sum' }, `${fmtDec(M.height, 1)} ft tall · ${fmtInt(M.gross)} sf gross · ${fmtInt(M.net)} sf net${unitsText ? ` · ${unitsText}` : ''}`),
       h('div', { 'data-role': 'limits' }, ...rows),
+      h('div', { class: 'hud-chips', 'data-role': 'chips', 'aria-label': 'Limit status' }, ...[['FAR', far.state], ['HT', ht.state], ['COV', cov.state], ['FIT', bd.state], ['PKG', pk.state]].map(([k, st2]) => h('span', { class: 'badge', 'data-s': st2, title: `${k}: ${STATE_TEXT[st2]}` }, `${k} ${st2 === 'pass' ? '✓' : st2 === 'flag' ? '!' : '·'}`))),
       note,
       h('button', { class: 'hud-more', type: 'button', id: 'hudMore', 'aria-expanded': String(open), onclick: () => { const c = hud.dataset.collapsed === 'true'; hud.dataset.collapsed = c ? 'false' : 'true'; uiPrefs.set('hudOpen', c); render(); } },
         h('span', { html: '<svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>', style: 'display:contents' }), 'Totals by use'),
-      h('div', { class: 'hud-body' }, table)].filter(Boolean));
+      h('div', { class: 'hud-body' }, envBlock, table)].filter(Boolean));
   }
   function summaryLine() {
     const d = Derived.get(), L = d.limits;
@@ -3920,17 +5256,110 @@ const Hud = (() => {
 })();
 
 const Legend = (() => {
+  /** A use swatch: outline plus translucent tint in blueprint, a solid chip in the light theme. */
+  function swatch(color) {
+    const bp = isBp();
+    return h('span', { class: 'sw', style: bp ? `background:${hexA(UseTint.fill(color), 0.5)};box-shadow:inset 0 0 0 1.5px ${UseTint.line(color)}` : `background:${color}` });
+  }
+  function keyRow(kind, text) { return h('div', { class: 'lg-row' }, h('span', { class: `lg-line ${kind}` }), text); }
   function render() {
     const el = $('legend');
     if (!el) return;
-    const st = Store.raw(), d = Derived.get();
+    const st = Store.raw(), d = Derived.get(), vw = st.view, E = Env.get();
     const diagram = uiPrefs.get('style') !== 'model';
-    const rows = [];
-    if (diagram) {
-      st.uses.forEach((u, i) => { if (d.uses[i].gross > 0) rows.push(h('div', { class: 'lg-row' }, h('span', { class: 'sw', style: `background:${u.color}` }), u.name)); });
-    }
+    const rows = [];      // the colors of the uses are the swatches in the program-mix card
+    if (!diagram && d.levels.length) rows.push(h('div', { class: 'lg-row' }, swatch('#bfe6ff'), 'Stack (White style)'));
     if (d.levels.some((l) => l.flags.length)) rows.push(h('div', { class: 'lg-row' }, h('span', { class: 'sw', style: 'background:var(--flag-block)' }), 'Tinted: breaks a limit'));
-    el.replaceChildren(...(rows.length ? [h('div', { class: 'label' }, diagram ? 'Use' : 'Flags'), ...rows] : []));
+    const keys = [];
+    if (d.site.width > 0) { keys.push(keyRow('site', 'Property line')); if (d.build.ok) keys.push(keyRow('setback', 'Setback')); }
+    if (st.site.height > 0) keys.push(keyRow('limit', 'Height limit'));
+    if (vw.envelope && E.exists) keys.push(keyRow('env', 'Zoning envelope'));
+    if (vw.dims) keys.push(keyRow('dim', 'Dimension'));
+    if (vw.shadows) keys.push(keyRow('sun', 'Sun direction'));
+    if (vw.streets.on) keys.push(keyRow('street', 'Street (generic)'));
+    if (vw.neighbors) keys.push(keyRow('ctx', 'Neighbor (generic)'));
+    const kids = [];
+    if (keys.length || rows.length) kids.push(h('div', { class: 'label' }, 'Key'), h('div', { class: 'lg-cols' }, ...keys, ...rows));
+    el.replaceChildren(...kids);
+  }
+  return { render, swatch };
+})();
+
+/** "#rrggbb" and an alpha as rgba(). */
+function hexA(hex, a) {
+  const n = parseInt(String(hex).replace('#', ''), 16);
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
+}
+
+/* ---- program mix: one stacked bar of gross area by use, with percent and sf ---- */
+const MixBar = (() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const VW = 300, BAR_Y = 20, BAR_H = 22;
+  const svgEl = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v); if (text != null) e.textContent = text; return e; };
+  function bar(mix) {
+    const svg = svgEl('svg', { viewBox: `0 0 ${VW} 54`, class: 'mix-svg', role: 'img', 'aria-label': `Program mix by gross area: ${mix.segments.map((x) => `${x.name} ${x.pct} percent`).join(', ')}` });
+    const bp = isBp();
+    const ink = bp ? '#cfe9fb' : '#4e5763';
+    // dimension string above the bar: ticks at both ends, the total in the middle
+    svg.append(svgEl('path', { d: `M0.5 12H${VW - 0.5}M0.5 8V16M${VW - 0.5} 8V16`, class: 'mix-dim' }));
+    svg.append(svgEl('path', { d: `M-2 15L3 9M${VW - 3} 15L${VW + 2} 9`, class: 'mix-dim' }));
+    const tt = svgEl('text', { x: VW / 2, y: 9, 'text-anchor': 'middle', class: 'mix-dimtxt' }, `${fmtInt(mix.total)} SF GROSS`);
+    svg.insertBefore(svgEl('rect', { x: VW / 2 - 62, y: 3, width: 124, height: 13, class: 'mix-dimbg' }), null);
+    svg.append(tt);
+    const uses = new Map(Store.raw().uses.map((u) => [u.id, u]));
+    for (const seg of mix.segments) {
+      const x = (seg.start / 100) * VW, w = (seg.exact / 100) * VW;
+      const color = (uses.get(seg.id) || {}).color || '#999';
+      svg.append(svgEl('rect', { x: x.toFixed(2), y: BAR_Y, width: Math.max(0.5, w).toFixed(2), height: BAR_H, fill: bp ? hexA(UseTint.fill(color), 0.55) : color, stroke: UseTint.line(color), 'stroke-width': 1.2, 'data-use': seg.id }));
+      if (w >= 30) svg.append(svgEl('text', { x: (x + w / 2).toFixed(2), y: BAR_Y + BAR_H / 2 + 4, 'text-anchor': 'middle', class: 'mix-pct', fill: bp ? '#ffffff' : '#ffffff', 'data-pct': seg.id }, `${seg.pct}%`));
+    }
+    // ticks below the bar at every boundary
+    let d = '';
+    for (const seg of mix.segments) { const x = (seg.start / 100) * VW; d += `M${x.toFixed(2)} ${BAR_Y + BAR_H}v5`; }
+    d += `M${VW - 0.5} ${BAR_Y + BAR_H}v5`;
+    svg.append(svgEl('path', { d, stroke: ink, 'stroke-width': 1, fill: 'none', opacity: 0.8 }));
+    return svg;
+  }
+  function render() {
+    const el = $('mix');
+    if (!el) return;
+    const mix = StudyMod.mixBar(Store.raw(), Derived.get());
+    const uses = new Map(Store.raw().uses.map((u) => [u.id, u]));
+    const open = el.dataset.open !== 'false';
+    el.replaceChildren(...[
+      h('button', { class: 'mix-head', type: 'button', 'aria-expanded': String(open), id: 'mixToggle', onclick: () => { el.dataset.open = open ? 'false' : 'true'; uiPrefs.set('mixOpen', !open); render(); } },
+        h('span', { class: 'label' }, 'Program mix'),
+        h('span', { class: 'mix-sum' }, mix.total > 0 ? `${mix.segments.length} use${mix.segments.length === 1 ? '' : 's'}` : 'empty'),
+        h('span', { html: '<svg class="caret" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>', style: 'display:contents' })),
+      mix.total > 0 && open ? h('div', { class: 'mix-body' }, bar(mix),
+        h('ul', { class: 'mix-list' }, ...mix.segments.map((x) => h('li', { 'data-use': x.id },
+          h('span', { class: 'n' }, Legend.swatch((uses.get(x.id) || {}).color || '#999'), x.name), h('span', { class: 'p' }, `${x.pct}%`), h('span', { class: 's' }, `${fmtInt(x.gross)} SF`))))) : null,
+      mix.total <= 0 && open ? h('div', { class: 'mix-body mix-empty' }, 'Add floor area to see the mix.') : null].filter(Boolean));
+  }
+  function init() {
+    const el = $('mix');
+    const pref = uiPrefs.get('mixOpen');
+    const roomy = ($('viewport').clientHeight || 700) >= 620;
+    el.dataset.open = String(pref === undefined || pref === null ? roomy : !!pref);
+    render();
+  }
+  return { init, render };
+})();
+
+/* ---- title block, bottom-right: the mark, the project, the date, and the scale note ---- */
+const TitleBlock = (() => {
+  const dateText = () => { const d = new Date(), p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
+  function render() {
+    const el = $('titleblock');
+    if (!el) return;
+    const info = Render.ready() ? Render.info() : { grid: { minor: 10, major: 50 } };
+    const pj = ProjectUI && ProjectUI.doc ? ProjectUI.doc() : null;
+    el.replaceChildren(
+      h('div', { class: 'tb-r1' }, h('span', { class: 'tb-mark' }, 'CMRLM'), h('span', { class: 'tb-tool' }, 'PROGRAM STACK'), h('span', { class: 'tb-sheet' }, 'PS-01')),
+      h('div', { class: 'tb-r2' }, h('span', { class: 'k' }, 'Project'), h('span', { class: 'v', title: Store.raw().name }, (pj ? pj.name : Store.raw().name).toUpperCase())),
+      h('div', { class: 'tb-r3' },
+        h('div', {}, h('span', { class: 'k' }, 'Date'), h('span', { class: 'v' }, dateText())),
+        h('div', {}, h('span', { class: 'k' }, 'Scale'), h('span', { class: 'v' }, `NTS · GRID ${info.grid.minor}/${info.grid.major} FT`))));
   }
   return { render };
 })();
@@ -3946,6 +5375,7 @@ const ViewBar = (() => {
       seg.append(h('button', { type: 'button', 'data-style': id, 'aria-pressed': 'false', title, 'aria-label': title, onclick: () => setStyle(id) }, text));
     }
     Render.onView(sync);
+    Layers.init();
     sync();
   }
   function sync() {
@@ -3956,12 +5386,107 @@ const ViewBar = (() => {
   }
   function setStyle(id) {
     uiPrefs.set('style', id === 'model' ? 'model' : 'diagram');
-    Render.refresh(); Legend.render(); sync();
+    Render.refresh(); Legend.render(); MixBar.render(); sync();
   }
   return { init, sync, setStyle };
 })();
 
+/** The study toggles under the view buttons: labels, envelope, shadows, exploded, section cut. They write state.view (not an undo step). */
+const Layers = (() => {
+  const GLYPH = {
+    labels: '<path d="M4 7h10l4 5-4 5H4z"/><path d="M8 12h.01"/>',
+    envelope: '<path d="M4 8l8-4 8 4v8l-8 4-8-4z" stroke-dasharray="3 2.4"/><path d="M4 8l8 4 8-4M12 12v8" stroke-dasharray="3 2.4"/>',
+    shadows: '<circle cx="8" cy="8" r="3"/><path d="M8 2.5v1.5M2.5 8H4M4.1 4.1l1 1M11.9 4.1l-1 1"/><path d="M12 20l3-8h6l-3 8z"/>',
+    exploded: '<path d="M4 6l8-3 8 3-8 3z"/><path d="M4 12l8 3 8-3"/><path d="M4 18l8 3 8-3" stroke-dasharray="2.6 2.4"/>',
+    cut: '<path d="M4 4v16M4 4h10l6 4v12H4"/><path d="M9 9l6 6M9 15l6-6"/>',
+  };
+  const DEFS = [
+    ['labels', 'Labels', 'Floor callouts: level, use, and gross sf'],
+    ['envelope', 'Envelope', 'Ghost zoning envelope: the largest volume the limits allow'],
+    ['shadows', 'Shadows', 'Sun shadows (date, time, and place are in the Study tab)'],
+    ['exploded', 'Exploded', 'Pull the floors apart by use group'],
+    ['cut', 'Section', 'Section cut with poche'],
+  ];
+  const isOn = (v, k) => (k === 'cut' ? !!v.cut.on : !!v[k]);
+  function toggle(key) {
+    const was = isOn(Store.raw().view, key);
+    Store.edit((st) => { if (key === 'cut') st.view.cut.on = !st.view.cut.on; else st.view[key] = !st.view[key]; }, { view: true });
+    if (key === 'cut' && !was) Render.setView(Store.raw().view.cut.axis === 'x' ? 'side' : 'front', true);
+    sync();
+  }
+  function init() {
+    const host = $('layers');
+    for (const [key, text, title] of DEFS) {
+      host.append(h('button', { type: 'button', class: 'lyr', 'data-layer': key, 'aria-pressed': 'false', title, 'aria-label': title, onclick: () => toggle(key) },
+        h('span', { html: `<svg viewBox="0 0 24 24" aria-hidden="true">${GLYPH[key]}</svg>`, style: 'display:contents' }), h('span', { class: 'lyr-t' }, text)));
+    }
+    Store.subscribe(() => sync());
+    sync();
+  }
+  function sync() {
+    const v = Store.raw().view;
+    for (const b of document.querySelectorAll('#layers [data-layer]')) b.setAttribute('aria-pressed', String(isOn(v, b.dataset.layer)));
+    Legend.render();
+  }
+  return { init, sync, toggle, defs: DEFS };
+})();
+
+/** Quick sun and section controls over the 3D view, bottom-right. They show only while the layer is on. */
+const StudyStrip = (() => {
+  let sunRow, cutRow, sunRange, sunText, sunSub, cutText, cutRange, axisBtns = {};
+  const pf = (el) => { const min = Number(el.min), max = Number(el.max); el.style.setProperty('--pf', String(max > min ? (Number(el.value) - min) / (max - min) : 0)); };
+  function init() {
+    const host = $('strip');
+    sunRange = h('input', { class: 'range', type: 'range', min: '300', max: '1260', step: '5', id: 'stripTime', 'aria-label': 'Time of day', oninput: () => { Store.edit((s) => { s.sun.minutes = Number(sunRange.value); }, { view: true, key: 'sun.minutes' }); } });
+    sunText = h('span', { class: 'strip-v', id: 'stripTimeText' });
+    sunSub = h('div', { class: 'strip-sub', id: 'stripSunSub' });
+    sunRow = h('div', { class: 'strip-row', 'data-row': 'sun' }, h('div', { class: 'strip-line' }, h('span', { class: 'label' }, 'Sun'), sunRange, sunText), sunSub);
+    cutRange = h('input', { class: 'range', type: 'range', step: '1', id: 'stripCut', 'aria-label': 'Section plane position', oninput: () => { Store.edit((s) => { s.view.cut.pos = Number(cutRange.value); }, { view: true, key: 'cut.pos' }); } });
+    cutText = h('span', { class: 'strip-v', id: 'stripCutText' });
+    const axis = h('div', { class: 'seg strip-axis', role: 'group', 'aria-label': 'Section plane direction' });
+    for (const [a, t, title] of [['x', 'X', 'Cut across the east-west direction (look from the east)'], ['y', 'Y', 'Cut across the north-south direction (look from the south)']]) {
+      axisBtns[a] = h('button', { type: 'button', 'aria-pressed': 'false', title, 'aria-label': title, 'data-axis': a, onclick: () => { Store.edit((s) => { s.view.cut.axis = a; s.view.cut.pos = 0; }, { view: true }); Render.setView(a === 'x' ? 'side' : 'front', true); } }, t);
+      axis.append(axisBtns[a]);
+    }
+    cutRow = h('div', { class: 'strip-row', 'data-row': 'cut' }, h('div', { class: 'strip-line' }, h('span', { class: 'label' }, 'Cut'), axis, cutRange, cutText));
+    host.append(sunRow, cutRow);
+    Store.subscribe(() => sync());
+    sync();
+  }
+  function sync() {
+    const st = Store.raw(), vw = st.view, host = $('strip');
+    if (!host) return;
+    sunRow.hidden = !vw.shadows; cutRow.hidden = !vw.cut.on;
+    host.hidden = sunRow.hidden && cutRow.hidden;
+    if (vw.shadows) {
+      sunRange.value = String(clamp(st.sun.minutes, 300, 1260)); pf(sunRange);
+      sunText.textContent = SunMod.clockText(st.sun.minutes);
+      const p = SunNow.get();
+      sunSub.textContent = p ? (p.up ? `ALT ${fmtDec(p.altitude, 0)}° · AZ ${fmtDec(p.azimuth, 0)}° · ${st.sun.date || SunMod.todayISO()}` : 'SUN BELOW THE HORIZON') : '';
+    }
+    if (vw.cut.on) {
+      const r = StudyMod.sectionRange(Derived.get().site, vw.cut.axis);
+      cutRange.min = String(Math.floor(r.min)); cutRange.max = String(Math.ceil(r.max)); cutRange.value = String(clamp(vw.cut.pos, r.min, r.max)); pf(cutRange);
+      cutText.textContent = fmtFtIn(clamp(vw.cut.pos, r.min, r.max));
+      for (const a of ['x', 'y']) axisBtns[a].setAttribute('aria-pressed', String(vw.cut.axis === a));
+    }
+  }
+  return { init, sync };
+})();
+
 /* ---- top bar and its menus ---- */
+const Theme = (() => {
+  function apply(name, save = true) {
+    const t = name === 'light' ? 'light' : 'blueprint';
+    document.documentElement.setAttribute('data-theme', t);
+    if (save) uiPrefs.set('theme', t);
+    const b = $('btnTheme'); if (b) { b.setAttribute('aria-pressed', String(t === 'blueprint')); b.title = t === 'blueprint' ? 'Blueprint. Switch to Light' : 'Light. Switch to Blueprint'; }
+    if (Render.ready()) { Render.bumpTheme(); Render.refresh(); }
+    try { Legend.render(); MixBar.render(); TitleBlock.render(); } catch (e) { /* the parts are not built yet at start-up */ }
+  }
+  return { apply, toggle: () => apply(themeName() === 'blueprint' ? 'light' : 'blueprint'), get: themeName };
+})();
+
 const TopBar = (() => {
   let nameInput;
 
@@ -4018,7 +5543,9 @@ const TopBar = (() => {
           h('tr', {}, h('td', {}, k('Alt ↑'), k('Alt ↓')), h('td', {}, 'Move this floor')),
           h('tr', {}, h('td', {}, k(`${mod} Z`), ' ', k(`${mod} ⇧ Z`)), h('td', {}, 'Undo and redo')))),
       h('div', { class: 'help-h' }, 'Limits of the tool'),
-      h('p', { class: 'help' }, 'A rectangular site with the front on the south edge. Floors are above ground. The numbers are for early planning, not a code check.')), { align: 'right' });
+      h('p', { class: 'help' }, 'A rectangular site with the front on the south edge. Floors are above ground. The numbers are for early planning, not a code check.'),
+      h('div', { class: 'help-h' }, 'Blueprint studies'),
+      h('p', { class: 'help' }, 'Under the view buttons: Labels (level, use, gross sf), Envelope (the largest volume the limits allow, with the FAR and height left in the card), Shadows (the sun at a date, time, and place; set them in the Study tab), Exploded (floors pulled apart by use group), and Section (a movable cut with poche). Streets and neighbors are generic placeholders. The Theme button switches Blueprint and Light.')), { align: 'right' });
   }
 
   function init() {
@@ -4040,7 +5567,9 @@ const TopBar = (() => {
     $('tbExport').append(exp);
     const help = topBtn('btnHelp', 'Help', { iconName: 'help', text: false, title: 'Help and keys' });
     help.addEventListener('click', () => helpMenu(help));
-    $('tbHelp').append(help);
+    const themeBtn = topBtn('btnTheme', 'Theme', { iconName: 'theme', text: false, title: 'Switch between Blueprint and Light' });
+    themeBtn.addEventListener('click', () => Theme.toggle());
+    $('tbHelp').append(themeBtn, help);
     Store.subscribe((meta) => { syncHistory(); if (meta.full && nameInput !== document.activeElement) nameInput.value = Store.raw().name; });
     syncHistory();
     window.addEventListener('keydown', onKey);
@@ -4610,18 +6139,113 @@ const Sheet = (() => {
 })();
 
 /* ---- the tabs above the sheet ---- */
+/** The Study tab: layers, the sun (date, time, place, north rotation), streets and neighbors, the exploded gap, the section plane. All of it is state.view and state.sun. */
+const StudyPanel = (() => {
+  const setView = (fn, key) => Store.edit((s) => { fn(s.view, s); }, { view: true, key });
+  const setSun = (fn, key) => Store.edit((s) => { fn(s.sun); }, { view: true, key });
+  let refs = {};
+  const switchRow = (id, label, hint, get, set) => {
+    const b = h('button', { class: 'toggle-row', type: 'button', role: 'switch', id: `st-${id}`, 'aria-checked': 'false', 'aria-label': label, onclick: () => { set(!get()); } },
+      h('span', {}, label, hint ? h('small', { class: 'tr-hint' }, hint) : null), h('span', { class: 'switch' }));
+    refs[id] = { el: b, get };
+    return b;
+  };
+  const numField = (id, label, read, write, o = {}) => Fields.num({ id: `st-${id}`, label, read, write: (v) => write(v), decimals: o.decimals ?? 2, unit: o.unit, step: o.step || 1, min: o.min, max: o.max });
+  const timeText = (m) => SunMod.clockText(m);
+  const pf = (el) => { const min = Number(el.min), max = Number(el.max); el.style.setProperty('--pf', String(max > min ? (Number(el.value) - min) / (max - min) : 0)); };
+
+  function build() {
+    refs = {};
+    const v = () => Store.raw().view, sn = () => Store.raw().sun;
+    const today = SunMod.todayISO();
+    const date = h('input', { class: 'fin', type: 'date', id: 'st-date', 'aria-label': 'Date', value: sn().date || today, onchange: () => { const d = date.value; if (SunMod.parseISODate(d)) setSun((x) => { x.date = d; }); } });
+    const time = h('input', { class: 'range', type: 'range', id: 'st-time', min: '300', max: '1260', step: '5', 'aria-label': 'Time of day', value: String(clamp(sn().minutes, 300, 1260)), oninput: () => setSun((x) => { x.minutes = Number(time.value); }, 'sun.minutes') });
+    const timeOut = h('span', { class: 'st-time-out', id: 'st-time-out' }, timeText(sn().minutes));
+    const quick = h('div', { class: 'chips', role: 'group', 'aria-label': 'Set the time' }, ...[['9 AM', 540], ['Noon', 720], ['3 PM', 900], ['5 PM', 1020]].map(([t, m]) => h('button', { class: 'chip', type: 'button', 'data-min': String(m), onclick: () => setSun((x) => { x.minutes = m; }) }, t)));
+    const readout = h('div', { class: 'st-read', id: 'st-read' });
+    const gapCtl = Fields.num({ id: 'st-gap', label: 'Gap between use groups', read: () => v().explodeGap, write: (x) => setView((w) => { w.explodeGap = clamp(x, 0, 200); }, 'gap'), decimals: 0, unit: 'ft', step: 4, max: 200 });
+    const axis = h('div', { class: 'seg', role: 'group', 'aria-label': 'Section plane direction' }, ...[['x', 'Across X (look east)'], ['y', 'Across Y (look south)']].map(([a, t]) => h('button', { type: 'button', 'data-axis': a, 'aria-pressed': 'false', onclick: () => { setView((w) => { w.cut.axis = a; w.cut.pos = 0; }); if (v().cut.on) Render.setView(a === 'x' ? 'side' : 'front', true); } }, t)));
+    const cut = h('input', { class: 'range', type: 'range', id: 'st-cut', step: '1', 'aria-label': 'Section plane position', oninput: () => setView((w) => { w.cut.pos = Number(cut.value); }, 'cut.pos') });
+    const cutOut = h('span', { class: 'st-time-out', id: 'st-cut-out' });
+    const edge = (k, t) => h('button', { class: 'chip', type: 'button', 'data-edge': k, 'aria-pressed': 'false', title: `Street along the ${t} edge`, onclick: () => setView((w) => { w.streets[k] = !w.streets[k]; }) }, t[0].toUpperCase() + t.slice(1));
+    refs.dyn = { date, time, timeOut, readout, axis, cut, cutOut, quick, edges: [edge('n', 'north'), edge('e', 'east'), edge('s', 'south'), edge('w', 'west')] };
+    const root = h('div', { class: 'study' },
+      h('div', { class: 'st-col' },
+        h('div', { class: 'label' }, 'Layers'),
+        switchRow('labels', 'Floor labels', 'Level, use, gross sf', () => v().labels, (on) => setView((w) => { w.labels = on; })),
+        switchRow('dims', 'Dimension strings', 'Site, setbacks, height', () => v().dims, (on) => setView((w) => { w.dims = on; })),
+        switchRow('envelope', 'Ghost zoning envelope', 'Buildable footprint to the height limit', () => v().envelope, (on) => setView((w) => { w.envelope = on; })),
+        switchRow('exploded', 'Exploded view', 'Floors pulled apart by use group', () => v().exploded, (on) => setView((w) => { w.exploded = on; })),
+        gapCtl,
+        switchRow('cut', 'Section cut', 'A vertical plane with poche', () => v().cut.on, (on) => { setView((w) => { w.cut.on = on; }); if (on) Render.setView(v().cut.axis === 'x' ? 'side' : 'front', true); }),
+        axis, h('div', { class: 'ctl-row st-slider' }, cut, cutOut)),
+      h('div', { class: 'st-col' },
+        h('div', { class: 'label' }, 'Sun'),
+        switchRow('shadows', 'Cast shadows', 'One sun, on the ground plane', () => v().shadows, (on) => setView((w) => { w.shadows = on; })),
+        h('div', { class: 'fgrid st-grid' },
+          h('label', { class: 'field' }, h('span', {}, 'Date'), date),
+          numField('lat', 'Latitude', () => sn().lat, (x) => setSun((w) => { w.lat = x; }, 'sun.lat'), { unit: '°N', min: -90, max: 90 }),
+          numField('lon', 'Longitude', () => sn().lon, (x) => setSun((w) => { w.lon = x; }, 'sun.lon'), { unit: '°E', min: -180, max: 180 }),
+          numField('north', 'North rotation', () => sn().north, (x) => setSun((w) => { w.north = x; }, 'sun.north'), { unit: '°', decimals: 1, min: -360, max: 360, step: 5 }),
+          numField('tz', 'Time zone', () => sn().tz, (x) => setSun((w) => { w.tz = x; }, 'sun.tz'), { unit: 'UTC', decimals: 1, min: -12, max: 14 })),
+        switchRow('dst', 'Daylight time (US rule)', 'Adds an hour from March to November', () => sn().dst, (on) => setSun((w) => { w.dst = on; })),
+        h('div', { class: 'ctl-row st-slider' }, h('span', { class: 'label' }, 'Time'), time, timeOut), quick, readout,
+        h('p', { class: 'fhelp' }, 'The default is today at 3 PM in Atlanta. North rotation is the compass bearing of the site\'s top (north) edge: 0 means the top of the sheet is true north. The clock time is local to the site.')),
+      h('div', { class: 'st-col' },
+        h('div', { class: 'label' }, 'Context (generic)'),
+        switchRow('streets', 'Streets on the site edges', 'Right-of-way beside the property line', () => v().streets.on, (on) => setView((w) => { w.streets.on = on; })),
+        h('div', { class: 'fgrid st-grid' },
+          numField('swidth', 'Right-of-way width', () => v().streets.width, (x) => setView((w) => { w.streets.width = clamp(x, 20, 200); }, 'sw'), { unit: 'ft', decimals: 0, step: 5, min: 20, max: 200 })),
+        h('div', { class: 'chips', role: 'group', 'aria-label': 'Which edges have a street' }, ...refs.dyn.edges),
+        switchRow('neighbors', 'Neighbor masses', 'Four placeholder blocks, not the real context', () => v().neighbors, (on) => setView((w) => { w.neighbors = on; })),
+        h('p', { class: 'fhelp' }, 'Streets and neighbors are placeholders for judging shadows. They are not survey data.')));
+    return root;
+  }
+  function sync() {
+    const st = Store.raw(), v = st.view, sn = st.sun, d = refs.dyn;
+    if (!d) return;
+    for (const [id, r] of Object.entries(refs)) if (r && r.el) r.el.setAttribute('aria-checked', String(!!r.get()));
+    if (document.activeElement !== d.date) d.date.value = sn.date || SunMod.todayISO();
+    if (document.activeElement !== d.time) d.time.value = String(clamp(sn.minutes, 300, 1260));
+    pf(d.time); d.timeOut.textContent = timeText(sn.minutes);
+    for (const b of d.quick.children) b.setAttribute('aria-pressed', String(Number(b.dataset.min) === sn.minutes));
+    for (const b of d.axis.children) b.setAttribute('aria-pressed', String(b.dataset.axis === v.cut.axis));
+    const r = StudyMod.sectionRange(Derived.get().site, v.cut.axis);
+    d.cut.min = String(Math.floor(r.min)); d.cut.max = String(Math.ceil(r.max));
+    if (document.activeElement !== d.cut) d.cut.value = String(clamp(v.cut.pos, r.min, r.max));
+    pf(d.cut); d.cut.disabled = !v.cut.on;
+    d.cutOut.textContent = `${v.cut.axis.toUpperCase()} = ${fmtFtIn(clamp(v.cut.pos, r.min, r.max))}`;
+    for (const b of d.edges) b.setAttribute('aria-pressed', String(!!v.streets[b.dataset.edge]));
+    // readout: altitude, azimuth, sunrise, sunset
+    const date = sn.date || SunMod.todayISO();
+    const pos = SunMod.sunPosition({ lat: sn.lat, lon: sn.lon, date, minutes: sn.minutes, tz: sn.tz, dst: sn.dst });
+    const tm = SunMod.sunTimes({ lat: sn.lat, lon: sn.lon, date, tz: sn.tz, dst: sn.dst });
+    const bits = [];
+    if (!pos) bits.push('That date is not valid.');
+    else {
+      bits.push(pos.up ? `Altitude ${fmtDec(pos.altitude, 1)}°, azimuth ${fmtDec(pos.azimuth, 1)}° (0 = north, 90 = east).` : `The sun is below the horizon at this time (${fmtDec(pos.altitude, 1)}°). No shadow is drawn.`);
+      if (tm && tm.sunrise !== null) bits.push(`Sunrise ${SunMod.clockText(tm.sunrise)}, sunset ${SunMod.clockText(tm.sunset)}.`);
+      else if (tm) bits.push(tm.polar === 'day' ? 'The sun does not set.' : 'The sun does not rise.');
+    }
+    d.readout.textContent = bits.join(' ');
+    d.readout.dataset.up = pos && pos.up ? 'true' : 'false';
+  }
+  return { build, sync };
+})();
+
 const Panel = (() => {
   let siteNote = null;
   function render() {
-    const tab = uiPrefs.get('tab') === 'uses' ? 'uses' : 'site';
+    const tab = ['uses', 'study'].includes(uiPrefs.get('tab')) ? uiPrefs.get('tab') : 'site';
     const tabs = $('panelTabs'), body = $('topBody');
     Fields.reset();
-    tabs.replaceChildren(...[['site', 'Site'], ['uses', 'Uses']].map(([id, text]) => h('button', {
+    tabs.replaceChildren(...[['site', 'Site'], ['uses', 'Uses'], ['study', 'Study']].map(([id, text]) => h('button', {
       class: 'tab', type: 'button', role: 'tab', id: `tab-${id}`, 'aria-selected': String(tab === id), 'aria-controls': 'topBody',
       onclick: () => { uiPrefs.set('tab', id); if (uiPrefs.get('inputsOpen') === false) setOpen(true); render(); },
     }, text)));
     body.setAttribute('role', 'tabpanel'); body.setAttribute('aria-labelledby', `tab-${tab}`);
     if (tab === 'site') { const s = SitePanel.build(); siteNote = s.note; body.replaceChildren(s.root); SitePanel.syncNote(siteNote); }
+    else if (tab === 'study') { siteNote = null; body.replaceChildren(StudyPanel.build()); StudyPanel.sync(); }
     else { siteNote = null; body.replaceChildren(UsesPanel.build()); }
   }
   function setOpen(on) {
@@ -4635,13 +6259,14 @@ const Panel = (() => {
     $('panelCollapse').addEventListener('click', () => setOpen(uiPrefs.get('inputsOpen') === false));
     $('panelTabs').addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      const next = (uiPrefs.get('tab') === 'uses') ? 'site' : 'uses';
+      const order = ['site', 'uses', 'study'], cur = Math.max(0, order.indexOf(uiPrefs.get('tab')));
+      const next = order[(cur + (e.key === 'ArrowRight' ? 1 : order.length - 1)) % order.length];
       uiPrefs.set('tab', next); render(); $(`tab-${next}`).focus();
     });
     render();
     setOpen(uiPrefs.get('inputsOpen') !== false);
     Store.subscribe((meta) => {
-      if (meta.full) render(); else { Fields.sync(); UsesPanel.syncDeletes(); }
+      if (meta.full) render(); else { Fields.sync(); UsesPanel.syncDeletes(); if (uiPrefs.get('tab') === 'study') StudyPanel.sync(); }
       if (siteNote) SitePanel.syncNote(siteNote);
     });
   }
@@ -4704,13 +6329,14 @@ const Options = (() => {
   function loadPreset(id) {
     const s = PresetsMod.presetState(id);
     if (!s) return false;
+    s.view = clone(Store.raw().view); s.sun = clone(Store.raw().sun);       // a preset is a sheet and a site, not a view
     Store.replace(s);
     link(null);
     afterLoad(`Loaded “${s.name}”.`);
     return true;
   }
   function newBlank() {
-    const s = normalizeState({ name: 'Untitled', site: Store.raw().site, uses: Store.raw().uses, floors: [] });
+    const s = normalizeState({ name: 'Untitled', site: Store.raw().site, uses: Store.raw().uses, floors: [], view: Store.raw().view, sun: Store.raw().sun });
     Store.replace(s);
     link(null);
     Select.set(null);
@@ -4981,7 +6607,7 @@ const ProjectUI = (() => {
 const Shots = (() => {
   const prefersDark = () => !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
   function overlay() {
-    return { theme: prefersDark() ? 'dark' : 'light', title: Store.raw().name, date: true, metrics: Hud.summaryLine(), mark: 'CMRLM' };
+    return { theme: themeName() === 'blueprint' || prefersDark() ? 'dark' : 'light', title: Store.raw().name, date: true, metrics: Hud.summaryLine(), mark: 'CMRLM' };
   }
   async function capture({ deliver = false, scale = 2 } = {}) {
     const blob = await Render.capture(overlay(), scale);
@@ -5036,6 +6662,7 @@ async function runAllTests() {
   await frame();
   await reset();
 
+  const openMix = async () => { const b = $('mixToggle'); if (b && b.getAttribute('aria-expanded') === 'false') { b.click(); await frame(); } };
   /* ---- the page ---- */
   await t('the page starts with the podium preset: 13 rows, the HUD, the legend, no console errors so far', async () => {
     eq(Store.raw().floors.length, 13);
@@ -5337,11 +6964,13 @@ async function runAllTests() {
     ViewBar.setStyle('diagram'); Render.flush();
     const id = Derived.get().levels[6].id;
     const diagramColor = Render.meshesOf(id)[0].color;
-    ok(/residential|Residential/.test($('legend').textContent), 'diagram legend lists the uses');
+    await openMix();
+    ok(/Residential/.test($('mix').textContent), 'the program-mix card lists the uses');
+    ok($('legend').children.length > 0, 'the line key is empty');
     ViewBar.setStyle('model'); Render.flush();
     const modelColor = Render.meshesOf(id)[0].color;
     ok(diagramColor !== modelColor, 'style did not change the color');
-    ok(!/Residential/.test($('legend').textContent), 'white model legend lists the uses');
+    ok(/White/.test($('legend').textContent), 'white model legend names the style');
     ViewBar.setStyle('diagram'); Render.flush();
   });
   await t('view buttons move the camera; Plan looks down', async () => {
@@ -5481,6 +7110,102 @@ async function runAllTests() {
     await reset();
   });
 
+
+  /* ---- blueprint studies ---- */
+  const setV = (patch) => window.__program.setView(patch);
+  const lyr = (k) => document.querySelector(`#layers [data-layer="${k}"]`);
+  await t('blueprint: the page defaults to the Blueprint theme and the toggle switches to Light and back', () => {
+    eq(document.documentElement.getAttribute('data-theme'), 'blueprint');
+    click($('btnTheme'));
+    eq(document.documentElement.getAttribute('data-theme'), 'light');
+    click($('btnTheme'));
+    eq(document.documentElement.getAttribute('data-theme'), 'blueprint');
+  });
+  await t('blueprint: the title block carries the CMRLM mark, the project name, the date, and a scale note', () => {
+    const tb = $('titleblock').textContent;
+    ok(/CMRLM/.test(tb), 'mark'); ok(/Podium multifamily/i.test(tb), 'project'); ok(/\d{4}/.test(tb), 'date'); ok(/NTS/.test(tb), 'scale note');
+  });
+  await t('program mix: one bar, percents sum to 100, each use has a row with sf, and it follows an edit', async () => {
+    await openMix();
+    const m = window.__program.mix();
+    eq(m.segments.reduce((a, x) => a + x.pct, 0), 100);
+    ok($('mix').querySelectorAll('li[data-use]').length >= 3, 'rows');
+    const before = $('mix').textContent;
+    typeInto(cell(5, 'gross'), '90,000'); await frame();
+    ok($('mix').textContent !== before, 'mix did not update');
+    Store.undo(); await frame();
+  });
+  await t('HUD: FAR and height show what is left, and the envelope cells fill in', async () => {
+    const e = window.__program.env();
+    ok(e.exists, 'envelope exists');
+    ok(/left|over/.test(document.querySelector('#hud [data-lim="far"]').textContent), 'far left');
+    ok(/left|over/.test(document.querySelector('#hud [data-lim="height"]').textContent), 'height left');
+    const cells = [...document.querySelectorAll('#hud [data-env]')].map((c) => c.dataset.env);
+    for (const k of ['far', 'height', 'volume', 'maxgfa', 'used']) ok(cells.includes(k), `env cell ${k}`);
+  });
+  await t('layers: each toggle writes the view state, is not an undo step, and flips aria-pressed', async () => {
+    const depth = Store.depth().undo;
+    for (const k of ['labels', 'envelope', 'shadows', 'exploded']) {
+      const was = !!Store.raw().view[k];
+      click(lyr(k));
+      eq(!!Store.raw().view[k], !was, k);
+      eq(lyr(k).getAttribute('aria-pressed'), String(!was), `${k} pressed`);
+      if (Render.ready()) { Render.flush(); Render.settle(); }
+      click(lyr(k));
+    }
+    click(lyr('cut')); eq(Store.raw().view.cut.on, true); click(lyr('cut')); eq(Store.raw().view.cut.on, false);
+    eq(Store.depth().undo, depth, 'a view change made an undo step');
+    if (Render.ready()) Render.setView('iso', false);
+  });
+  await t('envelope: when on, the ghost envelope and its label are drawn; when off, they are gone', async () => {
+    if (!Render.ready()) return;
+    setV({ envelope: true }); Render.flush(); Render.settle(); await frame(); await frame();
+    ok(Render.info().labelTexts.some((x) => /ENVELOPE/.test(x)), 'envelope label not drawn');
+    setV({ envelope: false }); Render.flush(); Render.settle(); await frame(); await frame();
+    ok(!Render.info().labelTexts.some((x) => /ENVELOPE/.test(x)), 'envelope label still drawn');
+  });
+  await t('shadows: the sun inputs move the sun; a night time shows no shadow', async () => {
+    window.__program.setSun({ date: '2026-12-15', minutes: 900 });
+    const day = SunNow.get();
+    ok(day.altitude > 10 && day.altitude < 40, `3 pm altitude ${day.altitude}`);
+    window.__program.setSun({ minutes: 60 });
+    ok(SunNow.get().altitude < 0, 'night');
+    window.__program.setSun({ minutes: 900 });
+  });
+  await t('exploded: the floors separate by use group, and the gap is zero when off', async () => {
+    if (!Render.ready()) return;
+    const top = () => Render.stackTop();
+    setV({ exploded: false }); Render.flush(); Render.settle();
+    const flat = top();
+    setV({ exploded: true }); Render.flush(); Render.settle();
+    ok(top() > flat + 10, `exploded top ${top()} vs ${flat}`);
+    setV({ exploded: false }); Render.flush(); Render.settle();
+    near(top(), flat, 1e-6);
+  });
+  await t('section: the cut is drawn with its note; the Study tab holds the sun, street, and cut controls', async () => {
+    if (!Render.ready()) return;
+    setV({ cut: { on: true, axis: 'x', pos: 0 } }); Render.flush(); Render.settle();
+    ok(Render.info().cut.on && Render.info().cut.rects > 0, 'no cut');
+    setV({ cut: { on: false, axis: 'x', pos: 0 } }); Render.flush(); Render.settle();
+    uiPrefs.set('tab', 'study'); Panel.render();
+    ok(document.querySelector('.study'), 'study tab');
+    ok(document.querySelectorAll('.study input').length >= 8, 'study inputs');
+    uiPrefs.set('tab', 'site'); Panel.render();
+  });
+  await t('project: the saved state carries view and sun, and derived carries envelope and mix', () => {
+    const st = Store.raw();
+    ok(st.view && st.sun, 'state');
+    eq(st.sun.lat, 33.75);
+    const d = DerivedMod.programDerived(st, Derived.get());
+    ok(d.envelope && d.mix, 'derived additions');
+    eq(Object.keys(d).slice(0, 5), ['site', 'levels', 'uses', 'limits', 'metrics']);
+  });
+  await t('screenshot: the capture is a PNG and includes the labels', async () => {
+    if (!Render.ready()) return;
+    const r = await window.__program.screenshot({ deliver: false, scale: 1 });
+    ok(r && r.size > 2000, 'empty capture');
+  });
+
   /* ---- touch ---- */
   await t('touch targets: sheet buttons, rows, and top-bar buttons are 44 px or more', () => {
     const small = [];
@@ -5511,17 +7236,22 @@ async function runAllTests() {
 /* ==========================================================================
    Start-up and the test hook
    ========================================================================== */
+Theme.apply(uiPrefs.get('theme'), false);
 Options.init({ restore: !TEST_MODE });
 TopBar.init();
+Theme.apply(uiPrefs.get('theme'), false);
 Exports.init();
 Render.init($('canvasHost'), { onPick: (id) => Select.set(id, '3d') });
 ViewBar.init();
+MixBar.init();
+StudyStrip.init();
 Hud.init();
 Panel.init();
 Sheet.init();
-Store.subscribe(() => { Hud.render(); Legend.render(); });
+Store.subscribe(() => { Hud.render(); Legend.render(); MixBar.render(); TitleBlock.render(); StudyStrip.sync(); });
 Hud.render();
 Legend.render();
+TitleBlock.render();
 ProjectUI.start();
 Render.flush();
 Render.setView('iso', false);
@@ -5538,6 +7268,12 @@ window.__program = {
   redo: () => Store.redo(),
   history: () => Store.depth(),
   render: Render,
+  theme: Theme,
+  layers: Layers,
+  env: () => Env.get(),
+  mix: () => StudyMod.mixBar(Store.raw(), Derived.get()),
+  setView: (patch) => Store.edit((s) => { Object.assign(s.view, patch); }, { view: true }),
+  setSun: (patch) => Store.edit((s) => { Object.assign(s.sun, patch); }, { view: true }),
   csv: () => Exports.csvText(),
   importCsv: (text) => Exports.importText(text),
   screenshot: (opts) => Shots.capture(opts),

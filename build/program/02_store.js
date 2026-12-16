@@ -18,11 +18,12 @@ const Store = (() => {
     snapshot: () => clone(state),
     version: () => version,
     subscribe: (fn) => { subs.add(fn); return () => subs.delete(fn); },
-    edit(fn, { key = null, full = false } = {}) {
+    edit(fn, { key = null, full = false, view = false } = {}) {
       const draft = clone(state);
       const res = fn(draft);
       const next = res && typeof res === 'object' ? res : draft;
       if (JSON.stringify(next) === JSON.stringify(state)) return false;
+      if (view) { state = next; notify({ full, view: true }); return true; }      // what the 3D view shows is not an undo step
       const now = Date.now();
       if (!(key && key === lastKey && now - lastAt < 1500)) pushPast();
       lastKey = key; lastAt = now;
@@ -42,7 +43,8 @@ const Store = (() => {
     undo() {
       if (!past.length) return false;
       future.push(JSON.stringify(state));
-      state = JSON.parse(past.pop());
+      const keep = { view: state.view, sun: state.sun };
+      state = Object.assign(JSON.parse(past.pop()), keep);       // undo changes the sheet, not the view settings
       lastKey = null;
       notify({ full: true, undo: true });
       return true;
@@ -50,7 +52,8 @@ const Store = (() => {
     redo() {
       if (!future.length) return false;
       past.push(JSON.stringify(state));
-      state = JSON.parse(future.pop());
+      const keep = { view: state.view, sun: state.sun };
+      state = Object.assign(JSON.parse(future.pop()), keep);
       lastKey = null;
       notify({ full: true, undo: true });
       return true;
@@ -67,6 +70,32 @@ const Derived = (() => {
     get() {
       if (ver !== Store.version() || !cache) { cache = compute(Store.raw()); ver = Store.version(); }
       return cache;
+    },
+  };
+})();
+
+/** The zoning envelope and the gap to the stack, for the current state (cached with Derived). */
+const Env = (() => {
+  let cache = null, ver = -1;
+  return {
+    get() {
+      if (ver !== Store.version() || !cache) { cache = StudyMod.envelope(Store.raw(), Derived.get()); ver = Store.version(); }
+      return cache;
+    },
+  };
+})();
+
+/** The sun for the current inputs (date "" means today). Cached with the store version. */
+const SunNow = (() => {
+  let cache = null, ver = -1;
+  return {
+    get() {
+      if (ver !== Store.version() || cache === null) {
+        const s = Store.raw().sun;
+        cache = SunMod.sunPosition({ lat: s.lat, lon: s.lon, date: s.date || SunMod.todayISO(), minutes: s.minutes, tz: s.tz, dst: s.dst }) || false;
+        ver = Store.version();
+      }
+      return cache || null;
     },
   };
 })();

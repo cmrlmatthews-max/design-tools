@@ -85,7 +85,7 @@ t("CSV parser: quotes, CRLF, BOM, blank lines", () => {
 t("derived shape: site, levels, uses, limits, metrics", () => {
   const s = PRESETS[0].build();
   const d = programDerived(s);
-  eq(Object.keys(d), ["site", "levels", "uses", "limits", "metrics"]);
+  eq(Object.keys(d), ["site", "levels", "uses", "limits", "metrics", "envelope", "mix"]);   // envelope and mix were added with the blueprint study; the first five are unchanged
   eq(d.site.buildable, { width: 200, depth: 168, area: 33600, center: [0, 0] });
   eq(d.levels.length, s.floors.length);
   eq(Object.keys(d.levels[0]), ["index", "name", "z", "ftf", "gross", "net", "plate", "uses", "flags"]);
