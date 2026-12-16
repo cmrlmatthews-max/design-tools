@@ -53,8 +53,46 @@ export function defaultSite() {
   return { area: 43560, width: 220, depth: 198, far: 4, height: 120, coverage: 80, front: 15, side: 10, rear: 15 };
 }
 
+/** What the 3D view shows (blueprint tools). Saved with the option and the project, but not part of undo and redo. */
+export function defaultView() {
+  return {
+    labels: true, dims: true, envelope: false, shadows: false, exploded: false, explodeGap: 36,
+    cut: { on: false, axis: "x", pos: 0 },
+    streets: { on: false, width: 60, s: true, e: true, n: false, w: false },
+    neighbors: false,
+  };
+}
+
+/** The sun study inputs. `date` "" means today. `minutes` is the local clock time. `north` is the bearing of the site's +y axis. */
+export function defaultSun() {
+  return { date: "", minutes: 900, lat: 33.75, lon: -84.39, north: 0, tz: -5, dst: true };
+}
+
 export function defaultState() {
-  return { schema: SCHEMA, name: "Untitled", massingStamp: "", site: defaultSite(), uses: defaultUses(), floors: [] };
+  return { schema: SCHEMA, name: "Untitled", massingStamp: "", site: defaultSite(), uses: defaultUses(), floors: [], view: defaultView(), sun: defaultSun() };
+}
+
+const bool = (v, d) => (typeof v === "boolean" ? v : d);
+
+export function normalizeView(raw) {
+  const d = defaultView(), v = isObj(raw) ? raw : {};
+  const cut = isObj(v.cut) ? v.cut : {}, st = isObj(v.streets) ? v.streets : {};
+  return {
+    labels: bool(v.labels, d.labels), dims: bool(v.dims, d.dims), envelope: bool(v.envelope, d.envelope), shadows: bool(v.shadows, d.shadows),
+    exploded: bool(v.exploded, d.exploded), explodeGap: clamp(num(v.explodeGap, d.explodeGap), 0, 200),
+    cut: { on: bool(cut.on, false), axis: cut.axis === "y" ? "y" : "x", pos: clamp(num(cut.pos, 0), -5000, 5000) },
+    streets: { on: bool(st.on, false), width: clamp(num(st.width, 60), 20, 200), s: bool(st.s, true), e: bool(st.e, true), n: bool(st.n, false), w: bool(st.w, false) },
+    neighbors: bool(v.neighbors, false),
+  };
+}
+
+export function normalizeSun(raw) {
+  const d = defaultSun(), v = isObj(raw) ? raw : {};
+  const date = typeof v.date === "string" && (v.date === "" || /^\d{4}-\d{2}-\d{2}$/.test(v.date)) ? v.date : "";
+  return {
+    date, minutes: clamp(Math.round(num(v.minutes, d.minutes)), 0, 1439), lat: clamp(num(v.lat, d.lat), -90, 90), lon: clamp(num(v.lon, d.lon), -180, 180),
+    north: clamp(num(v.north, 0), -360, 360), tz: clamp(num(v.tz, d.tz), -12, 14), dst: bool(v.dst, d.dst),
+  };
 }
 
 /** Slug for a custom use id from its name: "Co-working" -> "co-working". Unique against `taken`. */
@@ -400,6 +438,8 @@ export function normalizeState(raw) {
   const seen = new Set();
   for (const f of floors) { if (seen.has(f.id)) f.id = nextFloorId(floors); seen.add(f.id); }
   out.floors = renumber(floors);
+  out.view = normalizeView(s.view);
+  out.sun = normalizeSun(s.sun);
   return out;
 }
 

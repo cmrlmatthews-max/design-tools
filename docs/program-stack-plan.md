@@ -1,6 +1,6 @@
 # Program Stack plan
 
-Tool id `program`. Folder `program/`. Built December 15, 2026. One HTML file, feet and square feet only.
+Tool id `program`. Folder `program/`. Built December 15, 2026. Blueprint look added December 15, 2026. One HTML file, feet and square feet only.
 
 ## Purpose
 
@@ -14,6 +14,8 @@ Test a building program before any massing exists. Type the floor areas by use, 
 - Row tools: add, delete, duplicate, move up or down, repeat N times, fill down, mix.
 - Start from massing: reads `massing.derived` from an open project (floor count, heights, plate areas).
 - Presets, saved options, CSV import, undo and redo.
+- Study tab: layers (labels, envelope, shadows, exploded, section), exploded gap, section axis and position, sun date, time, latitude, longitude, north rotation, time zone and DST, street width and edges, neighbor masses. These are saved with the options and the project `state.view` and `state.sun`. A view change is not an undo step.
+- Theme: Blueprint (default) or Light.
 
 ## Outputs
 
@@ -27,7 +29,14 @@ Each has a pass or flag badge where a limit applies.
 - Parking stalls required against provided.
 - Unit and key estimate.
 - 3D stack colored by use, site and setback lines, a translucent height-limit plane, flagged floors tinted. Tap a block to select its row, and the reverse. White and Diagram styles.
-- CSV export, screenshot, project file.
+- FAR left, height left, and the envelope volume, max GFA at the FAR limit, and share of the envelope used.
+- Program-mix bar: one stacked bar of gross area by use, with percent and sf.
+- Blueprint drawing: navy ground, minor and major grid, dimension strings with ticks, area labels on each floor block, a legend, and a title block with the CMRLM mark, project, date, and scale note.
+- Ghost zoning envelope: dashed wire box to the height limit with a faint fill and its volume and max GFA label.
+- Sun shadows on the ground plane (NOAA formula), with optional streets on the site edges (default 60 ft right of way) and neighbor masses.
+- Exploded view (floors pulled apart by use group, animated) and a movable vertical section cut with poche, floor lines, and level labels.
+- Floor blocks rise to a new height or area (off with reduced motion).
+- CSV export, screenshot (with the labels), project file.
 
 ## Section shape
 
@@ -37,11 +46,13 @@ The tool writes only its own `program` section. `state` is the working state (si
 
 - `src/program/calc.js`: the math, no DOM.
 - `src/program/presets.js`, `csv.js`, `derived.js`.
+- `src/program/sun.js`: the NOAA solar position, sunrise and sunset, shadow length. `src/program/study.js`: envelope math, mix-bar data, use groups and explode offsets, section rectangles, street bands, neighbor masses.
 - `build/program/`: page parts. Rebuild with `python3 build/program/build.py`.
-- Tests: `npm run test:program` (`test/program.calc.test.mjs`, `test/program.io.test.mjs`). The page runs 42 more checks at `program/index.html?test`.
+- Tests: `npm run test:program` (`program.calc`, `program.io`, `program.sun`, `program.study`, and `program.contrast` for WCAG AA on the Blueprint colors). The page runs 53 checks at `program/index.html?test`.
 
 ## Limits
 
+- Shadows fall on the ground plane only, not on neighbors. Streets and neighbors are generic context, not survey data. The sun formula is accurate to a fraction of a degree, and the DST rule is the US one.
 - A rectangular site only. No site polygon, no setback by edge beyond front, side, and rear.
 - Floors above ground only. No basement levels.
 - Each floor is one centered rectangle. The footprint is the union of those rectangles. It is a test of area, not a plan.
@@ -54,4 +65,4 @@ The tool writes only its own `program` section. `state` is the working state (si
 
 - Add the tool to the unified shell (`app/`).
 - Below-grade floors.
-- A stacked section view.
+- Shadows cast on neighbors and the street.

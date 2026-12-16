@@ -1,17 +1,22 @@
 /* ==========================================================================
    Start-up and the test hook
    ========================================================================== */
+Theme.apply(uiPrefs.get('theme'), false);
 Options.init({ restore: !TEST_MODE });
 TopBar.init();
+Theme.apply(uiPrefs.get('theme'), false);
 Exports.init();
 Render.init($('canvasHost'), { onPick: (id) => Select.set(id, '3d') });
 ViewBar.init();
+MixBar.init();
+StudyStrip.init();
 Hud.init();
 Panel.init();
 Sheet.init();
-Store.subscribe(() => { Hud.render(); Legend.render(); });
+Store.subscribe(() => { Hud.render(); Legend.render(); MixBar.render(); TitleBlock.render(); StudyStrip.sync(); });
 Hud.render();
 Legend.render();
+TitleBlock.render();
 ProjectUI.start();
 Render.flush();
 Render.setView('iso', false);
@@ -28,6 +33,12 @@ window.__program = {
   redo: () => Store.redo(),
   history: () => Store.depth(),
   render: Render,
+  theme: Theme,
+  layers: Layers,
+  env: () => Env.get(),
+  mix: () => StudyMod.mixBar(Store.raw(), Derived.get()),
+  setView: (patch) => Store.edit((s) => { Object.assign(s.view, patch); }, { view: true }),
+  setSun: (patch) => Store.edit((s) => { Object.assign(s.sun, patch); }, { view: true }),
   csv: () => Exports.csvText(),
   importCsv: (text) => Exports.importText(text),
   screenshot: (opts) => Shots.capture(opts),

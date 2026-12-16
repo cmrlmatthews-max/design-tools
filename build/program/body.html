@@ -18,11 +18,24 @@
   <main class="app" id="app">
     <section class="viewport" id="viewport" aria-label="3D stack">
       <div class="canvas-host" id="canvasHost"></div>
+      <div class="lbls" id="lbls" aria-hidden="true"></div>
+      <div class="col-tl" id="colTL">
+        <section class="mixcard" id="mix" data-open="true" aria-label="Program mix by gross area"></section>
+        <div class="legend" id="legend" role="group" aria-label="Legend"></div>
+      </div>
       <aside class="hud" id="hud" data-collapsed="true" aria-label="Limits and totals"></aside>
-      <div class="legend" id="legend" role="group" aria-label="Color legend"></div>
-      <div class="viewbar" id="viewBar" role="toolbar" aria-label="View and display controls">
-        <nav class="views vb-g" id="views" aria-label="Preset views"></nav>
-        <div class="seg vb-g" id="styleToggle" role="group" aria-label="Visual style"></div>
+      <div class="dock-l" id="dockL">
+        <div class="viewbar" id="viewBar" role="toolbar" aria-label="View and display controls">
+          <div class="vb-row">
+            <nav class="views vb-g" id="views" aria-label="Preset views"></nav>
+            <div class="seg vb-g" id="styleToggle" role="group" aria-label="Visual style"></div>
+          </div>
+          <div class="vb-row layers" id="layers" role="group" aria-label="Studies"></div>
+        </div>
+      </div>
+      <div class="dock-r" id="dockR">
+        <div class="strip" id="strip" hidden></div>
+        <aside class="titleblock" id="titleblock" aria-label="Title block"></aside>
       </div>
       <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
     </section>

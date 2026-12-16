@@ -4,7 +4,7 @@
 const Shots = (() => {
   const prefersDark = () => !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
   function overlay() {
-    return { theme: prefersDark() ? 'dark' : 'light', title: Store.raw().name, date: true, metrics: Hud.summaryLine(), mark: 'CMRLM' };
+    return { theme: themeName() === 'blueprint' || prefersDark() ? 'dark' : 'light', title: Store.raw().name, date: true, metrics: Hud.summaryLine(), mark: 'CMRLM' };
   }
   async function capture({ deliver = false, scale = 2 } = {}) {
     const blob = await Render.capture(overlay(), scale);

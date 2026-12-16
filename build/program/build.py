@@ -27,6 +27,8 @@ MODS = {
     'presets': ('PresetsMod', 'program/presets.js'),
     'csv': ('CsvMod', 'program/csv.js'),
     'derived': ('DerivedMod', 'program/derived.js'),
+    'sun': ('SunMod', 'program/sun.js'),
+    'study': ('StudyMod', 'program/study.js'),
 }
 BY_PATH = {rel: key for key, (_, rel) in MODS.items()}
 

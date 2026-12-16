@@ -54,13 +54,14 @@ const Options = (() => {
   function loadPreset(id) {
     const s = PresetsMod.presetState(id);
     if (!s) return false;
+    s.view = clone(Store.raw().view); s.sun = clone(Store.raw().sun);       // a preset is a sheet and a site, not a view
     Store.replace(s);
     link(null);
     afterLoad(`Loaded “${s.name}”.`);
     return true;
   }
   function newBlank() {
-    const s = normalizeState({ name: 'Untitled', site: Store.raw().site, uses: Store.raw().uses, floors: [] });
+    const s = normalizeState({ name: 'Untitled', site: Store.raw().site, uses: Store.raw().uses, floors: [], view: Store.raw().view, sun: Store.raw().sun });
     Store.replace(s);
     link(null);
     Select.set(null);

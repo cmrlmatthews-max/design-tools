@@ -63,6 +63,7 @@ const ICONS = {
   repeat: '<path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/>',
   fill: '<path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>',
   mix: '<path d="M4 6h16M4 12h10M4 18h6"/>',
+  theme: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>',
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01"/>',
   export: '<path d="M12 3v12M7 8l5-5 5 5M5 21h14"/>',
   stack: '<path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M3 12l9 4 9-4M3 16l9 4 9-4"/>',
@@ -72,7 +73,7 @@ const icon = (name) => h('span', { html: `<svg viewBox="0 0 24 24" aria-hidden="
 
 /* ---- the per-viewer choices that survive a reload (style, open tab). Never needed: every access is guarded. ---- */
 const uiPrefs = (() => {
-  let data = { style: 'diagram', tab: 'site', inputsOpen: true, hudOpen: false };
+  let data = { style: 'diagram', tab: 'site', inputsOpen: true, hudOpen: false, theme: 'blueprint' };
   if (!TEST_MODE) { try { const raw = localStorage.getItem(CONFIG.uiKey); if (raw) data = { ...data, ...JSON.parse(raw) }; } catch (e) { /* blocked storage */ } }
   return {
     get: (k) => data[k],

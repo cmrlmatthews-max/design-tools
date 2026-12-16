@@ -21,7 +21,7 @@
     "test:grading": "node test/grading.surface.test.mjs && node test/grading.earthwork.test.mjs && node test/grading.exports.test.mjs && node test/grading.towerlink.test.mjs",
     "test:facade": "node test/facade.faces.test.mjs && node test/facade.panels.test.mjs && node test/facade.exports.test.mjs",
     "test:parking": "node test/parking.layout.test.mjs && node test/parking.rules.test.mjs && node test/parking.exports.test.mjs",
-    "test:program": "node test/program.calc.test.mjs && node test/program.io.test.mjs",
+    "test:program": "node test/program.calc.test.mjs && node test/program.io.test.mjs && node test/program.sun.test.mjs && node test/program.study.test.mjs && node test/program.contrast.test.mjs",
     "test:midrise": "node test/midrise.bars.test.mjs && node test/midrise.assemble.test.mjs && node test/midrise.units.test.mjs && node test/midrise.derived.test.mjs",
     "test:site": "node test/site.readers.test.mjs",
     "test:model": "node test/site.model.test.mjs && node test/site.derived.test.mjs",

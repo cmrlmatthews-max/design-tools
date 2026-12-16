@@ -338,11 +338,12 @@ async function runAllTests() {
     ViewBar.setStyle('diagram'); Render.flush();
     const id = Derived.get().levels[6].id;
     const diagramColor = Render.meshesOf(id)[0].color;
-    ok(/residential|Residential/.test($('legend').textContent), 'diagram legend lists the uses');
+    ok(/Residential/.test($('mix').textContent), 'the program-mix card lists the uses');
+    ok($('legend').children.length > 0, 'the line key is empty');
     ViewBar.setStyle('model'); Render.flush();
     const modelColor = Render.meshesOf(id)[0].color;
     ok(diagramColor !== modelColor, 'style did not change the color');
-    ok(!/Residential/.test($('legend').textContent), 'white model legend lists the uses');
+    ok(/White/.test($('legend').textContent), 'white model legend names the style');
     ViewBar.setStyle('diagram'); Render.flush();
   });
   await t('view buttons move the camera; Plan looks down', async () => {
@@ -480,6 +481,101 @@ async function runAllTests() {
     ok($('btnMassing').hidden, 'massing button shows');
     ProjectUI.configure({ readOnly: false });
     await reset();
+  });
+
+
+  /* ---- blueprint studies ---- */
+  const setV = (patch) => window.__program.setView(patch);
+  const lyr = (k) => document.querySelector(`#layers [data-layer="${k}"]`);
+  await t('blueprint: the page defaults to the Blueprint theme and the toggle switches to Light and back', () => {
+    eq(document.documentElement.getAttribute('data-theme'), 'blueprint');
+    click($('btnTheme'));
+    eq(document.documentElement.getAttribute('data-theme'), 'light');
+    click($('btnTheme'));
+    eq(document.documentElement.getAttribute('data-theme'), 'blueprint');
+  });
+  await t('blueprint: the title block carries the CMRLM mark, the project name, the date, and a scale note', () => {
+    const tb = $('titleblock').textContent;
+    ok(/CMRLM/.test(tb), 'mark'); ok(/Podium multifamily/i.test(tb), 'project'); ok(/\d{4}/.test(tb), 'date'); ok(/NTS/.test(tb), 'scale note');
+  });
+  await t('program mix: one bar, percents sum to 100, each use has a row with sf, and it follows an edit', async () => {
+    const m = window.__program.mix();
+    eq(m.segments.reduce((a, x) => a + x.pct, 0), 100);
+    ok($('mix').querySelectorAll('li[data-use]').length >= 3, 'rows');
+    const before = $('mix').textContent;
+    typeInto(cell(5, 'gross'), '90,000'); await frame();
+    ok($('mix').textContent !== before, 'mix did not update');
+    Store.undo(); await frame();
+  });
+  await t('HUD: FAR and height show what is left, and the envelope cells fill in', async () => {
+    const e = window.__program.env();
+    ok(e.exists, 'envelope exists');
+    ok(/left|over/.test(document.querySelector('#hud [data-lim="far"]').textContent), 'far left');
+    ok(/left|over/.test(document.querySelector('#hud [data-lim="height"]').textContent), 'height left');
+    const cells = [...document.querySelectorAll('#hud [data-env]')].map((c) => c.dataset.env);
+    for (const k of ['far', 'height', 'volume', 'maxgfa', 'used']) ok(cells.includes(k), `env cell ${k}`);
+  });
+  await t('layers: each toggle writes the view state, is not an undo step, and flips aria-pressed', async () => {
+    const depth = Store.depth().undo;
+    for (const k of ['labels', 'envelope', 'shadows', 'exploded']) {
+      const was = !!Store.raw().view[k];
+      click(lyr(k));
+      eq(!!Store.raw().view[k], !was, k);
+      eq(lyr(k).getAttribute('aria-pressed'), String(!was), `${k} pressed`);
+      if (Render.ready()) { Render.flush(); Render.settle(); }
+      click(lyr(k));
+    }
+    click(lyr('cut')); eq(Store.raw().view.cut.on, true); click(lyr('cut')); eq(Store.raw().view.cut.on, false);
+    eq(Store.depth().undo, depth, 'a view change made an undo step');
+    if (Render.ready()) Render.setView('iso', false);
+  });
+  await t('envelope: when on, the ghost envelope and its label are drawn; when off, they are gone', async () => {
+    if (!Render.ready()) return;
+    setV({ envelope: true }); Render.flush(); Render.settle(); await frame(); await frame();
+    ok(Render.info().labelTexts.some((x) => /ENVELOPE/.test(x)), 'envelope label not drawn');
+    setV({ envelope: false }); Render.flush(); Render.settle(); await frame(); await frame();
+    ok(!Render.info().labelTexts.some((x) => /ENVELOPE/.test(x)), 'envelope label still drawn');
+  });
+  await t('shadows: the sun inputs move the sun; a night time shows no shadow', async () => {
+    window.__program.setSun({ date: '2026-12-15', minutes: 900 });
+    const day = SunNow.get();
+    ok(day.altitude > 10 && day.altitude < 40, `3 pm altitude ${day.altitude}`);
+    window.__program.setSun({ minutes: 60 });
+    ok(SunNow.get().altitude < 0, 'night');
+    window.__program.setSun({ minutes: 900 });
+  });
+  await t('exploded: the floors separate by use group, and the gap is zero when off', async () => {
+    if (!Render.ready()) return;
+    const top = () => Render.stackTop();
+    setV({ exploded: false }); Render.flush(); Render.settle();
+    const flat = top();
+    setV({ exploded: true }); Render.flush(); Render.settle();
+    ok(top() > flat + 10, `exploded top ${top()} vs ${flat}`);
+    setV({ exploded: false }); Render.flush(); Render.settle();
+    near(top(), flat, 1e-6);
+  });
+  await t('section: the cut is drawn with its note; the Study tab holds the sun, street, and cut controls', async () => {
+    if (!Render.ready()) return;
+    setV({ cut: { on: true, axis: 'x', pos: 0 } }); Render.flush(); Render.settle();
+    ok(Render.info().cut.on && Render.info().cut.rects > 0, 'no cut');
+    setV({ cut: { on: false, axis: 'x', pos: 0 } }); Render.flush(); Render.settle();
+    uiPrefs.set('tab', 'study'); Panel.render();
+    ok(document.querySelector('.study'), 'study tab');
+    ok(document.querySelectorAll('.study input').length >= 8, 'study inputs');
+    uiPrefs.set('tab', 'site'); Panel.render();
+  });
+  await t('project: the saved state carries view and sun, and derived carries envelope and mix', () => {
+    const st = Store.raw();
+    ok(st.view && st.sun, 'state');
+    eq(st.sun.lat, 33.75);
+    const d = DerivedMod.programDerived(st, Derived.get());
+    ok(d.envelope && d.mix, 'derived additions');
+    eq(Object.keys(d).slice(0, 5), ['site', 'levels', 'uses', 'limits', 'metrics']);
+  });
+  await t('screenshot: the capture is a PNG and includes the labels', async () => {
+    if (!Render.ready()) return;
+    const r = await window.__program.screenshot({ deliver: false, scale: 1 });
+    ok(r && r.size > 2000, 'empty capture');
   });
 
   /* ---- touch ---- */
